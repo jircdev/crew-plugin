@@ -52,6 +52,8 @@ Requirements: verified against the Expected deliverable by the authoring role or
 
 State → Closed (file freezes). Significant work → entry in `work/YYYY-MM/`. Actual hours per milestone completed in the estimation table, totals included, and the verification table reflecting what actually got written — closure with an incomplete estimation table is invalid, and so is closure with an unanswered verification table when the project declares `testing`.
 
+**Closing a session, archiving it.** A session is reported closed, or archived, only after the closure check (`scripts/closure-check.js` in the crew plugin) ran over the work items it touched and the person decided on what it found. The check lists four things: milestones with Started and no Finished (the Total row included), items Delivered with no validation recorded in `## Changes`, files the session wrote that are not committed, and the question its last report left unanswered. A session being idle is never evidence that its work is closed. Every closing report ends with a `Pending:` line (`Pendiente:` in Spanish) taken from the files, which says `none` when nothing is pending. The plugin's archive guard refuses an agent's archive call until that check is clean or carries the person's decision.
+
 ## Size — ceremony proportional to the request
 
 Not every request needs every step. Before the circuit starts, the coordinating role sizes the request with the highest signal that applies, and records it in the work item's optional `Size:` field:

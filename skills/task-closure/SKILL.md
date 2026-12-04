@@ -1,6 +1,6 @@
 ---
 name: task-closure
-description: "The closing circuit of a task in a repository connected to factory: the agent closes the task, proposes the person hours, loads what the person confirms, and on later adjustments reopens the task and updates the record of that day and topic. Load WHEN a task or requirement you worked on is finished, BEFORE reporting it as done, and WHEN the person asks for changes on work already closed; triggers on 'done', 'finished', 'delivered', 'close this', 'one more change', 'adjust this', 'terminé', 'listo', 'cerrá la tarea', 'cargá las horas', 'falta un ajuste', 'cambiá esto'. Needs the factory MCP; without it, say so and skip."
+description: "The closing circuit of a task in a repository connected to factory: the agent closes the task, proposes the person hours, loads what the person confirms, and on later adjustments reopens the task and updates the record of that day and topic. Load WHEN a task or requirement you worked on is finished, BEFORE reporting it as done, and WHEN the person asks for changes on work already closed; triggers on 'done', 'finished', 'delivered', 'close this', 'archive', 'archivar', 'cerramos', 'one more change', 'adjust this', 'terminé', 'listo', 'cerrá la tarea', 'cargá las horas', 'falta un ajuste', 'cambiá esto'. The hours steps need the factory MCP; the closure check before reporting closed or archiving runs in every repository."
 ---
 
 # Task closure — closing a task and its hours
@@ -8,6 +8,21 @@ description: "The closing circuit of a task in a repository connected to factory
 The agent closes and loads. If adjustments come later, it reopens and updates. Nobody has to remember to come back for a review step, and nothing stays open or overdue only because a person has not looked at it yet.
 
 Factory's own MCP instructions carry the same rule; this skill is the procedure. It applies when the session has the factory tools (`whoami`, `update_activity`, `my_week`). Before the first close of a session, call `whoami` for the person's timezone and today.
+
+## Before reporting closed or archiving (every repository)
+
+This step needs no factory. Before you report a task or session as closed, and before any session is archived (one or many), run the closure check over what the session touched:
+
+```
+node "${CLAUDE_PLUGIN_ROOT}/scripts/closure-check.js" --root <repo> --files <work items and files it wrote> --transcript <its .jsonl> --session <id> --lang es
+```
+
+It lists milestones with Started and no Finished (the Total row included), items `Delivered` with no validation recorded in `## Changes`, files the session wrote that are not committed, and the question its last report left unanswered. With no `--files` or `--transcript` it falls back to every uncommitted file in the repository.
+
+- **A session being idle is never evidence of closure.** Only the check is.
+- **Something open:** show the person the list, each item by its title, and leave the session open until they decide. Record the decision with `--decided "<their words>"` on the same command; the plugin's archive guard (`archive_session`) refuses an agent's archive until the check is clean or carries that decision.
+- **Every closing report ends with a `Pendiente:` (or `Pending:`) line** copied from the check's last line, `Pendiente: ninguno` when nothing is open.
+- Statuses read as delivered: `Delivered`, `Delivered — …`, `Delivered (…)`, `Entregado`, `Entregada`, `Entregado en …`. New files use the canonical vocabulary: `Draft`, `Ready`, `In progress`, `Delivered`, `Closed`.
 
 ## What the plugin tells you
 

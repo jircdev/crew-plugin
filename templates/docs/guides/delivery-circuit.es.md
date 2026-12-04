@@ -47,6 +47,8 @@ Requirements: verificados contra el Entregable esperado por el rol autor o `QA` 
 
 Estado → Closed (el archivo se congela). Trabajo significativo → entrada en `work/YYYY-MM/`. Horas reales por hito completadas en la tabla de estimación, totales incluidos, y la tabla de verificación reflejando lo que realmente quedó escrito — cerrar con una tabla de estimación incompleta es inválido, y también lo es cerrar con una tabla de verificación sin responder cuando el proyecto declara `testing`.
 
+**Cerrar una sesión, archivarla.** Una sesión se informa cerrada, o se archiva, recién cuando el chequeo de cierre (`scripts/closure-check.js` del plugin crew) corrió sobre los work items que tocó y la persona decidió sobre lo que encontró. El chequeo lista cuatro cosas: hitos con Started y sin Finished (la fila Total incluida), items en Delivered sin una validación registrada en `## Changes`, archivos que la sesión escribió y no están commiteados, y la pregunta que su último reporte dejó sin responder. Que una sesión esté inactiva nunca prueba que su trabajo esté cerrado. Todo reporte de cierre termina con una línea `Pendiente:` sacada de los archivos, que dice `ninguno` cuando no queda nada. La guarda de archivado del plugin rechaza el pedido de archivar de un agente hasta que ese chequeo esté limpio o tenga la decisión de la persona.
+
 ## Tamaño — ceremonia proporcional al pedido
 
 No todo pedido necesita todos los pasos. Antes de arrancar el circuito, el rol que coordina dimensiona el pedido con la señal más alta que aplique y lo registra en el campo opcional `Size:` del work item:

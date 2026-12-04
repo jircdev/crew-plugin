@@ -26,6 +26,8 @@ Draft → Ready → In progress → Delivered → Validated → Closed
 - **Validated** — analyst walked the written criteria against actual behavior; per-criterion verdict recorded in the **Validation** section.
 - **Closed** — full pass. From here the file is **immutable**; new work is a new story.
 
+The `Status` line holds the lifecycle word alone, in English; the branch, dates and notes go in **Changes**. Older spellings such as `Delivered — …`, `Delivered (…)`, `Entregado` or `Entregada` are still read as Delivered.
+
 Until Closed, the story is editable. Any criteria change after In progress is logged in the **Changes** section with date and reason — the implementer must be able to see the target moved.
 
 ## Rules

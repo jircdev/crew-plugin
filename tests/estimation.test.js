@@ -38,7 +38,7 @@ const S = '2000-01-01 00:00 Z', F = '2000-01-01 01:00 Z';
 const item = (status, table) => `# 001 — x\n\n- **Status:** ${status}\n\n## Estimation\n\n${table}`;
 const closedCurrent = (rows) => item('Closed', CURRENT + rows);
 
-test('reader: the current table by column name, the legacy one by position', () => {
+test('reader: the current and the legacy table, both by column name', () => {
   const current = estimationTable(item('Open', CURRENT + `| Build | 4 | 0.5 | ${S} | ${F} | 1 | 0.4 | |\n| **Total** | 4 | 0.5 | — | — | 1 | 0.4 | |\n`));
   assert.equal(current.ai, true);
   assert.deepEqual([current.rows[0].est, current.rows[0].estAi, current.rows[0].started, current.rows[0].actual, current.rows[0].actualAi], ['4', '0.5', S, '1', '0.4']);

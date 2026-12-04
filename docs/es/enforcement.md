@@ -163,6 +163,16 @@ Hook: [`../../hooks/nudge-offrepo-plan.js`](../../hooks/nudge-offrepo-plan.js) (
 
 **Cómo resolverlo.** Escribir primero los work items en el repo (la skill `planning` lleva el método) y después publicar la vista con una referencia a su ruta.
 
+## Archivar una sesión con trabajo abierto
+
+Guarda: [`../../hooks/guard-archive.js`](../../hooks/guard-archive.js) (PreToolUse sobre la herramienta `archive_session` del host). Archivar se permite cuando el chequeo de cierre ([`../../scripts/closure-check.js`](../../scripts/closure-check.js)) corrió sobre esa sesión en las últimas 12 horas y no encontró nada abierto, o registró la decisión de la persona sobre lo que encontró. Para `self` la guarda corre el chequeo sola, sobre el transcript y el repositorio de la sesión. Lo que la persona archiva desde el menú de la app no pasa por ningún hook.
+
+### "Not archived yet: session … has no closure check …" / "Not archived: this session leaves work open"
+
+**Causa.** No hay un recibo reciente de la sesión, o el chequeo encontró hitos con Started y sin Finished, items en Delivered sin validación en `## Changes`, archivos sin commit que escribió la sesión, o una pregunta sin responder en su último reporte. Que la sesión esté inactiva no dice nada de su trabajo.
+
+**Arreglo.** Correr el chequeo con `--session <id>` y los archivos que tocó la sesión, mostrarle la lista a la persona y, cuando decida, correrlo de nuevo con `--decided "<sus palabras>"`. Después archivar.
+
 ## Evasión de hooks
 
 Guard: [`../../hooks/guard-shell.js`](../../hooks/guard-shell.js) (PreToolUse sobre herramientas de shell). Revisa el texto del comando con los strings entre comillas en blanco, así un mensaje de commit que menciona un flag no se lee como el flag.

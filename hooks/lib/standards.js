@@ -50,8 +50,15 @@ function sections(markdown) {
   return out;
 }
 
+// The first markdown table of a section body: from its first pipe line to the
+// first line that is not one. A second table further down the same section
+// (an options table, a breakdown) is never read as part of the first.
 function firstTable(body) {
-  const lines = body.split("\n").filter((l) => /^\s*\|/.test(l));
+  const all = String(body).replace(/\r\n/g, "\n").split("\n");
+  const start = all.findIndex((l) => /^\s*\|/.test(l));
+  if (start < 0) return null;
+  const end = all.findIndex((l, i) => i > start && !/^\s*\|/.test(l));
+  const lines = all.slice(start, end < 0 ? all.length : end);
   if (lines.length < 2) return null;
   const rows = lines.slice(2).map(cells);
   return { columns: cells(lines[0]), rows };

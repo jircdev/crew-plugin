@@ -79,6 +79,16 @@
         ]
       },
       {
+        "matcher": "archive_session$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-archive.js\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
         "matcher": "^mcp__|^Artifact$",
         "hooks": [
           {

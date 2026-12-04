@@ -163,6 +163,16 @@ Hook: [`../../hooks/nudge-offrepo-plan.js`](../../hooks/nudge-offrepo-plan.js) (
 
 **Fix.** Write the work items in the repo first (the `planning` skill carries the method), then publish the view with a reference to their path.
 
+## Archiving a session with open work
+
+Guard: [`../../hooks/guard-archive.js`](../../hooks/guard-archive.js) (PreToolUse on a host's `archive_session` tool). Archiving is allowed once the closure check ([`../../scripts/closure-check.js`](../../scripts/closure-check.js)) ran on that session in the last 12 hours and found nothing open, or recorded the person's decision on what it found. For `self` the guard runs the check itself over the session's transcript and repository. Archives the person makes from the app's own menu do not pass through any hook.
+
+### "Not archived yet: session … has no closure check …" / "Not archived: this session leaves work open"
+
+**Cause.** No fresh receipt for the session, or the check found milestones with Started and no Finished, items Delivered with no validation in `## Changes`, uncommitted files the session wrote, or an unanswered question in its last report. A session being idle says nothing about its work.
+
+**Fix.** Run the check with `--session <id>` and the files the session touched, show the person the list, and once they decide, run it again with `--decided "<their words>"`. Then archive.
+
 ## Hook bypass
 
 Guard: [`../../hooks/guard-shell.js`](../../hooks/guard-shell.js) (PreToolUse on shell tools). Text checks on the command, with quoted strings blanked so a commit message that mentions a flag is not read as the flag.

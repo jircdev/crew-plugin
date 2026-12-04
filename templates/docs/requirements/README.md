@@ -21,6 +21,8 @@ Draft → Ready → In progress → Delivered → Closed
 
 `Draft` is a proposed plan; `Ready` is the plan its owner approved. In a repository linked to factory (`factory` in `crew.json`), committing the file loads the requirement into factory with its milestones and both estimates, and writes its `**Factory activity:**` link: proposed while `Draft`, approved from `Ready` on. `- **Factory:** skip` in the header keeps a requirement on a sensitive subject out of factory.
 
+**Status vocabulary.** The header's `Status` holds one word of the lifecycle, in English: `Draft`, `Ready`, `In progress`, `Delivered` (built, awaiting the owner's validation), `Closed`. The branch, dates and notes go in `## Changes`. A delivery is validated when a dated line of `## Changes` records it ("2026-12-03: validated by <owner> in the browser"); until then the plugin lists the item as delivered and awaiting validation. Older spellings are still read as their state (`Delivered — human review pending`, `Delivered (…)`, `Entregado`, `Entregada`, `Entregado en dev (…)`), and a new file uses the canonical word.
+
 Same semantics as stories, minus functional validation: a requirement is verified by its **expected deliverable** (does the artifact exist and behave as specified?), typically by the authoring architect role or `QA` in verdict mode. From Closed on, the file is immutable.
 
 ## Rules

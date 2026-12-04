@@ -5,8 +5,9 @@
 // read and nothing is written.
 const { readdirSync, readFileSync, statSync, existsSync } = require("node:fs");
 const { join, relative } = require("node:path");
-const { sections, firstTable, same } = require("./standards");
+const { sections, firstTable } = require("./standards");
 const { estimationTable } = require("./estimation");
+const { statusOf, statusKind, validationRecorded } = require("./work-status");
 
 const MAX_FILES = 600;
 
@@ -25,14 +26,34 @@ function workItems(root) {
   return out;
 }
 
-function statusOf(text) {
-  return ((text.match(/\*\*(?:Status|Estado):\*\*\s*([^\n|]+)/i) || [])[1] || "").trim();
-}
-
 function rowsOf(text, pattern) {
   const s = sections(text).find((x) => new RegExp(`^(${pattern})$`, "i").test(x.name));
   const t = s && firstTable(s.body);
   return t ? t.rows.filter((r) => (r[0] || "").replace(/[\s*-]/g, "")) : [];
+}
+
+// What one work item leaves open: milestones (the Total row included) with
+// Started and no Finished, whether it is Delivered with no validation in its
+// ## Changes, and whether its verification rows are still planned. A Closed
+// item leaves nothing open.
+function itemState(text) {
+  const status = statusOf(text);
+  const kind = statusKind(status);
+  const out = { status, kind, open: [], awaiting: false, planned: false };
+  if (kind === "closed") return out;
+  for (const r of (estimationTable(text) || { rows: [] }).rows) {
+    if (!r.milestone.replace(/[\s*-]/g, "")) continue;
+    if (r.started && r.started !== "—" && !r.finished) out.open.push({ milestone: r.milestone, started: r.started, total: r.total });
+  }
+  if (kind === "delivered" && !validationRecorded(text)) {
+    out.awaiting = true;
+    out.planned = rowsOf(text, "Verification|Verificación").some((r) => /^planned/i.test(r[4] || ""));
+  }
+  return out;
+}
+
+function readItem(file) {
+  try { return readFileSync(file, "utf8").replace(/\r\n/g, "\n"); } catch { return null; }
 }
 
 function state(root) {
@@ -40,19 +61,13 @@ function state(root) {
   const awaiting = [];
   const planned = [];
   for (const file of workItems(root)) {
-    let text;
-    try { text = readFileSync(file, "utf8").replace(/\r\n/g, "\n"); } catch { continue; }
+    const text = readItem(file);
+    if (text === null) continue;
     const rel = relative(root, file).replace(/\\/g, "/");
-    const status = statusOf(text);
-    if (/^closed|^cerrad/i.test(status)) continue;
-    for (const r of (estimationTable(text) || { rows: [] }).rows) {
-      if (r.total || !r.milestone.replace(/[\s*-]/g, "")) continue;
-      if (r.started && r.started !== "—" && !r.finished) open.push({ file: rel, milestone: r.milestone, started: r.started });
-    }
-    if (same(status, "Delivered")) {
-      awaiting.push({ file: rel });
-      if (rowsOf(text, "Verification|Verificación").some((r) => /^planned/i.test(r[4] || ""))) planned.push({ file: rel });
-    }
+    const item = itemState(text);
+    for (const o of item.open) open.push({ file: rel, ...o });
+    if (item.awaiting) awaiting.push({ file: rel, status: item.status });
+    if (item.planned) planned.push({ file: rel });
   }
   return { open, awaiting, planned };
 }
@@ -71,4 +86,4 @@ function summary(root) {
   return lines.slice(0, 6);
 }
 
-module.exports = { state, summary, workItems };
+module.exports = { state, summary, workItems, itemState, readItem };
