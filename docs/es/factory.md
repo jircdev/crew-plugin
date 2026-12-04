@@ -103,6 +103,7 @@ Solo **momentos**. El plugin anota la hora cuando empieza una sesión, cuando re
 
 - **Tu tiempo**: mientras tenés el turno, desde que empieza la sesión o el agente termina de responder hasta tu próximo prompt. Cuando tu turno dura más de 15 minutos y después escribís un prompt, sus primeros 15 minutos cuentan como tuyos (leer la respuesta, revisar el cambio) y el resto como pausa. Un turno que termina sin un prompt tuyo (la sesión se cierra) no suma más allá de 15 minutos.
 - **El trabajo del agente**: desde que mandás un prompt hasta que el agente termina de responder, contando solo los tramos con actividad. Un silencio de más de 15 minutos dentro de la respuesta (una herramienta esperando tu respuesta, una máquina suspendida) la corta: sale un intervalo por cada tramo activo, y el silencio no suma. Los dos nunca se superponen.
+- **Las esperas del agente sobre su propio trabajo**: cuando el agente deja corriendo en segundo plano un comando, un subagente, una sesión aparte o la vigilancia de un CI y termina su turno, el entorno lo despierta con un aviso cuando ese trabajo informa (un aviso de tarea, un evento de sesiones, un evento del monitor de CI). Ese turno es del agente, y también el tramo desde el final de su respuesta anterior hasta el aviso, dure lo que dure, hasta 2 horas: el agente le pasó el turno a su propio trabajo y vos quedaste libre. Un aviso que llega después de más de 2 horas (un servidor de desarrollo que se detuvo a la noche) cuenta como pausa. Un prompt que escribís mientras el trabajo corre es tuyo, como siempre: el tramo anterior es tu tiempo. Un prompt se clasifica según esté hecho solo de esos bloques de aviso; su texto se prueba en tu máquina y nunca se guarda.
 
 Para saber dónde están esos silencios, al terminar cada turno el plugin mira las marcas de tiempo de los registros del turno en la transcripción local, incluidas las de los subagentes, que trabajan en archivos aparte mientras la conversación principal queda quieta. De cada registro usa solo su hora.
 
@@ -170,7 +171,7 @@ Cuando instalás el plugin en un repositorio en el que ya venías trabajando, el
 /crew:factory backfill
 ```
 
-El agente primero muestra un resumen: para cada día, tu tiempo, el del agente y la cantidad de intervalos. No se envía nada hasta que lo mirás y decís que sí. Aplica las mismas reglas que la captura en vivo, así que el resultado es lo que la captura habría registrado, incluido el corte de una respuesta en los silencios de más de 15 minutos. Un turno que escribiste suma tu tiempo antes de él y el del agente durante él. Un turno que continúa tu trabajo sin que escribas suma solo el tiempo del agente: el encargo que abre una sesión iniciada por otra de tus sesiones, un mensaje de una de tus sesiones, o una tarea que lanzó el agente y avisa que terminó. Un turno que abre una programación, el SDK o el sistema no suma nada.
+El agente primero muestra un resumen: para cada día, tu tiempo, el del agente y la cantidad de intervalos. No se envía nada hasta que lo mirás y decís que sí. Aplica las mismas reglas que la captura en vivo, así que el resultado es lo que la captura habría registrado, incluido el corte de una respuesta en los silencios de más de 15 minutos. Un turno que escribiste suma tu tiempo antes de él y el del agente durante él. Un turno que continúa tu trabajo sin que escribas suma solo el tiempo del agente: el encargo que abre una sesión iniciada por otra de tus sesiones, un mensaje de una de tus sesiones, o una tarea que lanzó el agente y avisa que terminó. Cuando ese turno informa trabajo que el agente esperaba, la espera anterior también es tiempo del agente, como en la captura en vivo. Un turno que abre una programación, el SDK o el sistema no suma nada.
 
 Qué lee y qué envía:
 
@@ -180,6 +181,16 @@ Qué lee y qué envía:
 - Correrlo dos veces da el mismo resultado: cada intervalo reconstruido recibe siempre el mismo id.
 
 **Qué pasa al enviar.** Los intervalos reconstruidos llegan a factory como tiempo propuesto y aparecen en tu revisión semanal como cualquier otro. Si un tramo coincide con tiempo que la captura en vivo ya envió de la misma sesión, factory lo cuenta una sola vez. Los días que la captura ya envió quedan como están: su corrección es de factory. Las transcripciones de Codex todavía no se leen.
+
+### Reconstrucción de un día mal capturado
+
+Cuando la captura en vivo ya envió un día y su reparto está mal (crew 1.8.0 y anteriores contaban como tiempo tuyo las esperas sobre trabajo en segundo plano), la corrida de prueba da las cifras correctas de ese día sin enviar nada:
+
+```
+node scripts/factory-backfill.js --since 2026-12-04
+```
+
+Correla desde el repositorio vinculado, con la ruta del plugin delante de `scripts/`. La fila del día trae tu tiempo y el del agente según las reglas actuales, sobre todas las sesiones del repositorio. No agregues `--send` para un día que la captura en vivo ya envió: los tramos reconstruidos difieren de los capturados, así que factory contaría los dos. El día se corrige en factory: tus horas desde la revisión semanal, y las del agente quien administra factory, porque un registro capturado del agente no se edita desde la revisión.
 
 ## Horas del repositorio
 

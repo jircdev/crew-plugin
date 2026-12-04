@@ -2,7 +2,9 @@
 // SessionEnd, PostToolUse on edits and on two factory MCP tools). Records
 // WHEN the person and the agent were working — timestamps, session id, the
 // work block, which work item was being edited and which factory activity
-// the agent declared. Prompt content is never read: only the hook's
+// the agent declared. Prompt content is never kept: a prompt is only tested
+// in memory for being made of harness notices alone (hooks/lib/notice-prompt.js),
+// which makes it a turn the person did not type. Otherwise only the hook's
 // envelope fields (session_id, hook_event_name, cwd, tool_name,
 // tool_input.file_path, the file headers of a Codex apply_patch, and from
 // the factory tools tool_input.activityId, .action and .status). Tool
@@ -32,6 +34,7 @@ const { noticeOnce, NOTICE_FILE } = require("./lib/desktop-notice");
 const { sessionStatePath: statePath, readStateFile: readState, editedPaths } = require("./lib/capture-state");
 const { lastAnswerWords } = require("./lib/response-words");
 const { activeStretches } = require("./lib/turn-activity");
+const { noticeKind } = require("./lib/notice-prompt");
 
 const FLUSH_ON = new Set(["SessionStart", "Stop", "SessionEnd"]);
 // Problems a send can discover; each is shown once, when it first appears.
@@ -88,9 +91,19 @@ function stopEvent(input, promptAt, now) {
   return event;
 }
 
+// A prompt made only of harness notices is a turn the person did not type
+// (AgentTurn); when a notice reports work the session was waiting on, the
+// wait since the last Stop is the agent's too.
+function promptEvent(input) {
+  const kind = noticeKind(input.prompt);
+  if (!kind) return { name: "UserPromptSubmit", hint: null };
+  return kind === "wait" ? { name: "AgentTurn", hint: null, waited: true } : { name: "AgentTurn", hint: null };
+}
+
 function eventOf(input, prev, now) {
   const name = input.hook_event_name;
   if (name === "Stop") return stopEvent(input, prev.promptAt, now);
+  if (name === "UserPromptSubmit") return promptEvent(input);
   if (name !== "PostToolUse") return { name, hint: null };
   return workEvent(input) || { name, hint: editHint(input) };
 }

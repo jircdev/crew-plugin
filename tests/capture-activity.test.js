@@ -276,3 +276,76 @@ test('a rebuild from transcripts sends no work block: factory joins it to the li
   assert.equal(human.declaredTaskId, undefined);
   assert.equal(human.source, 'backfill');
 });
+
+test('a prompt made only of harness notices is told apart from one the person typed', () => {
+  const { noticeKind } = require('../hooks/lib/notice-prompt');
+  assert.equal(noticeKind('<task-notification>\n<task-id>b1</task-id>\n</task-notification>'), 'wait');
+  assert.equal(noticeKind('<system-reminder>x</system-reminder>\n<side-sessions-event>done</side-sessions-event>'), 'wait');
+  assert.equal(noticeKind('<ci-monitor-event>failed</ci-monitor-event>'), 'wait');
+  assert.equal(noticeKind('<system-reminder>only a reminder</system-reminder>'), 'notice');
+  // Anything the person wrote makes it theirs, notices around it or not.
+  assert.equal(noticeKind('<system-reminder>x</system-reminder>\nhow is it going?'), null);
+  assert.equal(noticeKind('what is a <task-notification>?'), null);
+  assert.equal(noticeKind('se publicó?'), null);
+  assert.equal(noticeKind(''), null);
+  assert.equal(noticeKind(undefined), null);
+});
+
+// The release of 2026-12-04 (session 3b988171): the person asks once, the
+// agent launches CI waits in the background and ends its turn, and each wait
+// reports back 10 to 25 minutes later. Before, every wait came out as person
+// time (its first 15 minutes) and the agent's turn after it as a typed prompt.
+test('a wait on the session\'s own background work is agent time, never the person\'s', () => {
+  let n = 0;
+  const ctx = { sessionId: 'release', projectId: PROJECT, newId: () => `id-${++n}` };
+  const prompt = { name: 'UserPromptSubmit' };
+  const notice = { name: 'AgentTurn', waited: true };
+  const stop = { name: 'Stop' };
+  let state = {};
+  const out = [];
+  for (const [event, at] of [[{ name: 'SessionStart' }, 0], [prompt, 2], [stop, 8],
+    [notice, 26], [stop, 28], [notice, 51], [stop, 52], [notice, 70], [stop, 73],
+    // The person asks how it is going while a wait runs: that turn is theirs.
+    [prompt, 80], [stop, 81], [notice, 95], [stop, 97],
+    // A notice past two hours (a server stopped long after) is a pause.
+    [notice, 240], [stop, 241],
+    // A bare reminder opens an agent turn with nothing counted before it.
+    [{ name: 'AgentTurn' }, 250], [stop, 251]]) {
+    const step = applyEvent(state, event, T0 + at * MIN, ctx);
+    state = step.state;
+    out.push(...step.intervals.map((i) => [i.kind, (Date.parse(i.startedAt) - T0) / MIN, (Date.parse(i.endedAt) - T0) / MIN, i.blockId]));
+  }
+  assert.deepEqual(out.map(([kind, from, to]) => [kind, from, to]), [
+    ['human', 0, 2], ['agent', 2, 8],
+    ['agent', 8, 26], ['agent', 26, 28], ['agent', 28, 51], ['agent', 51, 52], ['agent', 52, 70], ['agent', 70, 73],
+    ['human', 73, 80], ['agent', 80, 81], ['agent', 81, 95], ['agent', 95, 97],
+    ['agent', 240, 241],
+    ['agent', 250, 251],
+  ]);
+  const total = (kind) => out.filter((i) => i[0] === kind).reduce((s, i) => s + i[2] - i[1], 0);
+  assert.equal(total('human'), 9);
+  assert.equal(total('agent'), 90);
+  // A credited wait keeps the work block; the pause past two hours opens a new one.
+  assert.equal(new Set(out.slice(0, 12).map((i) => i[3])).size, 1);
+  assert.notEqual(out[12][3], out[11][3]);
+});
+
+test('the hook turns a task notification into agent time, wait included, and never keeps its text', t => {
+  const { dir, home } = project(t);
+  put(home, 'factory-token', 'fct_from_file\n');
+  const stoppedAt = Date.now() - 20 * MIN;
+  seedState(home, 's3', { lastEventAt: stoppedAt, promptAt: null, blockId: 'b1' });
+  runSync({ session_id: 's3', hook_event_name: 'UserPromptSubmit', cwd: dir,
+    prompt: '<task-notification>\n<task-id>bSECRET</task-id>\n<summary>SECRET</summary>\n</task-notification>' }, home);
+  const items = queued(home);
+  assert.deepEqual(items.map((i) => i.kind), ['agent']);
+  assert.equal(Date.parse(items[0].startedAt), stoppedAt);
+  assert.equal(fs.readFileSync(path.join(home, 'activity', 'queue.jsonl'), 'utf8').includes('SECRET'), false);
+  const state = JSON.parse(fs.readFileSync(path.join(home, 'activity', 's3.json'), 'utf8'));
+  assert.ok(state.promptAt >= stoppedAt + 20 * MIN - MIN, 'the notice opens an agent turn');
+  // A prompt the person typed after the same gap keeps its first 15 minutes as theirs.
+  seedState(home, 's4', { lastEventAt: stoppedAt, promptAt: null, blockId: 'b1' });
+  runSync({ session_id: 's4', hook_event_name: 'UserPromptSubmit', cwd: dir, prompt: 'how is it going?' }, home);
+  const typed = queued(home).filter((i) => i.sessionId === 's4');
+  assert.deepEqual(typed.map((i) => [i.kind, (Date.parse(i.endedAt) - Date.parse(i.startedAt)) / MIN]), [['human', 15]]);
+});

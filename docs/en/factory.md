@@ -103,6 +103,7 @@ Only **moments in time**. The plugin notes the time when a session starts, when 
 
 - **Your time**: while you have the turn, from the start of the session or the end of the agent's answer until your next prompt. When your turn lasts longer than 15 minutes and you then type a prompt, its first 15 minutes count as yours (reading the answer, reviewing the change) and the rest as a break. A turn that ends without a prompt from you (the session closes) adds nothing past 15 minutes.
 - **The agent's work**: from the moment you send a prompt until the agent finishes answering, counting only its active stretches. A silence of more than 15 minutes inside the answer (a tool waiting for you, a machine asleep) cuts it: one interval goes per active stretch, and the silence adds nothing. The two never overlap.
+- **The agent's waits on its own work**: when the agent leaves a command, a subagent, a side session or a CI watch running in the background and ends its turn, the harness wakes it with a notice once that work reports back (a task notification, a side-sessions event, a CI monitor event). That turn is the agent's, and so is the stretch from the end of its previous answer to the notice, however long, up to 2 hours: the agent handed the turn to its own work, and you were free. A notice that arrives after more than 2 hours (a dev server stopped in the evening) counts as a break. A prompt you type while the work runs is yours, as always: the stretch before it is your time. A prompt is classified by whether it is made only of those notice blocks; its text is tested on your machine and never kept.
 
 To find those silences, when each turn ends the plugin looks at the timestamps of the turn's records in the local transcript, including those of subagents, which work in separate files while the main conversation stays quiet. From each record it uses only its time.
 
@@ -170,7 +171,7 @@ When you install the plugin in a repository you were already working in, the tim
 /crew:factory backfill
 ```
 
-The agent first shows a summary: for each day, your time, the agent's time and the number of intervals. Nothing is sent until you look at it and say yes. It applies the same rules as live capture, so the result is what capture would have recorded, including the cut of an answer at silences of more than 15 minutes. A turn you typed adds your time before it and the agent's time during it. A turn that carries on your work without you typing adds the agent's time only: the brief that opens a session another of your sessions started, a message from one of your sessions, or a task the agent launched reporting back. A turn a schedule, the SDK or the system opened adds nothing.
+The agent first shows a summary: for each day, your time, the agent's time and the number of intervals. Nothing is sent until you look at it and say yes. It applies the same rules as live capture, so the result is what capture would have recorded, including the cut of an answer at silences of more than 15 minutes. A turn you typed adds your time before it and the agent's time during it. A turn that carries on your work without you typing adds the agent's time only: the brief that opens a session another of your sessions started, a message from one of your sessions, or a task the agent launched reporting back. When that turn reports work the agent was waiting on, the wait before it is the agent's time as well, as in live capture. A turn a schedule, the SDK or the system opened adds nothing.
 
 What it reads and what it sends:
 
@@ -180,6 +181,16 @@ What it reads and what it sends:
 - Running it twice adds nothing twice: each rebuilt interval gets the same id every time.
 
 **What sending does.** The rebuilt intervals reach factory as proposed time and show in your weekly review like any other. Where a stretch matches time live capture already sent for the same session, factory counts it once. Days live capture already sent stay as they are: correcting them is factory's job. Codex transcripts are not read yet.
+
+### Rebuilding a day live capture got wrong
+
+When live capture already sent a day and its split is wrong (crew 1.8.0 and earlier counted waits on background work as your time), the dry run gives the right numbers for that day without sending anything:
+
+```
+node scripts/factory-backfill.js --since 2026-12-04
+```
+
+Run it from the linked repository, with the plugin's path in front of `scripts/`. The row of the day carries your time and the agent's time as the current rules compute them, over every session of the repository. Do not add `--send` for a day live capture already sent: the rebuilt stretches differ from the captured ones, so factory would count both. Correct the day in factory instead: your hours from the weekly review, the agent's hours by whoever administers factory, because a captured agent record cannot be edited from the review.
 
 ## Repository hours
 

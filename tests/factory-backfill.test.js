@@ -50,13 +50,14 @@ const SESSION = { id: 'sess-a', records: [
   prompt(15), toolResult(16), reply(20),
 ] };
 
-// A turn a notification opened is agent time, with no person time before it.
+// A turn a notification opened is agent time, and so is the wait before it on
+// the task the agent launched: no person time before it.
 test('a transcript rebuilds the intervals live capture would have built, with the edited work item', t => {
   const w = world(t, [SESSION]);
   fs.mkdirSync(path.join(w.repo, 'docs/stories/f'), { recursive: true });
   fs.writeFileSync(path.join(w.repo, 'docs/stories/f/001-x.md'), `# 001\n- **Factory activity:** ${TASK}\n`);
   const items = rebuilt(w);
-  assert.deepEqual(spans(items), [['human', 0, 2], ['agent', 2, 10], ['agent', 11, 12], ['human', 12, 15], ['agent', 15, 20]]);
+  assert.deepEqual(spans(items), [['human', 0, 2], ['agent', 2, 10], ['agent', 10, 11], ['agent', 11, 12], ['human', 12, 15], ['agent', 15, 20]]);
   assert.ok(items.every((i) => i.source === 'backfill' && i.projectId === PROJECT && i.sessionId === 'sess-a'));
   assert.equal(items[1].taskId, TASK);
   assert.equal(JSON.stringify(items).includes('SECRET'), false);
@@ -92,14 +93,14 @@ test('the dry run shows hours per day only and sends nothing; --send sends the r
   const w = world(t, [SESSION]);
   const out = await run(w, fake);
   assert.equal(out.status, 0, out.stdout);
-  assert.match(out.stdout, /5 intervals from 1 sessions/);
+  assert.match(out.stdout, /6 intervals from 1 sessions/);
   assert.match(out.stdout, /\| Day \| Your time \(h\) \| Agent time \(h\) \| Intervals \|/);
   assert.match(out.stdout, /Nothing was sent/);
   assert.equal(/SECRET|C--repo|001-x/.test(out.stdout), false, out.stdout);
   const send = await run(w, fake, ['--send']);
   assert.equal(send.status, 0, send.stdout);
-  assert.match(send.stdout, /Sent 5 intervals/);
-  assert.equal(fake.seen.intervals.length, 5);
+  assert.match(send.stdout, /Sent 6 intervals/);
+  assert.equal(fake.seen.intervals.length, 6);
   assert.ok(fake.seen.intervals.every((i) => i.source === 'backfill' && i.sessionId === 'sess-a'));
 });
 
@@ -159,5 +160,6 @@ test('a session another session started counts its agent work, and no person tim
   const notice = prompt(30, '<task-notification>agent done</task-notification>', { turnOrigin: 'task_notification' });
   const scheduled = prompt(50, 'nightly run', { turnOrigin: 'scheduled' });
   const w = world(t, [{ id: 'side', records: [brief, reply(10), notice, reply(40), scheduled, reply(55)] }]);
-  assert.deepEqual(spans(rebuilt(w)), [['agent', 0, 10], ['agent', 30, 40]]);
+  // The 20 minutes the session waited on its background agent are agent time.
+  assert.deepEqual(spans(rebuilt(w)), [['agent', 0, 10], ['agent', 10, 30], ['agent', 30, 40]]);
 });

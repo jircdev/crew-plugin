@@ -12,6 +12,10 @@ const { readFileSync } = require("node:fs");
 const { relative, basename, isAbsolute, resolve, sep } = require("node:path");
 
 const IDLE_MS = 15 * 60 * 1000;
+// The longest wait on the session's own background work that still counts as
+// agent time. Past it the notice most likely reports something left running
+// (a dev server stopped hours later), and the gap is a pause.
+const WAIT_MAX_MS = 2 * 3600 * 1000;
 const PRESENCE = new Set(["SessionStart", "UserPromptSubmit", "AgentTurn", "Stop", "SessionEnd"]);
 const HEADER_LINES = 40;
 // `Factory activity:` is factory's current word (ADR costing/003); `Factory
@@ -145,9 +149,9 @@ function pushAgentRun(state, event, now, ctx, intervals) {
   });
 }
 
-// event: { name, hint?, taskId?, responseWords?, stretches? } — hint is only
-// present for PostToolUse edits, taskId for a "Declare", responseWords and
-// stretches for a "Stop".
+// event: { name, hint?, taskId?, responseWords?, stretches?, waited? } — hint
+// is only present for PostToolUse edits, taskId for a "Declare", responseWords
+// and stretches for a "Stop", waited for an "AgentTurn".
 // Human time runs while the person has the turn: from the end of an agent
 // reply (or the session start) to the next prompt, its first IDLE_MS when longer. Agent time
 // runs from a prompt to the end of its reply, however long it takes, so the
@@ -155,6 +159,10 @@ function pushAgentRun(state, event, now, ctx, intervals) {
 // interrupted turn, no Stop) closes that run, cut at IDLE_MS like human time.
 // An AgentTurn is a turn the person did not type (a session brief from another
 // of their sessions, a task notification): agent time, and no person time before it.
+// When it reports work the session launched and was waiting on (event.waited:
+// a background command or subagent, a side session, a CI run), the stretch
+// from the last Stop to it is agent time too, up to WAIT_MAX_MS, with no
+// pause: the agent handed the turn to its own work, not to the person.
 function applyEvent(prev, event, now, ctx) {
   const state = { lastEventAt: null, promptAt: null, taskHint: null, blockId: null, blockTaskId: null, declaredAt: null, ...prev };
   const intervals = [];
@@ -180,7 +188,9 @@ function applyEvent(prev, event, now, ctx) {
     state.promptAt = null;
   } else {
     const gap = state.lastEventAt === null ? null : now - state.lastEventAt;
-    if (gap !== null && gap > 0 && gap <= IDLE_MS && event.name !== "AgentTurn") {
+    if (event.name === "AgentTurn" && event.waited && gap !== null && gap > 0 && gap <= WAIT_MAX_MS) {
+      intervals.push(makeInterval("agent", state.lastEventAt, now, state, ctx));
+    } else if (gap !== null && gap > 0 && gap <= IDLE_MS && event.name !== "AgentTurn") {
       intervals.push(makeInterval("human", state.lastEventAt, now, state, ctx));
     } else if (gap !== null && gap > IDLE_MS) {
       // Back to type after a long gap: its first 15 minutes were the person's (reading, reviewing).
@@ -197,4 +207,4 @@ function applyEvent(prev, event, now, ctx) {
   return { state, intervals };
 }
 
-module.exports = { applyEvent, taskHintFor, factoryTaskId, factoryLinked, IDLE_MS };
+module.exports = { applyEvent, taskHintFor, factoryTaskId, factoryLinked, IDLE_MS, WAIT_MAX_MS };

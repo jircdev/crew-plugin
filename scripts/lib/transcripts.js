@@ -13,6 +13,7 @@ const { taskHintFor, IDLE_MS } = require("../../hooks/lib/activity-rules");
 const { configDir } = require("../../hooks/lib/config-dir");
 const { counterpart } = require("../../hooks/lib/main-checkout");
 const { answerRecordWords, readingTimeOn, MAX_WORDS } = require("../../hooks/lib/response-words");
+const { noticeKind } = require("../../hooks/lib/notice-prompt");
 
 const EDIT_TOOLS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
 // Text Claude Code itself puts in a user record: never a prompt the person wrote.
@@ -91,18 +92,28 @@ function startsTurn(rec) {
   return rec.type === "user" && !rec.isMeta && !rec.isSidechain && !rec.isCompactSummary && !hasToolResult(rec);
 }
 
+function textOf(rec) {
+  const content = contentOf(rec);
+  return typeof content === "string" ? content
+    : Array.isArray(content) ? content.filter((c) => c && c.type === "text").map((c) => c.text).join("\n") : "";
+}
+
 function isHumanPrompt(rec) {
   if (!startsTurn(rec) || NOT_HUMAN_ORIGIN.has(rec.turnOrigin) || rec.promptSource === "system") return false;
-  const content = contentOf(rec);
-  const text = typeof content === "string" ? content
-    : Array.isArray(content) ? content.filter((c) => c && c.type === "text").map((c) => c.text).join("\n") : "";
-  return !SYNTHETIC.test(text);
+  return !SYNTHETIC.test(textOf(rec));
 }
 
 function isAgentTurn(rec) {
   if (!startsTurn(rec) || isHumanPrompt(rec)) return false;
   const content = contentOf(rec);
   return AGENT_ORIGIN.has(rec.turnOrigin) || (typeof content === "string" && NOTIFICATION.test(content));
+}
+
+// An agent turn that reports work the session launched and was waiting on
+// (a background task, a side session, a CI run): the wait before it is the
+// agent's, as in live capture.
+function waitedTurn(rec) {
+  return rec.turnOrigin === "task_notification" || noticeKind(textOf(rec)) === "wait";
 }
 
 function editedPaths(rec) {
@@ -162,7 +173,9 @@ function eventsOf(records, root) {
   let open = null;
   let answer = null;
   for (const { at, rec } of records) {
-    if (open !== null && at - open > IDLE_MS) {
+    // A wait that ends in the notice of the session's own work is no silence:
+    // the turn it opens counts it (applyEvent, event.waited).
+    if (open !== null && at - open > IDLE_MS && !(isAgentTurn(rec) && waitedTurn(rec))) {
       events.push({ name: "Stop", at: open }, { name: "AgentTurn", at });
       open = at;
     }
@@ -171,7 +184,7 @@ function eventsOf(records, root) {
       open = null;
       answer = null;
       if (isHumanPrompt(rec)) { events.push({ name: "UserPromptSubmit", at }); open = at; }
-      else if (isAgentTurn(rec)) { events.push({ name: "AgentTurn", at }); open = at; }
+      else if (isAgentTurn(rec)) { events.push({ name: "AgentTurn", at, ...(waitedTurn(rec) ? { waited: true } : {}) }); open = at; }
       continue;
     }
     answer = trackAnswer(answer, rec);
