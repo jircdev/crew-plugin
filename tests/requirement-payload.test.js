@@ -36,6 +36,8 @@ test('status words: proposed until approved, and an unknown word is left to fact
   const of = (word) => planStatus(`# x\n\n- **Estado:** ${word}\n`);
   assert.deepEqual(['Draft', 'Propuesto', 'Ready', 'Aprobado', 'En curso', 'Entregado, falta la revisión', 'Closed', 'Someday'].map(of),
     ['proposed', 'proposed', 'approved', 'approved', 'in_progress', 'delivered', 'closed', undefined]);
+  assert.deepEqual(['Entregado en dev (2026-12-03)', 'Cerrado el 2026-11-26 por Julio', 'In progress. Production runs JAD 11'].map(of),
+    ['delivered', 'closed', 'in_progress'], 'a status line that carries notes still reads as its state');
   assert.ok(isRequirement(REL));
   assert.ok(!isRequirement('docs/requirements/billing/README.md'));
   assert.ok(!isRequirement('docs/stories/billing/001-invoice.md'));

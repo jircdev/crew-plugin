@@ -55,7 +55,7 @@ function parseStamp(cell) {
 
 function analyze(file) {
   const content = readFileSync(file, "utf8");
-  if (!/\*\*(Status|Estado):\*\*\s*(Closed|Cerrada)\b/i.test(content.slice(0, 600))) return null;
+  if (!/\*\*(Status|Estado):\*\*\s*(Closed|Cerrad[oa])\b/i.test(content.slice(0, 600))) return null;
   const table = estimationTable(content);
   if (!table) return null;
   let est = 0, actual = 0, estAi = null, actualAi = null, first = null, last = null;

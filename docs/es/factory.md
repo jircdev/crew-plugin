@@ -229,6 +229,8 @@ También se acepta `**Factory task:**`, para work items escritos antes de que fa
 | `Delivered` | En revisión |
 | `Validated`, `Closed` | Hecha |
 
+Las grafías viejas y en español se leen como su estado: `Delivered — …`, `Delivered (…)`, `Entregado`, `Entregada` y `Entregado en …` como `Delivered`, `Cerrado el …` como `Closed`. Un archivo nuevo escribe la palabra sola y lleva la rama, las fechas y las notas a `## Changes`.
+
 Factory sigue siendo dueño de la gestión: responsable, sprint, prioridad y horas. Lo que trae la sincronización va en su bloque y en su propia línea `**Estado:**`; nunca reemplaza el `Status`.
 
 Quien desarrolla también puede mover el estado desde el MCP de factory. Para ver dónde el `Status` y factory dicen cosas distintas, el skill `sync-stories` trae `drift.mjs`: lista las diferencias, no cambia nada, y decide una persona.

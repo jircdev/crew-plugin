@@ -18,11 +18,11 @@ const MAX_BODY = 100000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const STATUS = [
-  [/^(draft|proposed|propuest[oa]|borrador)$/i, "proposed"],
-  [/^(ready|approved|aprobad[oa]|list[oa])$/i, "approved"],
-  [/^(in progress|en curso|en progreso)$/i, "in_progress"],
-  [/^(delivered|validated|entregad[oa]|validad[oa])$/i, "delivered"],
-  [/^(closed|cerrad[oa])$/i, "closed"],
+  [/^(draft|proposed|propuest[oa]|borrador)\b/i, "proposed"],
+  [/^(ready|approved|aprobad[oa]|list[oa])\b/i, "approved"],
+  [/^(in progress|en curso|en progreso)\b/i, "in_progress"],
+  [/^(delivered|validated|entregad[oa]|validad[oa])\b/i, "delivered"],
+  [/^(closed|cerrad[oa])\b/i, "closed"],
 ];
 
 const isRequirement = (rel) => REQUIREMENT.test(rel);

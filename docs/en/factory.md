@@ -229,6 +229,8 @@ Add one line to the header of the story or requirement:
 | `Delivered` | En revisión |
 | `Validated`, `Closed` | Hecha |
 
+Older and Spanish spellings read as their state: `Delivered — …`, `Delivered (…)`, `Entregado`, `Entregada` and `Entregado en …` as `Delivered`, `Cerrado el …` as `Closed`. A new file writes the word alone and puts the branch, dates and notes in `## Changes`.
+
 Factory still owns the management: assignee, sprint, priority and hours. What the sync brings goes into its block and its own `**Estado:**` line; it never replaces the `Status`.
 
 A developer can also move the status from factory's MCP. To see where the `Status` and factory disagree, the `sync-stories` skill has `drift.mjs`: it lists the differences, changes nothing, and a person decides.

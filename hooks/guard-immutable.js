@@ -23,7 +23,7 @@ function isClosedWorkItem(path) {
   const inBacklog = /docs[\\/](stories|requirements)[\\/].+\.md$/i.test(path);
   if (!inBacklog || !existsSync(path)) return false;
   const header = readFileSync(path, "utf8").slice(0, 600);
-  return /\*\*(Status|Estado):\*\*\s*(Closed|Cerrada)\b/i.test(header);
+  return /\*\*(Status|Estado):\*\*\s*(Closed|Cerrad[oa])\b/i.test(header);
 }
 
 try {

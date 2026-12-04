@@ -138,14 +138,14 @@ try {
   const content = resultingContent(input, path);
   if (!content) process.exit(0);
 
-  const closing = /\*\*(Status|Estado):\*\*\s*(Closed|Cerrada)\b/i.test(content.slice(0, 600));
+  const closing = /\*\*(Status|Estado):\*\*\s*(Closed|Cerrad[oa])\b/i.test(content.slice(0, 600));
   if (!closing) process.exit(0);
 
   // Only gate the transition: if the file on disk is already Closed,
   // guard-immutable owns that case.
   if (existsSync(path)) {
     const header = readFileSync(path, "utf8").slice(0, 600);
-    if (/\*\*(Status|Estado):\*\*\s*(Closed|Cerrada)\b/i.test(header)) process.exit(0);
+    if (/\*\*(Status|Estado):\*\*\s*(Closed|Cerrad[oa])\b/i.test(header)) process.exit(0);
   }
 
   if (factory && !factoryLinked(content) && !factorySkipped(content)) {

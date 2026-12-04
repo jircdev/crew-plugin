@@ -118,3 +118,13 @@ test('archive guard: "self" runs the check over its own transcript', (t) => {
   fs.appendFileSync(transcript, '\n' + JSON.stringify({ type: 'user', message: { content: 'no' } }));
   assert.equal(archive(t, call, env), null);
 });
+
+test('a work item "Cerrado el …" is closed for the immutability guard too', (t) => {
+  const r = repo(t);
+  const file = r.put('docs/requirements/p/001-a.md', item('Cerrado el 2026-11-26 por Julio', ''));
+  const out = spawnSync(process.execPath, [path.join(root, 'hooks', 'guard-immutable.js')], {
+    input: JSON.stringify({ tool_name: 'Edit', tool_input: { file_path: file, old_string: 'x', new_string: 'y' }, cwd: r.dir }),
+    encoding: 'utf8', windowsHide: true,
+  });
+  assert.match(out.stdout, /"permissionDecision":"deny"/);
+});
