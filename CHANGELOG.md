@@ -4,6 +4,29 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-03
+
+Open work is read from the files before a session is reported closed or archived. On 2026-12-02 eight factory sessions were archived in bulk as closed because they were idle, while they still held an unrun production step, an approved plan not yet built, a delivery waiting for validation and an uncommitted work log. The same audit found the work-in-progress notice reporting 8 open milestones of which 7 were false, and missing most deliveries written as `Entregado`.
+
+### Fixed
+
+- **The Estimation reader stops at the end of the first table** ([`hooks/lib/standards.js`](hooks/lib/standards.js)): a second table in the same section, such as an "options outside the total" table, was read as milestones. On a copy of factory's `docs/requirements/` the open milestones go from 9 to 2, both real.
+- **Columns are matched by their header name** ([`hooks/lib/estimation.js`](hooks/lib/estimation.js)): a column the header does not name (Started, Finished, the hours) is a column the table does not carry. Only the row label falls back to the first column. Spanish headers (Hito, Inicio, Fin, Horas reales) read as before.
+- **A Total row with Started and no Finished is reported** as an open milestone.
+- **Delivered has every spelling** ([`hooks/lib/work-status.js`](hooks/lib/work-status.js)): `Delivered — …`, `Delivered (…)`, `Entregado`, `Entregada` and `Entregado en …` read as delivered and awaiting validation, until a dated line of `## Changes` records the validation. On factory's copy the awaiting items go from 9 to 109.
+- **`Cerrado` closes like `Cerrada`** in the immutability guard, the estimation gate at closing and `/crew:metrics`: a work item whose status reads `Cerrado el …` is frozen and counted as closed.
+- **A status line that carries notes keeps its state at commit** ([`scripts/lib/requirement-payload.js`](scripts/lib/requirement-payload.js)): `Entregado en dev (…)`, `Cerrado el … por …` or `In progress. …` reach factory as delivered, closed and in progress; before, factory kept the state it had.
+
+### Added
+
+- **Closure check** ([`scripts/closure-check.js`](scripts/closure-check.js)): over the work items and files a session touched (`--files`, `--transcript`) it lists milestones with Started and no Finished, items Delivered with no validation in `## Changes`, files the session wrote that are not committed, and the last report's unanswered question. It ends with a `Pending:` / `Pendiente:` line for the closing report. `--session` leaves a receipt and `--decided` records the person's decision.
+- **Archive guard** ([`hooks/guard-archive.js`](hooks/guard-archive.js), PreToolUse on `archive_session`): an agent's archive of a session is refused until the closure check from the last 12 hours is clean or carries the person's decision. For `self` the guard runs the check itself. Archives made from the app's own menu pass through no hook.
+- **Status vocabulary documented** in the requirement and story templates and the delivery circuit: `Draft`, `Ready`, `In progress`, `Delivered`, `Closed` in the header, with branch, dates and notes in `## Changes`. The `task-closure` skill runs the check before any closing report or archive, in every repository.
+
+### Changed
+
+- An Estimation table whose header names none of a field's columns no longer lends that field a cell by position. A project with headers in another language than English or Spanish now sees the closing gate ask for Started, Finished and the hours; renaming the header to the template's words answers it.
+
 ## [1.7.0] — 2026-11-26
 
 Requirements reach factory at the commit that carries them, with no agent having to remember the load. Captured time survives a refused token and says so, and agent work in turns the person did not type counts.

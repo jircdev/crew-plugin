@@ -133,6 +133,13 @@
       "title": "Requirements load into factory at commit",
       "summary": "In a repository linked to factory, committing a requirement file loads or updates it in factory with its milestones, both estimates and its status, and writes the Factory activity link in the file; factory.subcenter in crew.json names the default cost center. A refused or expired token keeps the captured time and alerts on every prompt; worktrees use their repository's link; agent turns the person did not type count as agent time. The load needs the factory version that serves POST /activity/requirements; until then the commit goes on and the file waits in a local queue.",
       "doc": "CHANGELOG.md"
+    },
+    {
+      "version": "1.8.0",
+      "required": false,
+      "title": "Open work is read from the files before a session closes",
+      "summary": "The work-in-progress notice reads only the first table under Estimation and matches its columns by name, so an options table no longer shows as open milestones; a Total row with Started and no Finished is reported. Delivered also reads as Delivered — …, Delivered (…), Entregado and Entregada, and Cerrado closes like Cerrada. A closure check (scripts/closure-check.js) lists open milestones, unvalidated deliveries, uncommitted files and the last unanswered question, and the archive guard refuses an agent's archive_session until it is clean or the person decided. Nothing to configure.",
+      "doc": "CHANGELOG.md"
     }
   ]
 }
