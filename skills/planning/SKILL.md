@@ -39,6 +39,13 @@ A project declares how it plans and sizes work in its own `docs/requirements/REA
 - When the request asks for a link, a doc or an artifact, publish it **after** the files exist, as a summary that names the repo path as its source. Never put estimate tables only in the view: the view may summarize totals; the milestones live in the files.
 - A plan that exists only in chat or only in an external doc is a defect, whatever the request's wording.
 
+**Each work item reads on its own.** Whoever takes a work item has only that file, and maybe the plan README, in front of them. They should not need the project history, the chat or the rest of the plan to understand what it solves and why.
+
+- **Every reference is a link with a title.** Another work item, an ADR, a story, a client decision or an open question is named by what it is, linked to where it is explained: `[Cash close and reconciliation](026-cash-close.md)`, `[versioned master data](../../decisions/0010-versioned-masters.md)`. A bare code ("decision 0014", "see 026", "D02", "T01") makes the reader go and look it up. The code may go next to the title, in parentheses, and never in its place. This holds in the `Depends on` and `Blocked` lines, in the body and in the plan README.
+- **The context explains instead of pointing.** The `Context` section says, in plain words, what is already settled that this item builds on, what is still open and why this item comes where it does in the plan. Linking a decision does not replace saying what it decided in one sentence.
+- **Domain terms get one line the first time.** A term the reader may not know (a fiscal code, an internal system name, an acronym) carries a short explanation or a link to the glossary in each work item that uses it, because each item is read alone.
+- **Check before presenting:** read each work item as someone who never saw the plan. A code without a link, a "the pending point" without saying which, or a context that only lists items without saying what they solve gets fixed before the plan is delivered.
+
 ## 4. Estimation happens at two levels — respect which one you are at
 
 - **Project level** (a brief, a proposal awaiting go/no-go): rough magnitude only. No milestone breakdown.

@@ -48,13 +48,13 @@ Mandatory for every person or agent that writes a plan or sizes work in this rep
 - **Date:** YYYY-MM-DD
 - **Author role:** SYS | DA | INFRA | ...
 - **Branch:** (on In progress: `req/<plan>-NNN-slug`)
-- **Depends on:** (requirements, stories, or ADRs that must land first; "None" if none)
+- **Depends on:** (requirements, stories, or ADRs that must land first, each as a link with its title: `[Title](NNN-slug.md)`; "None" if none)
 - **Size:** (optional) trivial | small | standard | large
 - **Blocked:** (optional) owner — what is needed; only while waiting on a person's decision, removed when answered
 
 ## Context
 
-(What motivates this work. 2-4 paragraphs max.)
+(What motivates this work, readable without the project history: what is already settled, what is still open and why this item comes now. Every reference is a link with its title, never a bare code. 2-4 paragraphs max.)
 
 ## Goal
 

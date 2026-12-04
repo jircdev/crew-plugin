@@ -50,7 +50,7 @@ Until Closed, the story is editable. Any criteria change after In progress is lo
 - **Feature:** <feature> ([README](README.md))
 - **Date:** YYYY-MM-DD
 - **Branch:** (on In progress: `story/<feature>-NNN-slug`)
-- **Depends on:** (stories or ADRs that must land first; "None" if none)
+- **Depends on:** (stories or ADRs that must land first, each as a link with its title: `[Title](NNN-slug.md)`; "None" if none)
 - **Size:** (optional) trivial | small | standard | large
 - **Blocked:** (optional) owner — what is needed; only while waiting on a person's decision, removed when answered
 - **Factory activity:** (optional) factory mode only: the activity's uuid
