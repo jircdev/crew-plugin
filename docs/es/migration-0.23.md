@@ -2,7 +2,7 @@
 
 Dos cambios llegan a los repos existentes. Uno puede bloquear un cierre el mismo día que actualices, así que conviene dedicarle dos minutos ahora.
 
-## Qué cambió, en un párrafo
+## Resumen
 
 Las tablas de estimación ahora cierran con una fila **Total**, y todo work item declara **cómo se verificó** en una tabla `## Verification` escrita en planning. Lo primero es obligatorio en todos lados donde ya corría la puerta de estimación. Lo segundo solo obliga donde el proyecto declara una sección `testing` en `crew.json` — declararla es lo que convierte la tabla en compuerta.
 
@@ -53,13 +53,13 @@ Vale en **ambos** modos y no depende de `metrics`: la puerta de estimación es l
 
 **`no verificado` es una fila válida.** La puerta pide un registro honesto, aunque quede incompleto. Lo que rechaza es el silencio, porque desde afuera una fila ausente y una cubierta se ven idénticas.
 
-## Por qué existe
+## Motivo
 
 Un plan que lleva "tests" como un bullet suelto esconde el número más grande de la estimación. El caso que originó este cambio: un frontend sin ninguna infraestructura de test — sin runner, sin specs, sin paso de CI que corra nada — donde el plan decía "tests" y el costo real de dejar el trabajo verificable fue un 50% más sobre la estimación completa, descubierto después de haberla entregado.
 
 La tabla fuerza la pregunta en planning, donde es barata: por cada comportamiento, en qué nivel, con qué arnés, y qué queda descubierto.
 
-## Lo que el plugin sigue sin hacer
+## Límites vigentes
 
 Nombrar tu herramienta de test. `e2e.kind` es una etiqueta libre — como se llame tu arnés va ahí, y todos los roles derivan de tu declaración. Un estándar que impusiera una herramienta concreta produciría specs que no corren en todo repo que use otra, y una tabla de verificación que se lee cubierta mientras no se ejecuta nada.
 

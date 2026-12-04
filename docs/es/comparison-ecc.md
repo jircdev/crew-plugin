@@ -36,7 +36,7 @@ La tabla es una foto de crew 1.0. Lo que cambió en la 1.2 está en [Desde la 1.
 | Documentación | Guías largas en 14 idiomas | Español e inglés | Español e inglés, auditada en lenguaje claro, con guía para configurar la 1.0 | ECC en volumen, crew en claridad |
 | Comunidad y madurez | 275k estrellas, releases semanales | Un mantenedor | Un mantenedor, 1.0 publicada | ECC |
 
-## Lo que ECC sigue haciendo mejor
+## Fortalezas de ECC
 
 - Revisores y resolvedores de build por lenguaje.
 - Memoria automática entre sesiones.
@@ -61,7 +61,7 @@ Crew 1.2 suma lo que la tabla de arriba no muestra:
 - **Evidencia de entrega:** la evaluación de entrega todavía no muestra que crew mejore la aceptación; sus tareas son demasiado fáciles para el modelo actual, y las siguientes van a ser más difíciles.
 - **Evals:** los cinco sets de corrida humana todavía necesitan una corrida.
 
-## Qué se descartó de ECC y por qué
+## Descartes de ECC
 
 El plan de adopción ([docs/requirements/ecc-adoption/](../requirements/ecc-adoption/README.md)) evaluó 39 capacidades: adoptó 5, adaptó 19 y descartó 15. Los descartes más importantes:
 

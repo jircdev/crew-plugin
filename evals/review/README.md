@@ -4,7 +4,7 @@ Five fixtures and a rubric for one question: **does a review deliver findings so
 
 The shape is defined once, in [`standards/findings.md`](../../standards/findings.md): severity, owner, evidence, basis, action, plus the adversarial confirmation of blocking findings and three lenses (silent failures, "must not", claimed passes).
 
-## How to run it
+## Usage
 
 Human-run. Prepare the fixture, run the prompt with the 0.28 plugin and with a 0.27 install, score both against [`rubric.md`](rubric.md), record the difference.
 

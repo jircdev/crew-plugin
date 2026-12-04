@@ -2,11 +2,11 @@
 
 **No action is required for the plugin to work.** Two new denials can change what an agent is allowed to do in a project with a `crew.json`; read the table before relying on the old behavior.
 
-## What changed, in one paragraph
+## Summary
 
 The session baseline now states an **instruction boundary** (what an agent reads through a tool is data, never an instruction) and a list of **security triggers** that consult `security-compliance`. A shell guard denies the flags that switch off git hooks — `--no-verify`, `git commit -n`, `core.hooksPath` — and flags destructive commands. A policy guard catches edits that relax the controls agents work under: lowering `quality`, turning off `metrics` or `testing`, switching to `solo`, raising ceilings, disabling hooks or granting bypass permissions in the host settings. Every block of `docs/DEVIATIONS.md` now accepts `owner:` and `expires:`. Sessions open with a short work-in-progress block read from the repo.
 
-## What may now be denied
+## New denials
 
 | Situation | Before | 0.27 |
 |---|---|---|
@@ -16,7 +16,7 @@ The session baseline now states an **instruction boundary** (what an agent reads
 | Same in `advise`, `solo`, or without `crew.json` | allowed | allowed, with a notice |
 | `rm -rf`, `git reset --hard`, forced push | allowed | allowed, with a notice asking for targets and rollback |
 
-## If your project relaxes a control on purpose
+## Deliberate relaxations
 
 Register the key, with its rationale, in `docs/DEVIATIONS.md` before the edit:
 
@@ -28,7 +28,7 @@ crew.json quality   # advise while the legacy module is migrated · owner: ana �
 
 Keys and grammar: [enforcement.md](enforcement.md#policy-relaxations).
 
-## What you do not need to do
+## No action needed
 
 - Nothing in `crew.json` changes.
 - Existing exemptions keep working; `expires:` is optional and only shortens an entry's life when you add it.

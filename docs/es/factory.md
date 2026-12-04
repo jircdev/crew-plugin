@@ -2,13 +2,13 @@
 
 Algunos proyectos llevan su trabajo y su tiempo en factory, el sistema de gestión de Baleares. En esos proyectos crew reparte el trabajo en dos lugares. El repositorio guarda la **especificación**: la historia o el requerimiento, con sus criterios de aceptación. Factory guarda la **actividad**: su estimación, su estado y las horas que se le dedicaron. Una línea en la cabecera de la historia une las dos. Esta página explica el circuito para las personas que trabajan en un proyecto así.
 
-## Qué cambia para vos
+## Cambios para vos
 
 - Dejás de completar timestamps a mano. Mientras usás Claude Code o Codex, el plugin registra en segundo plano cuándo trabajaron vos y el agente.
 - Las estimaciones se cargan y se revisan en factory. Una historia se cierra cuando enlaza su actividad de factory; en este modo la tabla `## Estimation` es opcional.
 - Una vez por semana revisás el tiempo que capturó el plugin y lo confirmás en factory. Solo el tiempo confirmado cuenta como trabajado.
 
-## Cómo se configura
+## Configuración
 
 Son dos pasos, los dos se escriben en el chat. El primero se hace una vez por máquina; el segundo, una vez por repositorio, y quien lo hace primero commitea el resultado para el equipo.
 
@@ -43,7 +43,7 @@ El agente pregunta antes de escribir, porque `crew.json` es compartido por todo 
 
 **El entorno de producción de factory todavía no está listo.** Por ahora el equipo trabaja contra `dev`: poné `CREW_FACTORY_ENV=dev` en tu máquina antes del login, y la primera persona que vincula el repositorio agrega `--set-environment` para que `crew.json` reciba `"environment": "dev"` junto con el id del proyecto.
 
-Los ids de proyecto cambian entre entornos de factory. Cuando tu máquina apunta a un entorno distinto del de `crew.json` (ver [Con qué factory hablás](#con-qué-factory-hablás)), `link` se detiene y lo dice; escribe el entorno en `crew.json` solo si se lo pedís. Un repositorio ya vinculado a otro proyecto también cambia solo a pedido.
+Los ids de proyecto cambian entre entornos de factory. Cuando tu máquina apunta a un entorno distinto del de `crew.json` (ver [Instancia de factory](#instancia-de-factory)), `link` se detiene y lo dice; escribe el entorno en `crew.json` solo si se lo pedís. Un repositorio ya vinculado a otro proyecto también cambia solo a pedido.
 
 **Revisar y desconectar.**
 
@@ -75,7 +75,7 @@ claude mcp remove factory --scope user
 Para el entorno de desarrollo, usá `api.dev.factory.balearesgroup.com`. Después `claude mcp list` tiene que mostrar `factory: … ✔ Connected`; las herramientas aparecen en las sesiones que abras desde ahí.
 
 - **Las sesiones abiertas no lo ven.** Claude Code carga los servidores MCP al abrir una sesión: si registraste factory con una sesión abierta, cerrala y abrí otra.
-- **El entorno sale de `crew.json`.** Por defecto el plugin habla con prod; un repositorio con `"environment": "dev"` en su bloque `factory` hace que el login y este comando usen dev (ver [Con qué factory hablás](#con-qué-factory-hablás)).
+- **El entorno sale de `crew.json`.** Por defecto el plugin habla con prod; un repositorio con `"environment": "dev"` en su bloque `factory` hace que el login y este comando usen dev (ver [Instancia de factory](#instancia-de-factory)).
 - **Volvé a registrarlo después de cada login.** El registro guarda una copia del token en la configuración de Claude Code, así que un login nuevo (o un token vencido) lo deja desactualizado.
 - **No lo registres con `${FACTORY_TOKEN}`** salvo que esa variable tenga de verdad el token en la terminal donde corrés el comando; el login nunca la crea. En PowerShell, `${FACTORY_TOKEN}` es una variable de PowerShell y no la de entorno (`$env:FACTORY_TOKEN`). En cualquiera de los dos casos el servidor queda con un `Bearer` vacío y cada llamada responde 401 "No personal access token provided".
 - Un servidor registrado antes sin `--scope user` queda en ese proyecto y gana sobre el de usuario: borralo ahí con `claude mcp remove factory`.
@@ -84,7 +84,7 @@ Para el entorno de desarrollo, usá `api.dev.factory.balearesgroup.com`. Despué
 
 En Codex, agregá el servidor en `~/.codex/config.toml` con `url = "https://api.factory.balearesgroup.com/api/v1/mcp"` y `bearer_token_env_var = "FACTORY_TOKEN"`, y definí `FACTORY_TOKEN` en el entorno desde el que arranca Codex: Codex lee solo la variable, no el archivo.
 
-## Con qué factory hablás
+## Instancia de factory
 
 | Entorno | API | Web |
 |---|---|---|
@@ -97,7 +97,7 @@ El token es uno solo por máquina (`~/.crew/factory-token`). Si cambiás de ento
 
 **Worktrees.** Un worktree de git del repositorio (en `.claude/worktrees/` o en cualquier otra carpeta) es el mismo repositorio: su tiempo va al factory y al proyecto que nombra el `crew.json` del checkout principal, aunque la copia del worktree, cortada de una rama más vieja, apunte a otro lado. La copia del worktree cuenta solo cuando el checkout principal no declara vínculo con factory.
 
-## Qué se captura
+## Datos capturados
 
 Solo **momentos**. El plugin anota la hora cuando empieza una sesión, cuando recibe un prompt tuyo, cuando el agente termina de responder y cuando la sesión termina. Con esos momentos arma dos clases de intervalo:
 
@@ -134,7 +134,7 @@ Los turnos seguidos de una sesión forman un **bloque de trabajo**, que en facto
 
 El tiempo recuperado de las transcripciones no lleva bloque: factory lo suma al bloque de la misma sesión que ya llegó en vivo, o arma uno por sesión y pausa.
 
-## Cuando factory tiene un problema
+## Fallas de factory
 
 Un problema de factory nunca rompe ni demora tu sesión. Los hooks de captura solo hablan con factory cuando empieza una sesión, cuando el agente termina una respuesta y cuando la sesión termina, con un límite de 2,5 segundos.
 
@@ -162,7 +162,7 @@ Cada caso deja una línea en `~/.crew/activity/errors.log`, con la hora, el cód
 
 Un factory que no responde, o que responde con error, se resuelve solo y mantiene el tiempo en la cola, así que no tiene mensaje propio. El agente recibe las mismas frases al empezar la sesión, y en cada prompt mientras haga falta un login, así puede ofrecerte correr `/crew:factory login` por vos: el login abre factory en el navegador y espera tu aprobación ahí. `CREW_NOTIFY=off` apaga la notificación de escritorio.
 
-## Recuperar el tiempo anterior a vincular un repositorio
+## Recuperación previa al vínculo
 
 Cuando instalás el plugin en un repositorio en el que ya venías trabajando, el tiempo de antes de vincularlo no llegó a factory. Se puede reconstruir desde las transcripciones que Claude Code guarda en tu máquina, una vez, después de `/crew:factory link`. Se corre a pedido desde el repositorio vinculado:
 
@@ -181,7 +181,7 @@ Qué lee y qué envía:
 
 **Qué pasa al enviar.** Los intervalos reconstruidos llegan a factory como tiempo propuesto y aparecen en tu revisión semanal como cualquier otro. Si un tramo coincide con tiempo que la captura en vivo ya envió de la misma sesión, factory lo cuenta una sola vez. Los días que la captura ya envió quedan como están: su corrección es de factory. Las transcripciones de Codex todavía no se leen.
 
-## Cargar las horas que anotó un repositorio
+## Horas del repositorio
 
 Los equipos anotan en sus repositorios cuándo empezó y terminó cada hito (la tabla `## Estimation` de cada historia y requerimiento) y llevan registros de trabajo con su duración. Factory puede convertir esa historia en horas de cada persona:
 
@@ -199,7 +199,7 @@ El agente lee el repositorio con un script, guarda en factory cada historia y re
 
 Las reglas que aplica factory están en su guía «Horas desde los repositorios».
 
-## Enlazar una historia con su actividad
+## Enlace historia–actividad
 
 Agregá una línea en la cabecera de la historia o el requerimiento:
 
@@ -235,7 +235,7 @@ Factory sigue siendo dueño de la gestión: responsable, sprint, prioridad y hor
 
 Quien desarrolla también puede mover el estado desde el MCP de factory. Para ver dónde el `Status` y factory dicen cosas distintas, el skill `sync-stories` trae `drift.mjs`: lista las diferencias, no cambia nada, y decide una persona.
 
-## Los requerimientos se cargan al commitear
+## Carga de requerimientos al commitear
 
 En un repositorio vinculado a factory, un requerimiento llega a factory cuando su archivo entra en un commit. Nadie tiene que acordarse de cargarlo y ninguna instrucción para agentes participa: lo hace un paso del gancho de commit.
 
@@ -263,7 +263,7 @@ En un repositorio vinculado a factory, un requerimiento llega a factory cuando s
 
 El lado de factory (quién puede cargar, qué verifica factory, qué ve cada actor) está en la guía de factory «Carga automática de requerimientos».
 
-## Pausar la captura
+## Pausa de la captura
 
 Cualquiera de estas alcanza:
 
@@ -273,7 +273,7 @@ Cualquiera de estas alcanza:
 
 Mientras está pausada, el plugin no escribe nada, ni siquiera localmente. Para dejar de mandar solo la cantidad de palabras de las respuestas y seguir capturando el tiempo, usá `CREW_READING_TIME=off` (ver [Tiempo de lectura](#tiempo-de-lectura)).
 
-## Cierre de una tarea
+## Cierre de tarea
 
 Tus horas se preguntan una sola vez, en el commit que cierra la tarea.
 
@@ -285,10 +285,10 @@ Tus horas se preguntan una sola vez, en el commit que cierra la tarea.
 
 Si no respondes, nada se frena: la tarea queda cerrada y las horas esperan como propuesta en **Mis horas**. Si después pides cambios, el agente reabre la tarea y pregunta solo por el tiempo nuevo. La revisión humana es opcional y ya no deja una tarea abierta. El agente sigue este circuito con la skill `task-closure`. Del comando, el plugin solo mira si es un commit; el mensaje, los archivos y el diff quedan sin leer. Corre en modo `team` y calla en modo `solo`, fuera de factory y sin token.
 
-## Tu revisión semanal
+## Revisión semanal
 
 El tiempo capturado es una propuesta. Una vez por semana abrí **Mis horas** en factory. Vas a ver los días que el plugin armó con tus intervalos, agrupados por actividad. Ajustá lo que haga falta (una actividad con horas equivocadas, una reunión lejos del teclado) y confirmá la semana. Las horas confirmadas son las que cuentan en las horas consumidas de cada actividad, en el pronóstico del proyecto y en `/crew:metrics`.
 
-## Ver los números
+## Números
 
 `/crew:metrics` en un proyecto factory muestra el backlog como un árbol de actividades, con la estimación original y la vigente de cada una, sus horas consumidas propias y su desviación, más las horas cotizadas, consumidas, pendientes y el pronóstico del proyecto. Si factory no puede responder, muestra el reporte local después de una línea de aviso. Detalle en [metrics.md](metrics.md#modo-factory).

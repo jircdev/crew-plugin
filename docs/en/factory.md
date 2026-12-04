@@ -2,13 +2,13 @@
 
 Some projects keep their work and their work time in factory, Baleares' management system. In those projects crew splits the work in two places. The repository keeps the **spec**: the story or requirement, with its acceptance criteria. Factory keeps the **activity**: its estimate, its state and the hours spent on it. One line in the header of the story ties the two together. This page explains the circuit for the people who work in such a project.
 
-## What changes for you
+## Changes for you
 
 - You stop filling timestamps by hand. While you use Claude Code or Codex, the plugin records in the background when you and the agent were working.
 - Estimates are set and revised in factory. A story closes when it links its factory activity; an `## Estimation` table is optional in this mode.
 - Once a week you review the time the plugin captured and confirm it in factory. Only confirmed time counts as worked time.
 
-## Setting it up
+## Setup
 
 Two steps, both typed in the chat. The first is once per machine; the second is once per repository, and whoever does it first commits the result for the team.
 
@@ -43,7 +43,7 @@ The agent asks before writing, because `crew.json` is shared by the whole team. 
 
 **Factory's production environment is not ready yet.** For now the team works against `dev`: set `CREW_FACTORY_ENV=dev` on your machine before the login, and the first person to link the repository adds `--set-environment` so `crew.json` gets `"environment": "dev"` along with the project id.
 
-Project ids differ between factory's environments. When your machine points at another environment than the one in `crew.json` (see [Which factory you talk to](#which-factory-you-talk-to)), `link` stops and says so; it writes the environment into `crew.json` only when you ask for it. A repository already linked to another project changes only on request, too.
+Project ids differ between factory's environments. When your machine points at another environment than the one in `crew.json` (see [Factory instance](#factory-instance)), `link` stops and says so; it writes the environment into `crew.json` only when you ask for it. A repository already linked to another project changes only on request, too.
 
 **Checking and disconnecting.**
 
@@ -75,7 +75,7 @@ claude mcp remove factory --scope user
 For the development environment, use `api.dev.factory.balearesgroup.com`. `claude mcp list` should then show `factory: … ✔ Connected`; the tools appear in sessions started after that.
 
 - **Open sessions do not see it.** Claude Code loads MCP servers when a session starts: if you registered factory with a session open, close it and start another.
-- **The environment comes from `crew.json`.** The plugin talks to prod by default; a repository with `"environment": "dev"` in its `factory` block makes the login and this command use dev (see [Which factory you talk to](#which-factory-you-talk-to)).
+- **The environment comes from `crew.json`.** The plugin talks to prod by default; a repository with `"environment": "dev"` in its `factory` block makes the login and this command use dev (see [Factory instance](#factory-instance)).
 - **Register again after every login.** The registration keeps a copy of the token in Claude Code's configuration, so a new login (or an expired token) leaves it stale.
 - **Do not register with `${FACTORY_TOKEN}`** unless that variable really holds the token in the shell you run the command from; the login never sets it. In PowerShell `${FACTORY_TOKEN}` is a PowerShell variable, not the environment one (`$env:FACTORY_TOKEN`). Either way the server is stored with an empty bearer and every call answers 401 "No personal access token provided".
 - A server registered earlier without `--scope user` stays in that project and wins over the user-scoped one: remove it there with `claude mcp remove factory`.
@@ -84,7 +84,7 @@ For the development environment, use `api.dev.factory.balearesgroup.com`. `claud
 
 In Codex, add the server to `~/.codex/config.toml` with `url = "https://api.factory.balearesgroup.com/api/v1/mcp"` and `bearer_token_env_var = "FACTORY_TOKEN"`, and set `FACTORY_TOKEN` in the environment Codex starts from: Codex reads only the variable, not the file.
 
-## Which factory you talk to
+## Factory instance
 
 | Environment | API | Web |
 |---|---|---|
@@ -97,7 +97,7 @@ There is one token per machine (`~/.crew/factory-token`). If you switch environm
 
 **Worktrees.** A git worktree of the repository (under `.claude/worktrees/` or in any other folder) is the same repository: its time goes to the factory and project the main checkout's `crew.json` names, even when the worktree's own copy, cut from an older branch, still points somewhere else. The worktree's copy counts only when the main checkout declares no factory link.
 
-## What is captured
+## Captured data
 
 Only **moments in time**. The plugin notes the time when a session starts, when it receives a prompt from you, when the agent finishes answering, and when the session ends. From those moments it builds two kinds of interval:
 
@@ -134,7 +134,7 @@ Consecutive turns of a session form a **work block**, which factory reviews at o
 
 Time recovered from transcripts carries no block: factory joins it to the session's block that arrived live, or groups it by session and pause.
 
-## When factory has a problem
+## Factory failures
 
 A factory problem never breaks or slows your session. The capture hooks only talk to factory when a session starts, when the agent finishes an answer and when the session ends, with a 2.5-second limit.
 
@@ -162,7 +162,7 @@ Each of these leaves one line in `~/.crew/activity/errors.log`, with the time, t
 
 A factory that does not answer, or answers with an error, fixes itself and keeps the time queued, so it gets no message of its own. The agent receives the same sentences at session start, and on every prompt while a login is needed, so it can offer to run `/crew:factory login` for you: the login opens factory in the browser and waits for your approval there. `CREW_NOTIFY=off` turns the desktop notification off.
 
-## Recovering the time before a repository was linked
+## Backfill before linking
 
 When you install the plugin in a repository you were already working in, the time before linking it never reached factory. It can be rebuilt from the transcripts Claude Code keeps on your machine, once, after `/crew:factory link`. Run it on request from the linked repository:
 
@@ -181,7 +181,7 @@ What it reads and what it sends:
 
 **What sending does.** The rebuilt intervals reach factory as proposed time and show in your weekly review like any other. Where a stretch matches time live capture already sent for the same session, factory counts it once. Days live capture already sent stay as they are: correcting them is factory's job. Codex transcripts are not read yet.
 
-## Loading the hours a repository recorded
+## Repository hours
 
 Teams write in their repositories when each milestone started and finished (the `## Estimation` table of each story and requirement) and keep work logs with a duration. Factory can turn that history into hours of each person:
 
@@ -199,7 +199,7 @@ The agent reads the repository with a script, saves each story and requirement i
 
 The rules factory applies are in factory's guide "Horas desde los repositorios".
 
-## Linking a story to its activity
+## Story–activity link
 
 Add one line to the header of the story or requirement:
 
@@ -235,7 +235,7 @@ Factory still owns the management: assignee, sprint, priority and hours. What th
 
 A developer can also move the status from factory's MCP. To see where the `Status` and factory disagree, the `sync-stories` skill has `drift.mjs`: it lists the differences, changes nothing, and a person decides.
 
-## Requirements load at commit
+## Requirement loading at commit
 
 In a repository linked to factory, a requirement reaches factory when its file enters a commit. Nobody has to remember to load it, and no agent instruction is involved: a step of the commit hook does it.
 
@@ -263,7 +263,7 @@ In a repository linked to factory, a requirement reaches factory when its file e
 
 The factory side (who may load, what factory checks, what each actor sees) is in factory's guide "Carga automática de requerimientos".
 
-## Pausing capture
+## Capture pause
 
 Any one of these is enough:
 
@@ -273,7 +273,7 @@ Any one of these is enough:
 
 While paused, the plugin writes nothing at all, not even locally. To stop sending only the word count of the answers and keep capturing time, use `CREW_READING_TIME=off` (see [Reading time](#reading-time)).
 
-## Closing a task
+## Task closure
 
 Your hours are asked once, at the commit that closes the task.
 
@@ -285,10 +285,10 @@ Your hours are asked once, at the commit that closes the task.
 
 If you do not answer, nothing stops: the task stays closed and the hours wait as a proposal in **Mis horas**. If you ask for changes later, the agent reopens the task and asks only about the new time. A human review is optional and no longer keeps a task open. The agent follows this through the `task-closure` skill. From the command, the plugin only looks at whether it is a commit; the message, the files and the diff stay unread. It runs in `team` mode and stays silent in `solo` mode, outside factory and without a token.
 
-## Your weekly review
+## Weekly review
 
 Captured time is a proposal. Once a week, open **Mis horas** in factory. You will see the days the plugin assembled from your intervals, grouped by activity. Adjust what needs adjusting (an activity that got the wrong hours, a meeting that happened away from the keyboard) and confirm the week. Confirmed hours are the ones that count toward each activity's consumed hours, the project's forecast and `/crew:metrics`.
 
-## Seeing the numbers
+## Numbers
 
 `/crew:metrics` in a factory project prints the backlog as a tree of activities, with each one's original and current estimate, its own consumed hours and its deviation, plus the project's quoted, consumed, pending and forecast hours. When factory cannot answer, it shows the local report after a one-line notice. Details in [metrics.md](metrics.md#factory-mode).

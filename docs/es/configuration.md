@@ -2,11 +2,11 @@
 
 `crew.json` es el archivo de política del proyecto para los guards del crew: un JSON pequeño en la raíz que decide qué reglas se aplican y con qué dureza. Cada valor es explícito — el archivo *es* la política, visible y versionada junto al código. Cuando un guard te bloquea y querés saber por qué, esta página te dice a qué campo obedeció; los mensajes de denegación están catalogados en [enforcement.md](enforcement.md).
 
-## Cómo lo encuentran los guards
+## Búsqueda
 
 Cada guard resuelve la configuración subiendo desde el directorio del archivo que se está editando (o desde el directorio de trabajo de la sesión, como fallback), buscando `crew.json`, hasta 30 niveles o la raíz del filesystem. Gana el primer `crew.json` encontrado. En un monorepo, cada proyecto puede llevar su propio `crew.json` y cada edición se rige por el más cercano hacia arriba. Lector: [`../../hooks/lib/config.js`](../../hooks/lib/config.js).
 
-## La regla legacy — sin `crew.json`
+## Regla legacy (sin `crew.json`)
 
 **Sin `crew.json` (o con JSON inválido), los guards que ya existían en v0.19.1 se comportan exactamente como entonces.** El lector no devuelve nada y cada guard cae a su comportamiento pre-configuración. Los guards agregados después (forma, shell, políticas) solo avisan; la [matriz](#matriz-de-comportamiento--guard--config) lo detalla:
 
@@ -26,7 +26,7 @@ Dos consecuencias. Primera, el plugin **no tiene defaults ocultos**: los valores
 | `metrics` | `true` \| `false` | `false` | La disciplina de timestamps de estimación. Solo el literal `true` la activa. |
 | `quality` | `"advise"` \| `"enforce"` \| `"off"` | `"enforce"` | Qué hace el guard de calidad en tiempo de escritura ante una violación de techo. Valores desconocidos caen a `"enforce"`. |
 | `ceilings` | objeto `{ kind: líneas }` | `{}` | Overrides por tipo de los techos de líneas por archivo. Valores no-objeto caen a `{}`. |
-| `configuredWith` | string de versión | `null` | Dato de estado: con qué versión del plugin se configuró este proyecto por última vez. Ningún comportamiento lo usa para decidir; ver [La marca](#la-marca-configuredwith). |
+| `configuredWith` | string de versión | `null` | Dato de estado: con qué versión del plugin se configuró este proyecto por última vez. Ningún comportamiento lo usa para decidir; ver [Marca](#marca-configuredwith). |
 | `design` | objeto | `null` | Qué *puede hacer* este proyecto para el trabajo de interfaz. Nada se concede por defecto; ver [Capacidades de diseño](#capacidades-de-diseño). |
 | `testing` | objeto (`guide`, `e2e`, `commands`, `receipts`, `criteria`) | `null` | Qué puede verificar este proyecto y con qué. Declararlo convierte la tabla de verificación en compuerta de cierre; ver [Capacidades de testing](#capacidades-de-testing). |
 | `stack` | objeto (`specs`) | `null` | Dónde vive el conocimiento del stack de este proyecto, por área. El plugin no trae ninguno; ver [Especificaciones de stack](#especificaciones-de-stack). |
@@ -236,13 +236,13 @@ Un proyecto cuyas actividades y tiempo de trabajo se gestionan en factory lo dec
 | `url` | no | — | Una base de API completa para cualquier otro host (un factory local, por ejemplo). Reemplaza a `environment`. |
 | `web` | no | — | La base web donde las personas aprueban `/crew:factory login`, cuando `url` apunta a un lugar sin dirección web conocida. |
 | `capture` | no | `true` | Si los hooks de actividad registran el tiempo de trabajo de este proyecto. `false` pausa la captura para todas las personas que trabajan en el repositorio y calla el recordatorio de vincularlo. |
-| `subcenter` | no | — | El subcentro donde se carga un requerimiento de este repositorio cuando su cabecera no nombra uno: un nombre del proyecto en factory (`"MVP"`) o su identificador. Sin esta clave, factory usa el principal del proyecto. Ver [Los requerimientos se cargan al commitear](factory.md#los-requerimientos-se-cargan-al-commitear). |
+| `subcenter` | no | — | El subcentro donde se carga un requerimiento de este repositorio cuando su cabecera no nombra uno: un nombre del proyecto en factory (`"MVP"`) o su identificador. Sin esta clave, factory usa el principal del proyecto. Ver [Carga de requerimientos al commitear](factory.md#carga-de-requerimientos-al-commitear). |
 
 Una persona puede apuntar su propia máquina a otro lado sin editar el archivo compartido: `CREW_FACTORY_ENV` (`prod` o `dev`) o `CREW_FACTORY_URL` (una base de API completa), más `CREW_FACTORY_WEB_URL` para la web. Lo de la máquina gana sobre `crew.json`.
 
-**Qué cambia cuando el bloque está presente.** La historia o requerimiento conserva la especificación y los criterios. La tarea (estimación, estado, tiempo) vive en factory y se enlaza desde el work item con una línea de cabecera `**Factory activity:** <uuid>` (también se acepta `**Factory task:**`). Un requerimiento recibe esa línea solo, cuando su archivo se commitea ([factory.md](factory.md#los-requerimientos-se-cargan-al-commitear)). La puerta de estimación pide esa cabecera en lugar de la tabla `## Estimation`, el guard de timestamps se retira porque el reloj lo llevan los hooks de captura, y `/crew:metrics` lee el backlog desde factory. Detalle en [enforcement.md](enforcement.md#modo-factory) y [metrics.md](metrics.md#modo-factory).
+**Qué cambia cuando el bloque está presente.** La historia o requerimiento conserva la especificación y los criterios. La tarea (estimación, estado, tiempo) vive en factory y se enlaza desde el work item con una línea de cabecera `**Factory activity:** <uuid>` (también se acepta `**Factory task:**`). Un requerimiento recibe esa línea solo, cuando su archivo se commitea ([factory.md](factory.md#carga-de-requerimientos-al-commitear)). La puerta de estimación pide esa cabecera en lugar de la tabla `## Estimation`, el guard de timestamps se retira porque el reloj lo llevan los hooks de captura, y `/crew:metrics` lee el backlog desde factory. Detalle en [enforcement.md](enforcement.md#modo-factory) y [metrics.md](metrics.md#modo-factory).
 
-**El token es personal y queda fuera del repositorio.** Cada persona conecta su máquina con `/crew:factory login` ([factory.md](factory.md#cómo-se-configura)), que guarda el token en `~/.crew/factory-token`, legible solo por ella. La variable de entorno `FACTORY_TOKEN` tiene prioridad cuando está definida. `crew.json` está versionado y compartido, así que no tiene campo para el token.
+**El token es personal y queda fuera del repositorio.** Cada persona conecta su máquina con `/crew:factory login` ([factory.md](factory.md#configuración)), que guarda el token en `~/.crew/factory-token`, legible solo por ella. La variable de entorno `FACTORY_TOKEN` tiene prioridad cuando está definida. `crew.json` está versionado y compartido, así que no tiene campo para el token.
 
 **Pausar la captura.** Alcanza con cualquiera de tres interruptores: `CREW_CAPTURE=off` en tu entorno (vos, en esta máquina), `"capture": false` (todo el proyecto), o no tener token. Con la captura en pausa no se escribe nada, tampoco estado local.
 
@@ -252,7 +252,7 @@ Una persona puede apuntar su propia máquina a otro lado sin editar el archivo c
 
 El circuito tal como lo ven quienes lo usan (qué se captura, cómo crear el token, cómo conectar el servidor MCP, la revisión semanal) está en [factory.md](factory.md).
 
-## La marca: `configuredWith`
+## Marca: `configuredWith`
 
 Una línea que registra con qué versión del plugin se configuró este proyecto por última vez. Es un dato de estado: ningún comportamiento la lee. Borrala y lo único que perdés es el aviso.
 
@@ -307,7 +307,7 @@ La fila de métricas es el patrón a recordar: **el reporte corre en cualquier l
 
 **El modo factory reemplaza tres filas**, en cualquiera de los dos modos: la puerta de estimación pide la cabecera `**Factory activity:**` en lugar de la tabla, el guard de timestamps queda apagado y el reporte de métricas lee el backlog de factory. Verificación, inmutabilidad, calidad y recordatorio de work-log siguen igual.
 
-## Cómo lo escribe `init-project.sh`
+## Salida de `init-project.sh`
 
 `bash <plugin>/scripts/init-project.sh` (desde la raíz de tu proyecto) scaffoldea la estructura del crew y escribe `crew.json` con **todos los valores explícitos**. El `.sh` envuelve a `scripts/init-project.js`, que también se puede correr con `node`; `--dry-run` muestra qué escribiría sin escribir nada, y cada archivo escrito queda registrado en `.crew/install-state.json` para `/crew:doctor`:
 

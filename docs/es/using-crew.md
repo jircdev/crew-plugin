@@ -9,9 +9,9 @@ En Claude Code cada comando se escribe `/crew:<nombre>`. En Codex se elige la sk
 | Comando | Qué hace | Más detalle |
 |---|---|---|
 | `/crew:<alias>` | Pone a trabajar un rol: `/crew:sys`, `/crew:ux`, etc. Son 17 roles; los 12 alias retirados responden con su sucesor. | [Invocar un rol](#invocar-un-rol), [roles.md](roles.md) |
-| `/crew:setup` | Entrevista de configuración: pregunta qué puede hacer el proyecto y escribe en `crew.json` solo lo que confirmaste. | [Decirle a la crew qué puede hacer este proyecto](#decirle-a-la-crew-qué-puede-hacer-este-proyecto) |
+| `/crew:setup` | Entrevista de configuración: pregunta qué puede hacer el proyecto y escribe en `crew.json` solo lo que confirmaste. | [Capacidades del proyecto](#capacidades-del-proyecto) |
 | `/crew:check [tipo]` | Corre los comandos de test que declara `crew.json`, deja un recibo por corrida y responde READY o NOT READY. | [configuration.md § Capacidades de testing](configuration.md#capacidades-de-testing) |
-| `/crew:doctor` | Revisa la instalación del proyecto sin cambiar nada. `repair` restaura archivos faltantes del scaffold y la puerta pre-commit (con un gestor de hooks como Lefthook o husky revisa su configuración e imprime el job a agregar; crew nunca la edita); `uninstall` quita lo que escribió crew. Ambos aceptan `--dry-run` y nunca tocan un archivo que editaste. | [installation.md](installation.md#después-de-instalar--elige-el-modo-del-proyecto) |
+| `/crew:doctor` | Revisa la instalación del proyecto sin cambiar nada. `repair` restaura archivos faltantes del scaffold y la puerta pre-commit (con un gestor de hooks como Lefthook o husky revisa su configuración e imprime el job a agregar; crew nunca la edita); `uninstall` quita lo que escribió crew. Ambos aceptan `--dry-run` y nunca tocan un archivo que editaste. | [installation.md](installation.md#modo-del-proyecto) |
 | `/crew:adopt [capacidad]` | Extrae en `docs/as-is/` lo que hace hoy un sistema existente. | [Onboarding de un proyecto existente](#onboarding-de-un-proyecto-existente) |
 | `/crew:metrics [AAAA-MM]` | Reporte de estimación: lead time, tiempo de ejecución y desvío; `--csv` lo exporta. `/crew:metrics catalog` informa el uso de roles, skills y comandos; `/crew:metrics learning record\|retro\|compare` registra dónde empezaron las correcciones y da el veredicto A/B de un cambio a crew. En modo factory muestra el backlog de factory. | [metrics.md](metrics.md), [aprendizaje verificado](metrics.md#aprendizaje-verificado) |
 | `/crew:factory [login\|link\|status\|backfill\|logout]` | Conecta esta máquina a factory, vincula el repositorio con su proyecto de factory, dice con qué factory habla y con qué persona, reconstruye tiempo perdido desde las transcripciones locales, o la desconecta. | [factory.md](factory.md) |
@@ -33,7 +33,7 @@ Luego:
 3. Ajusta `standards/code-quality.md` si las reglas de tu proyecto difieren del baseline.
 4. Corre `/crew:setup` para declarar qué puede hacer el proyecto.
 
-## Decirle a la crew qué puede hacer este proyecto
+## Capacidades del proyecto
 
 ```
 /crew:setup
@@ -49,7 +49,7 @@ Tres razones para correrlo:
 
 Completá también `docs/design/` — una referencia, un patrón aprobado y un patrón rechazado ya alcanzan para cambiar lo que producen los roles. Esa carpeta es el gusto de tu producto; el plugin nunca escribe adentro. Referencia completa: [configuration.md](configuration.md#capacidades-de-diseño).
 
-## Cómo se hacen los cambios de código
+## Cambios de código
 
 Antes de la primera edición de código, cualquier rol carga el oficio `execution`. Clasifica el trabajo con una pregunta: ¿cambia algún comportamiento observable?
 
@@ -62,7 +62,7 @@ El procedimiento tiene dos pesos. Pasa a **elevado** cuando el cambio toca un di
 
 Un cambio cierra con evidencia: qué cambió, qué test prueba qué criterio, qué se corrió y con qué resultado, y qué quedó sin verificar y por qué. Con recibos declarados, la corrida pasa por `/crew:check`.
 
-## Qué aporta crew y qué aporta tu proyecto
+## Responsabilidades de crew y del proyecto
 
 crew aporta el método, igual en todos los proyectos: quién es dueño de cada decisión, el procedimiento para cada tipo de trabajo, qué cuenta como evidencia de que algo está terminado y los guards que sostienen todo eso en el momento de actuar.
 
@@ -76,7 +76,7 @@ Donde tu proyecto no declara nada, el rol trabaja con su oficio general y lo dic
 
 ## Elegir el modo del proyecto
 
-No todo repo quiere el proceso completo. El modo se declara por repo en un archivo `crew.json` en la raíz del proyecto, que el scaffold escribe con valores explícitos ([configuration.md](configuration.md#cómo-lo-escribe-init-projectsh)):
+No todo repo quiere el proceso completo. El modo se declara por repo en un archivo `crew.json` en la raíz del proyecto, que el scaffold escribe con valores explícitos ([configuration.md](configuration.md#salida-de-init-projectsh)):
 
 - **`team`** — el circuito de entrega completo y todos los guards. `scripts/init-project.sh` instala la taxonomía completa de `docs/` y escribe `crew.json`.
 - **`solo`** — el catálogo sin la ceremonia: inmutabilidad de items Closed apagada, chequeo de cierre al terminar la sesión apagado, y la puerta de estimación solo si las métricas están activas. `scripts/init-project.sh --solo` instala un árbol mínimo: `AGENTS.md`, `CLAUDE.md`, `standards/`, `docs/decisions/`, `docs/work/`, `docs/design/`, `docs/guides/testing.md` y `crew.json`. Deja afuera briefs, stories, requirements y proposals.
@@ -101,7 +101,7 @@ El código necesita el mismo tratamiento que los docs. `/crew:adopt` extrae lo q
 
 Todo lo que el instalador copia deja de pertenecer al plugin en el momento en que aterriza: el `AGENTS.md`, `standards/` y el árbol `docs/` instalados son **archivos de tu proyecto**. El instalador nunca sobrescribe un archivo existente, así que lo que cambies persiste — pero no todo en esos archivos pesa igual. Hay dos tipos de contenido, y el procedimiento difiere.
 
-### Superficie del proyecto — edítala libremente
+### Superficie del proyecto (edición libre)
 
 Defaults que el scaffold trae para que tengas de dónde partir. Cambiarlos es mantenimiento normal del proyecto: editas tu copia, sin auditoría, sin registro de desviación.
 
@@ -110,7 +110,7 @@ Defaults que el scaffold trae para que tengas de dónde partir. Cambiarlos es ma
 - **Agregados propios del proyecto** — secciones extra en la plantilla de story (p. ej. un bloque "Rollout" o "Eventos de analítica"), filas extra en tablas de ruteo, guías extra. Agrégalas en tu copia; cada story nueva las hereda.
 - **Redacción, ejemplos e idioma** de la prosa.
 
-### El estándar estructural — cambiarlo es una desviación
+### Estándar estructural (cambios como desviación)
 
 Estos elementos son estructurales: los roles, los hooks y el circuito de entrega los asumen. Divergir está permitido, pero es una **decisión** registrada, nunca una edición silenciosa:
 
@@ -125,7 +125,7 @@ Para divergir de cualquiera de estos, corre la conversación de auditoría (`/cr
 
 **Prueba rápida:** ¿el cambio reemplaza la herramienta o la redacción con la que corre el estándar, o cambia la forma del estándar? Herramienta/redacción → edita tu copia. Forma (ciclo de vida, puertas, taxonomía, secciones obligatorias) → fila en `DEVIATIONS.md` vía auditoría `DOC`.
 
-### Qué pasa cuando el plugin se actualiza
+### Actualizaciones del plugin
 
 Las actualizaciones nunca tocan tus archivos instalados — el bootstrap salta todo lo que ya existe — así que las personalizaciones sobreviven cada actualización. La contracara: las mejoras a las plantillas del plugin **no** llegan solas a tus copias. Para tomarlas, re-corre la auditoría `DOC` después de actualizar: compara tus docs contra el nuevo baseline, respeta cada fila ya registrada en `DEVIATIONS.md`, y tú converges o conservas por hallazgo. No hay merge automático; la conversación de auditoría (o fusionar a mano la plantilla que te interese) es la vía de reconciliación.
 
@@ -158,7 +158,7 @@ Se lee más natural que un slash command, pero **no** funciona solo — necesita
 - **Por proyecto** — un proyecto montado con la crew lo lleva en su `AGENTS.md`, así que el prefijo funciona dentro de ese proyecto.
 - **En todos lados (global)** — se inyecta una vez en tu `~/.claude/CLAUDE.md`, que Claude lee en cada sesión (ver abajo).
 
-### ¿Cuál uso?
+### Elección
 
 | | `/crew:sys …` | `SYS: …` |
 |---|---|---|
@@ -179,7 +179,7 @@ Corre el meta-rol `CREW` una vez, apuntándolo a tu config global:
 
 Escribe el protocolo de activación + la tabla de alias en `~/.claude/CLAUDE.md`. Desde ahí, `SYS:`, `DA:`, `UX:`, … funcionan en cualquier sesión y proyecto. El `AGENTS.md` propio de un proyecto sigue ganando donde haya conflicto.
 
-### ¿Un mensaje, o toda la conversación?
+### Alcance de la activación
 
 Por defecto el prefijo activa el rol para **ese mensaje**; el siguiente vuelve al generalista. Si quieres que el rol **se quede** toda la conversación (dices `SYS:` una vez y sigues como system-architect hasta que cambies), el protocolo de activación tiene una opción formal de **prefijo pegajoso** — pídele a `/crew:crew` la variante pegajosa al activar. Su texto canónico está versionado en el doc del meta-rol crew y es el mismo en cada instalación:
 
@@ -187,11 +187,11 @@ Por defecto el prefijo activa el rol para **ese mensaje**; el siguiente vuelve a
 
 `GEN:` vuelve al generalista en cualquier momento.
 
-## Revisiones que se pueden comprobar
+## Revisiones comprobables
 
 Toda revisión (el veredicto de QA, una revisión de diseño, un dictamen de SEC, una auditoría de DOC) reporta sus hallazgos con una sola forma: severidad (blocking, important, refinement), el rol cuya decisión toca, la evidencia, si fue medido, observado o razonado, y la acción. Los hallazgos bloqueantes se vuelven a revisar una vez intentando refutarlos antes de entregar. Las revisiones de código siempre buscan fallas silenciosas, revisan cada línea "Must not" de la story y nunca repiten un pass que nadie corrió: `/crew:check` corre los comandos de test declarados por el proyecto y deja un recibo que la tabla de verificación puede citar. La forma vive en `standards/findings.md` del plugin.
 
-## Retomar donde quedó la sesión anterior
+## Retomar la sesión anterior
 
 Cada sesión en un proyecto `team` (o sin `crew.json`) abre con un bloque corto de **trabajo en curso**, de seis líneas como máximo, leído directo del repo: hitos con `Started` y sin `Finished`, items `Delivered` que esperan validación, e items entregados con filas de verificación todavía en `planned`. El mismo bloque aparece después de compactar, y la propia compactación lista los hitos abiertos para que el resumen los conserve.
 
@@ -223,7 +223,7 @@ El coordinador de entrega lleva el plan hasta el final. Lee qué items pueden em
 
 Con `"metrics": true` en `crew.json`, la disciplina de estimación se vuelve medible de punta a punta:
 
-1. **Estima en planning.** La story se redacta sin estimación; quien la toma para implementar agrega la tabla `## Estimation` antes de codificar: cada hito estimado a ritmo de persona y en horas IA, la revisión humana como hito propio ([metrics.md § La tabla](metrics.md#la-tabla)). La estimación gruesa de proyecto vive en el brief.
+1. **Estima en planning.** La story se redacta sin estimación; quien la toma para implementar agrega la tabla `## Estimation` antes de codificar: cada hito estimado a ritmo de persona y en horas IA, la revisión humana como hito propio ([metrics.md § Tabla](metrics.md#tabla)). La estimación gruesa de proyecto vive en el brief.
 2. **Timestamps en tiempo real.** Las celdas Started/Finished se escriben cuando el trabajo realmente empieza y termina — un guard verifica que cada timestamp recién escrito esté a menos de 15 minutos de ahora, lleve su offset de zona horaria (`YYYY-MM-DD HH:mm ±TZ`) y sea consistente (Finished ≥ Started, Actual hours ≤ tiempo de reloj). Si una sesión se interrumpe, Finished es la hora real de retomada y la pausa se anota en Notes — el tiempo de reloj incluye pausas por diseño; la métrica es el costo de punta a punta.
 3. **Lee los números.** `/crew:metrics [YYYY-MM]` reporta, por item cerrado, lead time, tiempo de ejecución y horas estimadas vs. reales con % de desviación, agregado (mediana/p90) por carpeta y mes; `--csv` escribe `docs/work/metrics.csv`.
 

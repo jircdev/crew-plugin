@@ -1,10 +1,10 @@
-# Configurar crew 1.0 después de instalarlo
+# Configuración de crew 1.0
 
 Esta guía es para un proyecto que ya usaba crew y se pasa a la 1.0. La 1.0 junta todo lo que se construyó entre la 0.26 y la 0.31; ninguna de esas versiones se publicó, así que si venías de la 0.25 o de antes, este es el único documento que necesitás. Lleva unos 15 minutos por proyecto.
 
 Para un proyecto nuevo, empezá por [installation.md](installation.md). El detalle de cada cambio está en el [CHANGELOG](../../CHANGELOG.md).
 
-## Antes de empezar
+## Requisitos previos
 
 - Node.js 22 o más, Git, y Bash para la puerta pre-commit (Git Bash en Windows).
 - Claude Code, o Codex 0.130 o más. Las versiones verificadas son Claude Code 2.1.227 y Codex 0.130.0-alpha.5.
@@ -82,7 +82,7 @@ El detalle está en [enforcement.md](enforcement.md).
 
 Revisa instrucciones, settings, servidores MCP, hooks y agentes del proyecto. No usa red, enmascara los secretos y deja un informe fechado en `docs/security/`. Hasta que exista ese informe, cada sesión lo recuerda con una línea.
 
-## 8. Si el proyecto usa factory
+## 8. Proyectos con factory
 
 **El entorno de producción de factory todavía no está listo.** Hasta que lo esté, todo proyecto usa el entorno de desarrollo (`https://dev.factory.balearesgroup.com`).
 
@@ -103,7 +103,7 @@ Revisa instrucciones, settings, servidores MCP, hooks y agentes del proyecto. No
 
 El token es uno solo por máquina. Cuando producción esté lista, cambiar el entorno pide volver a correr `/crew:factory login`. El detalle está en [factory.md](factory.md).
 
-## Qué cambia en el día a día
+## Cambios en el día a día
 
 | Situación | Desde la 1.0 |
 |---|---|
@@ -114,7 +114,7 @@ El token es uno solo por máquina. Cuando producción esté lista, cambiar el en
 | Abrís una sesión | Ves los hitos abiertos y los items que esperan validación |
 | Una revisión de QA o de diseño | Los hallazgos traen severidad, rol dueño y evidencia |
 
-## Si algo sale mal
+## Solución de problemas
 
 - Un guard te bloqueó: el mensaje nombra la causa; [enforcement.md](enforcement.md) explica cada uno y cómo resolverlo.
 - Algo no está como esperabas: `/crew:doctor`.

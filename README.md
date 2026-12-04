@@ -14,7 +14,7 @@ crew turns that agent into a software factory. Its purpose is to deliver correct
 
 The roles, the flow and the guards are the means; working software is the measure. It works with any stack. crew carries the method; the knowledge of your stack (conventions, tools, diagnostics) stays in your project, which declares it in `crew.json` for the roles to load. See [Stack specifications](docs/en/configuration.md#stack-specifications).
 
-## How the work flows
+## Workflow
 
 The crew follows a spec-driven, Scrum-aligned circuit. Each stage leaves an artifact in the repo, and agents read it from there. Full standard: [delivery circuit](templates/docs/guides/delivery-circuit.md).
 
@@ -36,7 +36,7 @@ Which roles work at each stage, and the full catalog by area: [roles.md](docs/en
 | Plan and estimate work (`planning` skill, effective standard) | [using-crew.md § Plan](docs/en/using-crew.md#plan-and-estimate-work) |
 | Scan the agent configuration for security risks | [using-crew.md § Security](docs/en/using-crew.md#security-triggers-and-the-instruction-boundary) |
 | Measure delivery and catalog usage | [metrics.md](docs/en/metrics.md) |
-| Know how a code change is made: defect, feature, refactor, migration | [using-crew.md § How code changes are made](docs/en/using-crew.md#how-code-changes-are-made) |
+| Know how a code change is made: defect, feature, refactor, migration | [using-crew.md § Code changes](docs/en/using-crew.md#code-changes) |
 | Execute a whole plan, in parallel where it is safe (`COORD: execute`) | [using-crew.md § Execute a plan](docs/en/using-crew.md#execute-a-plan) |
 | Measure whether crew improves delivery (with and without crew, hidden acceptance tests) | [evals/delivery](evals/delivery/README.md) |
 | Learn from repeated failures and decide a change with an A/B verdict | [metrics.md § Verified learning](docs/en/metrics.md#verified-learning) |
@@ -51,7 +51,7 @@ Which roles work at each stage, and the full catalog by area: [roles.md](docs/en
 | See what each host (Claude Code and Codex) covers, and its limits | [compatibility.md](docs/en/compatibility.md) |
 | Add a role or change the plugin | [contributing.md](docs/en/contributing.md) |
 
-## What's inside
+## Contents
 
 - **Roles** (`agents/`, `commands/`): 17 roles, each with its `/crew:<alias>` command. Retired aliases still answer and hand off to their successor.
 - **Skills** (`skills/`): 35 alias entries generated from the commands, shared by Claude and Codex, and five crafts any role loads: `planning` (plans and estimates as work items in the project's standard), `execution` (a procedure per kind of change, scaled to its risk, ending in evidence), `writing` (how a piece communicates), `design` (composition, handoff, implementation review and render judgment) and `task-closure` (closing a task and its hours in a repository connected to factory). The crafts carry method only; each product's taste and the knowledge of its stack are declared by its project.

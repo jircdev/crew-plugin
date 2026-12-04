@@ -2,11 +2,11 @@
 
 `crew.json` is the project's policy file for the crew guards: one small JSON file at the project root that decides which rules are enforced and how hard. Every value in it is explicit — the file *is* the policy, visible and versioned with the code. When a guard blocks you and you want to know why, this page tells you which field it obeyed; the deny messages themselves are catalogued in [enforcement.md](enforcement.md).
 
-## How guards find it
+## Lookup
 
 Every guard resolves the config by walking **up** from the directory of the file being edited (or from the session's working directory, as a fallback), looking for `crew.json`, up to 30 levels or the filesystem root. The first `crew.json` found wins. This means a monorepo can carry one `crew.json` per project and each edit is governed by the nearest one above it. Reader: [`../../hooks/lib/config.js`](../../hooks/lib/config.js).
 
-## The legacy rule — no `crew.json`
+## Legacy rule (no `crew.json`)
 
 **With no `crew.json` (or one with invalid JSON), the guards that existed in v0.19.1 behave exactly as they did then.** The reader returns nothing and every guard falls back to its pre-config behavior. Guards added later (shape, shell, policy) only notify; the [matrix](#behavior-matrix--guard--config) has the detail:
 
@@ -26,7 +26,7 @@ Two consequences. First, the plugin has **no hidden defaults**: the friendlier v
 | `metrics` | `true` \| `false` | `false` | The estimation-timestamps discipline. Only the literal `true` activates it. |
 | `quality` | `"advise"` \| `"enforce"` \| `"off"` | `"enforce"` | What the write-time code-quality guard does on a ceiling violation. Unknown values fall back to `"enforce"`. |
 | `ceilings` | object `{ kind: lines }` | `{}` | Per-kind overrides of the file-size line ceilings. Non-object values fall back to `{}`. |
-| `configuredWith` | version string | `null` | State data: which plugin version last configured this project. No behavior uses it to decide; see [The marker](#the-marker-configuredwith). |
+| `configuredWith` | version string | `null` | State data: which plugin version last configured this project. No behavior uses it to decide; see [Marker](#marker-configuredwith). |
 | `design` | object | `null` | What this project *can do* for interface work. Nothing is granted by default; see [Design capabilities](#design-capabilities). |
 | `testing` | object (`guide`, `e2e`, `commands`, `receipts`, `criteria`) | `null` | What this project can verify, and with what. Declaring it turns the verification table into a closure gate; see [Testing capabilities](#testing-capabilities). |
 | `stack` | object (`specs`) | `null` | Where the knowledge of this project's stack lives, per area. The plugin ships none; see [Stack specifications](#stack-specifications). |
@@ -236,13 +236,13 @@ A project whose activities and work time are managed in factory declares it with
 | `url` | no | — | A full API base for any other host (a local factory, for instance). It takes the place of `environment`. |
 | `web` | no | — | The web base where people approve `/crew:factory login`, when `url` points somewhere without a known web address. |
 | `capture` | no | `true` | Whether the activity hooks record work time for this project. `false` pauses capture for everyone working in the repository and silences the reminder to link it. |
-| `subcenter` | no | — | The cost center a requirement of this repository is loaded into when its own header names none: a name of the factory project (`"MVP"`) or its id. Without it, factory uses the project's main one. See [Requirements load at commit](factory.md#requirements-load-at-commit). |
+| `subcenter` | no | — | The cost center a requirement of this repository is loaded into when its own header names none: a name of the factory project (`"MVP"`) or its id. Without it, factory uses the project's main one. See [Requirement loading at commit](factory.md#requirement-loading-at-commit). |
 
 A person can point their own machine elsewhere without editing the shared file: `CREW_FACTORY_ENV` (`prod` or `dev`) or `CREW_FACTORY_URL` (a full API base), plus `CREW_FACTORY_WEB_URL` for the web. Machine variables win over `crew.json`.
 
-**What changes when the block is present.** The story or requirement keeps the spec and the criteria. The task (estimate, state, time) lives in factory and is linked from the work item by a `**Factory activity:** <uuid>` header line (`**Factory task:**` is accepted too). A requirement gets that line by itself when its file is committed ([factory.md](factory.md#requirements-load-at-commit)). The estimation gate asks for that header in place of an `## Estimation` table, the timestamps guard stands down because the capture hooks keep the clock, and `/crew:metrics` reads the backlog from factory. Details in [enforcement.md](enforcement.md#factory-mode) and [metrics.md](metrics.md#factory-mode).
+**What changes when the block is present.** The story or requirement keeps the spec and the criteria. The task (estimate, state, time) lives in factory and is linked from the work item by a `**Factory activity:** <uuid>` header line (`**Factory task:**` is accepted too). A requirement gets that line by itself when its file is committed ([factory.md](factory.md#requirement-loading-at-commit)). The estimation gate asks for that header in place of an `## Estimation` table, the timestamps guard stands down because the capture hooks keep the clock, and `/crew:metrics` reads the backlog from factory. Details in [enforcement.md](enforcement.md#factory-mode) and [metrics.md](metrics.md#factory-mode).
 
-**The token is personal and stays out of the repository.** Each person connects their machine with `/crew:factory login` ([factory.md](factory.md#setting-it-up)), which stores the token in `~/.crew/factory-token`, readable only by them. The `FACTORY_TOKEN` environment variable takes precedence when set. `crew.json` is versioned and shared, so it has no token field.
+**The token is personal and stays out of the repository.** Each person connects their machine with `/crew:factory login` ([factory.md](factory.md#setup)), which stores the token in `~/.crew/factory-token`, readable only by them. The `FACTORY_TOKEN` environment variable takes precedence when set. `crew.json` is versioned and shared, so it has no token field.
 
 **Pausing capture.** Any one of three switches is enough: `CREW_CAPTURE=off` in your environment (you, on this machine), `"capture": false` (the whole project), or no token at all. Paused capture writes nothing, local state included.
 
@@ -252,7 +252,7 @@ A person can point their own machine elsewhere without editing the shared file: 
 
 The circuit as the people using it see it (what is captured, how to create the token, how to connect the MCP server, the weekly review) is in [factory.md](factory.md).
 
-## The marker: `configuredWith`
+## Marker: `configuredWith`
 
 One line recording which plugin version last configured this project. It is state data: no behavior reads it. Delete it and the only thing you lose is the notice.
 
@@ -307,7 +307,7 @@ The metrics row is the pattern to remember: **the report runs anywhere; only the
 
 **Factory mode overrides three rows**, in either mode: the estimation gate asks for the `**Factory activity:**` header in place of the table, the timestamps guard is off, and the metrics report reads factory's backlog. Verification, immutability, quality and the work-log reminder are unchanged.
 
-## How `init-project.sh` writes it
+## `init-project.sh` output
 
 `bash <plugin>/scripts/init-project.sh` (from your project root) scaffolds the crew structure and writes `crew.json` with **every value explicit**. The `.sh` wraps `scripts/init-project.js`, which can also be run with `node`; `--dry-run` shows what it would write without writing, and every file written is recorded in `.crew/install-state.json` for `/crew:doctor`:
 

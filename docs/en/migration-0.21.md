@@ -4,7 +4,7 @@ v0.21.0 consolidates the role catalog into 16 core roles + 1 extended profile + 
 
 The short version: **nothing in your delivery circuit changes**. Stories, requirements, estimation tables, ADRs, and work entries all stay exactly as they are. Only the door you knock on changes — some roles merged into others, and their old commands tell you where to go.
 
-## Who needs to do what
+## Required actions
 
 | Your situation | Action needed |
 |---|---|
@@ -30,11 +30,11 @@ The short version: **nothing in your delivery circuit changes**. Stories, requir
 | dx-architect (`DX`) | **api (`API`), extended profile** | Renamed and moved to the opt-in extended profile — activate only when the product exposes a public API/SDK. |
 | researcher (`LEA`) | **researcher (`RES`)** | Alias renamed only; the role is unchanged. |
 
-## Retired commands redirect, then disappear
+## Retired commands
 
 Every retired slash command — `/crew:perf`, `/crew:rel`, `/crew:infra`, `/crew:sc`, `/crew:web`, `/crew:mod`, `/crew:vis`, `/crew:ca`, `/crew:inst`, `/crew:dx`, `/crew:lea`, `/crew:comm` — answers with a redirect to its successor **and proceeds with the task**. Nothing breaks mid-flight. The redirects live for one version; after that the commands are removed. Update habits and any saved prompts before the next release.
 
-## Fixing an already-scaffolded AGENTS.md
+## Already-scaffolded AGENTS.md
 
 The plugin never overwrites your scaffolded files. If your project's `AGENTS.md` carries the pre-0.21 alias table, it will keep referencing retired roles until you update it. Two ways to fix it:
 
@@ -43,7 +43,7 @@ The plugin never overwrites your scaffolded files. If your project's `AGENTS.md`
 
 Either way, your project facts, stack table, deviations, and everything else you edited stay untouched.
 
-## What does not change
+## Unchanged
 
 - The delivery circuit: stories, requirements, the Ready gate, the lifecycle, the estimation table — all identical.
 - Every artifact on disk: nothing moves, nothing is renamed, nothing needs regeneration.

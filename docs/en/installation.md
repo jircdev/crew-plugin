@@ -5,7 +5,7 @@ packages, see [Claude Code and Codex](compatibility.md).
 
 You are installing the **crew** plugin from the **factory-crew** marketplace, hosted at the GitHub repo `jircdev/crew-plugin`. Pick whichever method you prefer; they all give the same result.
 
-## Easiest — ask Claude
+## Through Claude (easiest)
 
 This is the complete path, start to finish. You don't need to know any commands or touch anything by hand.
 
@@ -27,7 +27,7 @@ Claude runs the install for you.
 
 That's it. The sections below are alternative ways to install by hand.
 
-## Other ways to install
+## Other install methods
 
 ### Two terminal commands
 
@@ -44,7 +44,7 @@ No JSON to edit. Then restart and verify as in steps 2–4 above.
 
 In the Claude desktop app, open the plugin manager (**Customize → Plugins**), add the marketplace from the repository `jircdev/crew-plugin`, then find **crew** under Browse and click **Install**. This is the most non-technical path; full walkthrough in the [official guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Then restart and verify as in steps 2–4 above.
 
-## Advanced — pin it in `settings.json` (teams, reproducible setup)
+## Pinned in `settings.json` (advanced: teams, reproducible setup)
 
 Declaring the plugin in your user `settings.json` makes the install reproducible and easy to share. The file lives at:
 
@@ -101,7 +101,7 @@ For maintainers who edit the plugin and want their local clone to be the live so
 
 On the first session after enabling, Claude Code asks you to approve the plugin's hooks — a one-time prompt; accept it. If you never see that prompt but the commands appear, the hooks were already approved — nothing is wrong.
 
-## After installing — choose the project mode
+## Project mode
 
 Installing makes the roles available everywhere; each repo then decides how much process it wants. The simplest way is to ask the crew in the project ("set up the crew structure in this project", see [using-crew.md](using-crew.md#set-up-a-new-project)). To run the script by hand, run it from the project root, with `<plugin>` as the path where the plugin is installed:
 

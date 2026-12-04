@@ -4,7 +4,7 @@ v0.22.0 gives interface work something it lacked: a **method** that ships with t
 
 The short version: **nothing you have breaks, and nothing is required of you.** Every addition is opt-in, and an undeclared capability is a valid state — the roles simply say out loud what they could not verify, instead of assuming it.
 
-## Who needs to do what
+## Required actions
 
 | Your situation | Action needed |
 |---|---|
@@ -13,7 +13,7 @@ The short version: **nothing you have breaks, and nothing is required of you.** 
 | Repo with `crew.json` and UI work | Optional: run `/crew:setup` to declare what the project can do, and fill in `docs/design/`. |
 | You see the startup line "configured before the crew setup marker existed" | Run `/crew:setup` once. Accepting the current state as-is closes it permanently. |
 
-## What changed
+## Changes
 
 **A `design` skill.** Any role whose work changes what a user sees, understands, chooses or does now loads a shared method: how to get from a problem to a direction, how to hand it off implementably, how to review an implementation, how to judge a render. It carries procedure and questions — never values, palettes, scales, style names or libraries. What is good in *your* product is yours to declare.
 
@@ -27,7 +27,7 @@ The short version: **nothing you have breaks, and nothing is required of you.** 
 
 **A configuration marker** (`configuredWith`). One line recording which plugin version last configured the project. Nothing reads it to decide behavior; it exists so a future version that genuinely requires action can tell you, once, at session start. Optional capabilities you don't use will never produce a notice.
 
-## Adopting it, if you want to
+## Optional adoption
 
 Three steps, in this order, none of them urgent:
 
@@ -35,7 +35,7 @@ Three steps, in this order, none of them urgent:
 2. **Three entries in `docs/design/`.** One reference, one approved pattern, one rejected pattern. That is already enough to change what the roles produce. Write a few real ones: a memory invented in an afternoon describes an aspiration and stops describing your product.
 3. **Declare a render channel** if you have one. It is the single change that moves interface work from "sounds right" to "was looked at".
 
-## What did not change
+## Unchanged
 
 Stories, requirements, estimation tables, ADRs, work entries, guards, the quality gate, `/crew:metrics` — untouched. No role was added, merged or retired; no alias changed. The delivery circuit is exactly as it was.
 

@@ -1,8 +1,8 @@
-# Métricas — de la tabla de estimación a números confiables
+# Métricas
 
 Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en planning quien lo ejecuta (la story se redacta sin ella; las horas no son entregable del analista). Llenada con timestamps en tiempo real y cerrada bajo la [puerta de estimación](enforcement.md#puerta-de-estimación-al-cierre), esas tablas se convierten en un dataset: `/crew:metrics` las lee y reporta cuánto tarda realmente el trabajo frente a lo que se estimó. Esta página cubre la disciplina que hace confiables los números, qué dice el reporte y qué decisiones alimenta.
 
-## La tabla
+## Tabla
 
 ```markdown
 ## Estimation
@@ -25,7 +25,7 @@ Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en pl
 
 **Tablas anteriores.** Una tabla con las seis columnas previas (sin las de IA), o con la IA anotada como "AI est." en Notes, sigue cerrando y conformando hasta la próxima versión minor; `conformance.js --check` la marca como deprecada.
 
-## La disciplina de tiempo real
+## Disciplina de tiempo real
 
 Los números solo valen la pena agregarse si nunca fueron reconstruidos. La regla:
 
@@ -39,7 +39,7 @@ Con `"metrics": true` en `crew.json`, el [guard de timestamps](enforcement.md#ti
 
 La sesión muere a mitad de un hito y retomás mañana: escribí `Finished` con la **hora real de reanudación** cuando el hito efectivamente cierre, y anotá el hueco en `Notes`. No retro-datees. El intervalo wall-clock va a incluir la pausa, y eso es de diseño (ver la limitación más abajo). `Actual hours` es donde vive la cifra honesta de teclado.
 
-## Qué reporta `/crew:metrics`
+## Reporte de `/crew:metrics`
 
 ```
 /crew:metrics             # todo
@@ -120,7 +120,7 @@ El argumento de período y `--csv` pertenecen al reporte en markdown; en modo fa
 
 `/crew:metrics catalog` funciona igual en modo factory: lee el registro local de uso del catálogo y nunca consulta a factory.
 
-## Cómo leer los números
+## Interpretación
 
 **Lead time vs tiempo de ejecución.** La brecha entre ambos es tiempo de cola: cuánto estuvo el ítem escrito-pero-no-empezado. Una historia con 20 días de lead y 6 horas de exec es una señal de priorización: el trabajo fue rápido, la espera fue larga. El tiempo de ejecución es el que se compara contra las estimaciones; el lead time es el que siente quien pidió el trabajo.
 
@@ -128,11 +128,11 @@ El argumento de período y `--csv` pertenecen al reporte en markdown; en modo fa
 
 **Tamaño de los hitos.** Las medianas de ejecución te dicen cuánto debería pesar un hito. Si el p90 de exec está muy por encima de la mediana, algunos ítems se inflan: revisá si sus hitos fueron demasiado gruesos — los hitos que duran días esconden el momento en que las cosas se salieron del plan.
 
-## La limitación asumida
+## Limitación asumida
 
 La métrica es **wall-clock, de punta a punta**. El tiempo de ejecución incluye pausas, esperas, idas y vueltas de review y sesiones interrumpidas — deliberadamente. Mide *lo que cuesta un requerimiento de arrancado a terminado*. No leas horas de ejecución como horas de esfuerzo: `Actual hours` es la cifra de esfuerzo, el tiempo de ejecución es la cifra de calendario, y ambas sirven para preguntas distintas. Comparar personas por números de wall-clock es un mal uso; el dataset sirve para calibrar el sistema.
 
-## Qué decisiones alimenta
+## Decisiones derivadas
 
 - **Calibración de estimaciones** — la desviación promedio y por carpeta retroalimenta directamente las próximas `Est. hours` que se escriban en planning.
 - **Tamaño de hitos** — la mediana/p90 del tiempo de ejecución define qué significa "un hito" en este proyecto.

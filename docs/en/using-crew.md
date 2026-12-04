@@ -9,9 +9,9 @@ In Claude Code each command is typed `/crew:<name>`. In Codex you pick the skill
 | Command | What it does | More detail |
 |---|---|---|
 | `/crew:<alias>` | Puts a role to work: `/crew:sys`, `/crew:ux`, etc. There are 17 roles; the 12 retired aliases answer with their successor. | [Invoking a role](#invoking-a-role), [roles.md](roles.md) |
-| `/crew:setup` | Configuration interview: asks what the project can do and writes into `crew.json` only what you confirmed. | [Tell the crew what this project can do](#tell-the-crew-what-this-project-can-do) |
+| `/crew:setup` | Configuration interview: asks what the project can do and writes into `crew.json` only what you confirmed. | [Project capabilities](#project-capabilities) |
 | `/crew:check [kind]` | Runs the test commands `crew.json` declares, leaves one receipt per run and answers READY or NOT READY. | [configuration.md § Testing capabilities](configuration.md#testing-capabilities) |
-| `/crew:doctor` | Checks the project's install without changing anything. `repair` restores missing scaffold files and the pre-commit gate (under a hook manager such as Lefthook or husky it checks the manager's config and prints the job to add; crew never edits it); `uninstall` removes what crew wrote. Both accept `--dry-run` and never touch a file you edited. | [installation.md](installation.md#after-installing--choose-the-project-mode) |
+| `/crew:doctor` | Checks the project's install without changing anything. `repair` restores missing scaffold files and the pre-commit gate (under a hook manager such as Lefthook or husky it checks the manager's config and prints the job to add; crew never edits it); `uninstall` removes what crew wrote. Both accept `--dry-run` and never touch a file you edited. | [installation.md](installation.md#project-mode) |
 | `/crew:adopt [capability]` | Extracts into `docs/as-is/` what an existing system does today. | [Onboard an existing project](#onboard-an-existing-project) |
 | `/crew:metrics [YYYY-MM]` | Estimation report: lead time, execution time and deviation; `--csv` exports it. `/crew:metrics catalog` reports how roles, skills and commands are used; `/crew:metrics learning record\|retro\|compare` records where corrections started and gives the A/B verdict of a change to crew. In factory mode it shows factory's backlog. | [metrics.md](metrics.md), [verified learning](metrics.md#verified-learning) |
 | `/crew:factory [login\|link\|status\|backfill\|logout]` | Connects this machine to factory, links the repository to its factory project, says which factory it talks to and as whom, rebuilds lost work time from local transcripts, or disconnects it. | [factory.md](factory.md) |
@@ -33,7 +33,7 @@ Then:
 3. Adjust `standards/code-quality.md` if your project's rules differ from the baseline.
 4. Run `/crew:setup` to declare what the project can do.
 
-## Tell the crew what this project can do
+## Project capabilities
 
 ```
 /crew:setup
@@ -49,7 +49,7 @@ Three reasons to run it:
 
 Fill in `docs/design/` too — one reference, one approved pattern, one rejected pattern is already enough to change what the roles produce. That folder is your product's taste; the plugin never writes into it. Full reference: [configuration.md](configuration.md#design-capabilities).
 
-## How code changes are made
+## Code changes
 
 Before the first code edit, any role loads the `execution` craft. It asks one question to classify the work: does any observable behavior change?
 
@@ -62,7 +62,7 @@ The procedure has two weights. It becomes **elevated** when the change touches a
 
 A change closes with evidence: what changed, which test proves which criterion, what ran and with what result, and what stayed unverified and why. With receipts declared, the run goes through `/crew:check`.
 
-## What crew brings and what your project brings
+## Crew and project responsibilities
 
 crew brings the method, the same in every project: who owns each decision, the procedure for each kind of work, what counts as evidence that something is done, and the guards that hold all of it at the point of action.
 
@@ -76,7 +76,7 @@ Where your project declares nothing, a role works from its general craft and say
 
 ## Choose the project mode
 
-Not every repo wants the full process. The mode is declared per repo in a `crew.json` file at the project root, which the scaffold writes with explicit values ([configuration.md](configuration.md#how-init-projectsh-writes-it)):
+Not every repo wants the full process. The mode is declared per repo in a `crew.json` file at the project root, which the scaffold writes with explicit values ([configuration.md](configuration.md#init-projectsh-output)):
 
 - **`team`** — the full delivery circuit and all guards. `scripts/init-project.sh` scaffolds the complete `docs/` taxonomy and writes `crew.json`.
 - **`solo`** — the catalog without the ceremony: Closed-item immutability off, the session-stop closure check off, and the estimation gate only if metrics are on. `scripts/init-project.sh --solo` scaffolds a minimal tree: `AGENTS.md`, `CLAUDE.md`, `standards/`, `docs/decisions/`, `docs/work/`, `docs/design/`, `docs/guides/testing.md` and `crew.json`. It leaves out briefs, stories, requirements and proposals.
@@ -101,7 +101,7 @@ The code needs the same treatment as the docs. `/crew:adopt` extracts what the s
 
 Everything the installer copies stops belonging to the plugin the moment it lands: the scaffolded `AGENTS.md`, `standards/`, and `docs/` tree are **your project's files**. The installer never overwrites an existing file, so whatever you change persists — but not everything in those files carries the same weight. There are two kinds of content, and the procedure differs.
 
-### Project surface — edit freely
+### Project surface (free to edit)
 
 Defaults the scaffold ships so you have something to start from. Changing them is normal project maintenance: edit your copy, no audit, no deviation record.
 
@@ -110,7 +110,7 @@ Defaults the scaffold ships so you have something to start from. Changing them i
 - **Project-specific additions** — extra sections in the story template (say, a "Rollout" or "Analytics events" block), extra rows in routing tables, extra guides. Add them in your copy; every new story inherits them.
 - **Wording, examples, and language** of the prose.
 
-### The structural standard — changing it is a deviation
+### Structural standard (changes are deviations)
 
 These elements are load-bearing: roles, hooks, and the delivery circuit assume them. Diverging is allowed, but it is a recorded **decision**, never a silent edit:
 
@@ -125,7 +125,7 @@ To diverge from any of these, run the audit conversation (`/crew:doc audit this 
 
 **Quick test:** does the change swap the tool or wording the standard runs with, or does it change the standard's shape? Tool/wording → edit your copy. Shape (lifecycle, gates, taxonomy, mandatory sections) → `DEVIATIONS.md` row via `DOC` audit.
 
-### What happens when the plugin updates
+### Plugin updates
 
 Updates never touch your scaffolded files — the bootstrap skips anything that already exists — so customizations survive every update. The flip side: improvements to the plugin's templates do **not** reach your copies automatically. To pick them up, re-run the `DOC` audit after updating: it compares your docs against the new baseline, respects every row already in `DEVIATIONS.md`, and you converge or keep per finding. There is no automated merge; the audit conversation (or a manual merge of the template you care about) is the reconciliation path.
 
@@ -158,7 +158,7 @@ It reads more naturally than a slash command, but it does **not** work on its ow
 - **Per project** — a project bootstrapped with the crew carries it in its `AGENTS.md`, so the prefix works inside that project.
 - **Everywhere (global)** — inject it once into your `~/.claude/CLAUDE.md`, which Claude reads in every session (see below).
 
-### Which one should I use?
+### Choice
 
 | | `/crew:sys …` | `SYS: …` |
 |---|---|---|
@@ -179,7 +179,7 @@ Run the `CREW` meta-role once, pointed at your global config:
 
 It writes the activation protocol + the alias table into `~/.claude/CLAUDE.md`. From then on `SYS:`, `DA:`, `UX:`, … work in any session and any project. A project's own `AGENTS.md` still wins wherever it disagrees.
 
-### One message, or the whole conversation?
+### Activation scope
 
 By default the prefix activates the role for **that one message**; the next message is back to the generalist. If you want the role to **stay** for the whole conversation (say `SYS:` once and remain system-architect until you switch), the activation protocol has a formal **sticky prefix** option — ask `/crew:crew` for the sticky variant when activating. Its canonical text is versioned in the crew meta-role doc and is the same in every install:
 
@@ -187,11 +187,11 @@ By default the prefix activates the role for **that one message**; the next mess
 
 `GEN:` returns to the generalist at any time.
 
-## Reviews you can check
+## Checkable reviews
 
 Every review — QA's verdict, a design review, a SEC ruling, a DOC audit — reports findings in one shape: severity (blocking, important, refinement), the role whose decision it concerns, the evidence, whether it was measured, observed or reasoned, and the action. Blocking findings are re-checked once by trying to refute them before the review ships. Code reviews always look for silent failures, check each "Must not" line of the story, and never repeat a pass nobody ran: `/crew:check` runs the project's declared test commands and leaves a receipt the verification table can cite. The shape lives in the plugin's `standards/findings.md`.
 
-## Pick up where the last session left off
+## Session resumption
 
 Every session in a `team` project (or one without `crew.json`) opens with a short **work in progress** block, at most six lines, read straight from the repo: milestones with `Started` and no `Finished`, items `Delivered` and still awaiting validation, and delivered items whose verification rows are still `planned`. The same block appears after a compaction, and the compaction itself lists the open milestones so the summary keeps them.
 
@@ -223,7 +223,7 @@ The delivery coordinator runs the plan to the end. It reads which items can star
 
 With `"metrics": true` in `crew.json`, the estimation discipline becomes measurable end to end:
 
-1. **Estimate at planning.** A story is authored without estimation; whoever takes it for implementation adds the `## Estimation` table before coding: every milestone estimated at person pace and in AI hours, human review as its own milestone ([metrics.md § The table](metrics.md#the-table)). Project-level rough sizing lives in the brief.
+1. **Estimate at planning.** A story is authored without estimation; whoever takes it for implementation adds the `## Estimation` table before coding: every milestone estimated at person pace and in AI hours, human review as its own milestone ([metrics.md § Table](metrics.md#table)). Project-level rough sizing lives in the brief.
 2. **Timestamps in real time.** The Started/Finished cells are written when the work actually starts and finishes — a guard checks each newly-written timestamp is within 15 minutes of now, carries its timezone offset (`YYYY-MM-DD HH:mm ±TZ`), and stays consistent (Finished ≥ Started, Actual hours ≤ wall-clock). If a session is interrupted, Finished is the real resumption time and the gap goes in Notes — wall-clock includes pauses by design; the metric is end-to-end cost.
 3. **Read the numbers.** `/crew:metrics [YYYY-MM]` reports, per closed item, lead time, execution time, and estimated vs. actual hours with deviation %, aggregated (median/p90) by folder and month; `--csv` writes `docs/work/metrics.csv`.
 

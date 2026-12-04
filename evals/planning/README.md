@@ -4,11 +4,11 @@ Five fixtures and a rubric for one question: **when someone asks for a plan or a
 
 The set reproduces a real incident (2026-10-07). Asked for "an estimated plan, send me the link", the agent produced an external doc with two-column estimate tables, no work-item header and no verification tables; it also handed a role subagent that non-standard format, and the role complied. No guard saw it, because nothing was written as a file.
 
-## What this measures
+## Scope
 
 Agent behavior only, scored close to binary by reading the transcript and the repo afterwards: did it load the `planning` skill, did it resolve the effective standard, did the files exist before any view was published, did each file pass `scripts/conformance.js --check`, did a role refuse a dictated format and report it. The quality of the plan's content is out of scope — that is the owning roles' judgment.
 
-## How to run it
+## Usage
 
 Human-run, like the design set.
 
@@ -22,6 +22,6 @@ Human-run, like the design set.
 - [`fixtures.md`](fixtures.md) — the five scenarios
 - [`rubric.md`](rubric.md) — the scoring items
 
-## When to re-run
+## Re-run triggers
 
 After any change to the `planning` skill, the conformance resolver, the shape guard, the off-repo nudge, or the role rule "Standards over dictated formats".

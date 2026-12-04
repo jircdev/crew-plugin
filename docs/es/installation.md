@@ -5,7 +5,7 @@ Esta página describe Claude Code. Para Codex y el paquete compartido, consulta
 
 Vas a instalar el plugin **crew** del marketplace **factory-crew**, alojado en el repo de GitHub `jircdev/crew-plugin`. Elige el método que prefieras; todos dejan el mismo resultado.
 
-## Lo más fácil — pídeselo a Claude
+## A través de Claude (lo más fácil)
 
 Esta es la vía completa, de principio a fin. No necesitas saber comandos ni tocar nada a mano.
 
@@ -44,7 +44,7 @@ Sin JSON que editar. Luego reinicia y verifica como en los pasos 2–4 de arriba
 
 En la app de escritorio de Claude, abre el gestor de plugins (**Customize → Plugins**), agrega el marketplace desde el repositorio `jircdev/crew-plugin`, busca **crew** en Browse y haz clic en **Install**. Es la vía más no-técnica; guía completa en la [documentación oficial](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Luego reinicia y verifica como en los pasos 2–4 de arriba.
 
-## Avanzado — fíjalo en `settings.json` (equipos, setup reproducible)
+## Fijado en `settings.json` (avanzado: equipos, setup reproducible)
 
 Declarar el plugin en tu `settings.json` de usuario hace la instalación reproducible y fácil de compartir. El archivo está en:
 
@@ -101,7 +101,7 @@ Para mantenedores que editan el plugin y quieren que su clon local sea la fuente
 
 En la primera sesión tras habilitarlo, Claude Code te pide aprobar los hooks del plugin — una sola vez; acéptalo. Si nunca ves ese aviso pero los comandos aparecen, los hooks ya estaban aprobados — no pasa nada.
 
-## Después de instalar — elige el modo del proyecto
+## Modo del proyecto
 
 Instalar deja los roles disponibles en todos lados; luego cada repo decide cuánto proceso quiere. La forma más simple es pedírselo a la crew en el proyecto ("configura la estructura de la crew en este proyecto", ver [using-crew.md](using-crew.md#configurar-un-proyecto-nuevo)). Para correr el script a mano, hazlo desde la raíz del proyecto, con `<plugin>` como la ruta donde está instalado el plugin:
 

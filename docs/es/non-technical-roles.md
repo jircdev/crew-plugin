@@ -1,8 +1,8 @@
-# El crew para no-desarrolladores
+# Crew para no-desarrolladores
 
 Todas las demás páginas de esta documentación asumen un desarrollador. Esta no. Si sos CEO, perfil comercial o analista en un proyecto que usa el crew, esta página te dice qué roles son tuyos, cómo hablarles, qué documentos te pertenecen y dónde están los límites.
 
-## Cómo invocar un rol
+## Invocación de un rol
 
 Hay dos formas equivalentes; ambas abren una conversación con un especialista.
 
@@ -54,6 +54,6 @@ En ambos casos escribís en lenguaje natural. El rol también responde en lengua
 - Las entradas de `docs/work/` — el registro de ejecución pertenece a quien ejecutó.
 - El código — describir el comportamiento es tu trabajo; implementarlo, no.
 
-## Si necesitás algo fuera de tu carril
+## Pedidos fuera de tu carril
 
 Pedíselo al rol que tenés. Cada rol conoce el catálogo completo y va a convocar al especialista correcto — nunca necesitás saber quién es dueño de qué del lado técnico.

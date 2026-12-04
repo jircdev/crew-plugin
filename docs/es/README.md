@@ -14,7 +14,7 @@ crew convierte a ese agente en una factory de software. Su propósito es entrega
 
 Los roles, el flujo y los guards son los medios; la medida es el software que funciona. Funciona con cualquier stack. crew aporta el método; el conocimiento de tu stack (convenciones, herramientas, diagnósticos) queda en tu proyecto, que lo declara en `crew.json` para que los roles lo carguen. Ver [Especificaciones de stack](configuration.md#especificaciones-de-stack).
 
-## Cómo fluye el trabajo
+## Flujo de trabajo
 
 La crew sigue un circuito guiado por especificaciones y alineado con Scrum. Cada etapa deja un artefacto en el repo, y los agentes lo leen desde ahí. Estándar completo: [circuito de entrega](../../templates/docs/guides/delivery-circuit.es.md).
 
@@ -36,7 +36,7 @@ Qué roles trabajan en cada etapa, y el catálogo completo por área: [roles.md]
 | Planificar y estimar trabajo (skill `planning`, estándar efectivo) | [using-crew.md § Planificar](using-crew.md#planificar-y-estimar-trabajo) |
 | Escanear la configuración del agente en busca de riesgos de seguridad | [using-crew.md § Seguridad](using-crew.md#disparadores-de-seguridad-y-frontera-de-instrucciones) |
 | Medir la entrega y el uso del catálogo | [metrics.md](metrics.md) |
-| Saber cómo se hace un cambio de código: defecto, funcionalidad, refactor, migración | [using-crew.md § Cómo se hacen los cambios](using-crew.md#cómo-se-hacen-los-cambios-de-código) |
+| Saber cómo se hace un cambio de código: defecto, funcionalidad, refactor, migración | [using-crew.md § Cambios de código](using-crew.md#cambios-de-código) |
 | Ejecutar un plan completo, en paralelo donde es seguro (`COORD: ejecutá`) | [using-crew.md § Ejecutar un plan](using-crew.md#ejecutar-un-plan) |
 | Medir si crew mejora la entrega (con y sin crew, tests de aceptación ocultos) | [evals/delivery](../../evals/delivery/README.md) |
 | Aprender de las fallas repetidas y decidir un cambio con un veredicto A/B | [metrics.md § Aprendizaje verificado](metrics.md#aprendizaje-verificado) |
@@ -51,7 +51,7 @@ Qué roles trabajan en cada etapa, y el catálogo completo por área: [roles.md]
 | Ver qué cubre cada host (Claude Code y Codex) y sus límites | [compatibility.md](compatibility.md) |
 | Añadir un rol o modificar el plugin | [contributing.md](contributing.md) |
 
-## Qué incluye
+## Contenido
 
 - **Roles** (`agents/`, `commands/`): 17 roles, cada uno con su comando `/crew:<alias>`. Los alias retirados todavía responden y derivan a su sucesor.
 - **Skills** (`skills/`): 35 entradas de alias generadas a partir de los comandos, que comparten Claude y Codex, y cuatro oficios que cualquier rol carga: `planning` (planes y estimaciones como work items en el estándar del proyecto), `execution` (un procedimiento por tipo de cambio, escalado a su riesgo y cerrado con evidencia), `writing` (cómo comunica una pieza) y `design` (composición, entrega, revisión de implementación y juicio de renders). Los oficios llevan solo método; el gusto de cada producto y el conocimiento de su stack los declara su proyecto.

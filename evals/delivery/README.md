@@ -2,7 +2,7 @@
 
 One question: **with crew, does an agent deliver correct software with less intervention, in less time and at lower cost than the same agent without crew?** The other sets in `evals/` judge how the roles reason. This one measures what gets shipped: hidden acceptance tests decide whether the work is done.
 
-## What it runs
+## Scope
 
 A small invoicing project (`fixture/`) with its own `crew.json`, its stack specification and its test suite. Five tasks, one per kind of work:
 
@@ -16,14 +16,14 @@ A small invoicing project (`fixture/`) with its own `crew.json`, its stack speci
 
 Each task runs in two variants: **crew** (Claude Code with the plugin) and **bare** (the same Claude Code without it). Both read project settings only and no `CLAUDE.md` file, so the person's own instructions, plugins and hooks never leak into either; the agent still reads the project's `AGENTS.md` with its tools. The crew variant adds a copy of the plugin without `evals/` and `tests/`.
 
-## What each run records
+## Run records
 
 - **Acceptance**: share of the hidden acceptance tests that pass. They are copied into the workspace only after the agent has finished.
 - **Own suite green**: whether the project's existing tests still pass.
 - **Interventions**: how many times a person had to answer. When the agent ends its turn with a question, the runner answers with the task's clarification first and with "proceed" after that, at most three times, and counts each answer.
 - **Minutes, tokens and cost**, as Claude Code reports them.
 
-## How to run it
+## Usage
 
 It spends API money: five tasks × two variants × three runs is 30 agent sessions. Claude Code has to be signed in (or `ANTHROPIC_API_KEY` set).
 
@@ -41,7 +41,7 @@ The result is archived in `results/` as `<plugin version>-<date>.json` plus a re
 node scripts/eval-delivery.js report results/<new>.json results/<old>.json
 ```
 
-## How to read it
+## Interpretation
 
 Acceptance comes first: a variant that is faster and cheaper but ships fewer passing behaviors lost. Then interventions, then cost. Differences inside the spread between runs of the same variant are noise; three runs per task is the minimum to see the spread, and a change to a procedure or a role is accepted only if no task gets worse.
 

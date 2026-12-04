@@ -1,10 +1,10 @@
-# Set up crew 1.0 after installing it
+# Crew 1.0 setup
 
 This guide is for a project that already used crew and moves to 1.0. Version 1.0 brings together everything built between 0.26 and 0.31; none of those versions was published, so if you come from 0.25 or earlier, this is the only document you need. It takes about 15 minutes per project.
 
 For a new project, start with [installation.md](installation.md). Each change is detailed in the [CHANGELOG](../../CHANGELOG.md).
 
-## Before you start
+## Prerequisites
 
 - Node.js 22 or later, Git, and Bash for the pre-commit gate (Git Bash on Windows).
 - Claude Code, or Codex 0.130 or later. Verified versions are Claude Code 2.1.227 and Codex 0.130.0-alpha.5.
@@ -82,7 +82,7 @@ Details are in [enforcement.md](enforcement.md).
 
 It checks the project's instructions, settings, MCP servers, hooks and agents. It uses no network, masks secrets and files a dated report in `docs/security/`. Until that report exists, every session reminds you with one line.
 
-## 8. If the project uses factory
+## 8. Factory projects
 
 **Factory's production environment is not ready yet.** Until it is, every project uses the development environment (`https://dev.factory.balearesgroup.com`).
 
@@ -103,7 +103,7 @@ It checks the project's instructions, settings, MCP servers, hooks and agents. I
 
 There is one token per machine. When production is ready, switching environments needs another `/crew:factory login`. Details are in [factory.md](factory.md).
 
-## What changes day to day
+## Day-to-day changes
 
 | Situation | From 1.0 |
 |---|---|
@@ -114,7 +114,7 @@ There is one token per machine. When production is ready, switching environments
 | You open a session | You see open milestones and items awaiting validation |
 | A QA or design review | Findings carry severity, owner role and evidence |
 
-## If something goes wrong
+## Troubleshooting
 
 - A guard blocked you: the message names the cause; [enforcement.md](enforcement.md) explains each one and how to fix it.
 - Something is not as you expected: `/crew:doctor`.

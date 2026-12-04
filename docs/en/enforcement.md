@@ -1,4 +1,4 @@
-# Enforcement — when a guard blocks you
+# Enforcement
 
 A small set of hooks enforces the crew standards at the moment of the write, the commit, or the session close. When one blocks you it always says why. This page maps each deny message to its cause and its fix. Which guards are active in your project is decided by `crew.json`; see [configuration.md](configuration.md) for the full matrix.
 
@@ -42,7 +42,7 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). It 
 
 **Cause.** A milestone row has an empty cell among `Milestone`, `Est. hours`, `Started`, `Finished` and `Actual hours`. Only `Notes` may be empty.
 
-The standard table has eight columns: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#the-table)). A table on the previous six columns, without the two AI columns, still closes until the next minor version.
+The standard table has eight columns: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#table)). A table on the previous six columns, without the two AI columns, still closes until the next minor version.
 
 **Fix.** Complete every started row before flipping `Status:` to `Closed`. If a planned milestone was never executed, remove the row or fold it into another — an empty row is not a valid record. The point of the gate is that closure certifies the numbers [metrics](metrics.md) will consume.
 

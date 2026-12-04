@@ -2,7 +2,7 @@
 
 Additive. **No action is required.** One correction changes numbers you may have read before.
 
-## What changed, in one paragraph
+## Summary
 
 Every review now reports findings in one shape (`standards/findings.md`): severity on a single scale shared by QA and design, the role that owns the violated decision, evidence, basis and action; blocking findings are re-checked by trying to refute them. `/crew:check` runs the test commands `crew.json` declares and writes a hashed receipt per run, and `testing.receipts: true` makes a `passing` verification row close only with one. Stories gain a "Must not" section. Requests are sized (trivial, small, standard, large) with a rubric in the delivery circuit; size removes steps, never closures, and `/crew:metrics` reports deviation by size.
 
@@ -10,7 +10,7 @@ Every review now reports findings in one shape (`standards/findings.md`): severi
 
 Since 0.23 the estimation table closes with a **Total** row, and `metrics.js` counted that row as one more milestone: every item's estimated and actual hours were **doubled** (the deviation percentage was unaffected). 0.28 skips the Total row. If you exported `docs/work/metrics.csv` between 0.23 and 0.27, regenerate it.
 
-## What you may opt into
+## Opt-in features
 
 | You add | You get |
 |---|---|

@@ -1,4 +1,4 @@
-# Enforcement — cuando un guard te bloquea
+# Enforcement
 
 Un conjunto pequeño de hooks hace cumplir los estándares del crew en el momento de la escritura, del commit o del cierre de sesión. Cuando uno te bloquea siempre dice por qué. Esta página lleva cada mensaje de denegación a su causa y su solución. Qué guards están activos en tu proyecto lo decide `crew.json`; la matriz completa está en [configuration.md](configuration.md).
 
@@ -42,7 +42,7 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). Dis
 
 **Causa.** Una fila de hito tiene vacía alguna de `Milestone`, `Est. hours`, `Started`, `Finished` y `Actual hours`. Solo `Notes` puede quedar vacía.
 
-La tabla estándar tiene ocho columnas: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#la-tabla)). Una tabla con las seis columnas anteriores, sin las dos de IA, sigue cerrando hasta la próxima versión menor.
+La tabla estándar tiene ocho columnas: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#tabla)). Una tabla con las seis columnas anteriores, sin las dos de IA, sigue cerrando hasta la próxima versión menor.
 
 **Solución.** Completá toda fila iniciada antes de poner `Status:` en `Closed`. Si un hito planificado nunca se ejecutó, borrá la fila o fusionala con otra — una fila vacía no es un registro válido. El sentido de la puerta es que el cierre certifica los números que van a consumir las [métricas](metrics.md).
 

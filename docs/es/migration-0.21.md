@@ -4,7 +4,7 @@ v0.21.0 consolida el catálogo de roles en 16 core + 1 perfil extendido + 1 skil
 
 La versión corta: **nada de tu circuito de entrega cambia**. Stories, requirements, tablas de estimación, ADRs y entradas de work quedan exactamente como están. Solo cambia la puerta a la que golpeás — algunos roles se fusionaron en otros, y sus comandos viejos te indican adónde ir.
 
-## Quién tiene que hacer qué
+## Acciones requeridas
 
 | Tu situación | Acción necesaria |
 |---|---|
@@ -30,11 +30,11 @@ La versión corta: **nada de tu circuito de entrega cambia**. Stories, requireme
 | dx-architect (`DX`) | **api (`API`), perfil extendido** | Renombrado y movido al perfil extendido opt-in — se activa solo cuando el producto expone una API/SDK pública. |
 | researcher (`LEA`) | **researcher (`RES`)** | Solo cambia el alias; el rol queda igual. |
 
-## Los comandos retirados redirigen, y luego desaparecen
+## Comandos retirados
 
 Cada slash command retirado — `/crew:perf`, `/crew:rel`, `/crew:infra`, `/crew:sc`, `/crew:web`, `/crew:mod`, `/crew:vis`, `/crew:ca`, `/crew:inst`, `/crew:dx`, `/crew:lea`, `/crew:comm` — responde con una redirección a su sucesor **y sigue con la tarea**. Nada se rompe en el medio. Las redirecciones viven una versión; después los comandos se eliminan. Actualizá hábitos y prompts guardados antes del próximo release.
 
-## Corregir un AGENTS.md ya scaffoldeado
+## AGENTS.md ya scaffoldeado
 
 El plugin nunca sobrescribe tus archivos scaffoldeados. Si el `AGENTS.md` de tu proyecto lleva la tabla de alias previa a 0.21, va a seguir referenciando roles retirados hasta que la actualices. Dos formas de corregirlo:
 
@@ -43,7 +43,7 @@ El plugin nunca sobrescribe tus archivos scaffoldeados. Si el `AGENTS.md` de tu 
 
 En cualquiera de los dos casos, tus datos de proyecto, tabla de stack, desviaciones y todo lo demás que hayas editado quedan intactos.
 
-## Qué no cambia
+## Sin cambios
 
 - El circuito de entrega: stories, requirements, el gate de Ready, el ciclo de vida, la tabla de estimación — todo idéntico.
 - Cada artefacto en disco: nada se mueve, nada se renombra, nada necesita regenerarse.

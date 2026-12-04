@@ -2,7 +2,7 @@
 
 Two changes reach existing repositories. One of them can block a closure the day you upgrade, so it is worth two minutes now.
 
-## What changed, in one paragraph
+## Summary
 
 Estimation tables now close with a **Total** row, and every work item states **how it was verified** in a `## Verification` table written at planning. The first is required everywhere the estimation gate already ran. The second only binds where the project declares a `testing` section in `crew.json` — declaring it is what turns the table into a gate.
 
@@ -53,13 +53,13 @@ This holds in **both** modes and does not depend on `metrics`: the estimation ga
 
 **`not verified` is a valid row.** The gate asks for an honest record, even an incomplete one. What it refuses is silence, because an absent row and a covered one look identical from outside.
 
-## Why this exists
+## Motive
 
 A plan that carries "tests" as one loose bullet hides the largest number in the estimate. The case that produced this change: a frontend with no test infrastructure at all — no runner, no specs, no CI step that runs anything — where the plan said "tests" and the real cost of making the work verifiable was a 50% increase over the whole estimate, discovered after the estimate was given.
 
 The table forces the question at planning, where it is cheap: for each behavior, at what level, with what harness, and what stays uncovered.
 
-## What the plugin still refuses to do
+## Remaining refusals
 
 Name your test tool. `e2e.kind` is a free label — whatever your harness is called goes there, and every role derives from your declaration. A standard that mandated a specific tool would produce specs that never run in every repo that uses a different one, and a verification table that reads covered while nothing executes.
 

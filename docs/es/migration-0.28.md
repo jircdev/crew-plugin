@@ -2,7 +2,7 @@
 
 Aditiva. **No requiere ninguna acción.** Una corrección cambia números que quizás leíste antes.
 
-## Qué cambió, en un párrafo
+## Resumen
 
 Toda revisión reporta ahora sus hallazgos con una sola forma (`standards/findings.md`): severidad en una escala única que comparten QA y diseño, el rol dueño de la decisión violada, evidencia, base y acción; los hallazgos bloqueantes se vuelven a revisar intentando refutarlos. `/crew:check` corre los comandos de test que declara `crew.json` y escribe un recibo con hash por corrida, y `testing.receipts: true` hace que una fila de verificación `passing` cierre solo con uno. Las stories suman una sección "Must not". Los pedidos se dimensionan (trivial, small, standard, large) con una rúbrica en el circuito de entrega; el tamaño quita pasos, nunca cierres, y `/crew:metrics` informa el desvío por tamaño.
 
@@ -10,7 +10,7 @@ Toda revisión reporta ahora sus hallazgos con una sola forma (`standards/findin
 
 Desde la 0.23 la tabla de estimación cierra con una fila **Total**, y `metrics.js` contaba esa fila como un hito más: las horas estimadas y reales de cada item salían **duplicadas** (el porcentaje de desvío no se veía afectado). La 0.28 saltea la fila Total. Si exportaste `docs/work/metrics.csv` entre la 0.23 y la 0.27, regeneralo.
 
-## Qué podés activar
+## Opciones activables
 
 | Agregás | Obtenés |
 |---|---|

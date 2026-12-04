@@ -1,8 +1,8 @@
-# The crew for non-developers
+# Crew for non-developers
 
 Every other page in these docs assumes a developer. This one doesn't. If you are a CEO, a commercial lead, or an analyst working on a project that uses the crew, this page tells you which roles are yours, how to talk to them, which documents you own, and where the boundaries are.
 
-## How to invoke a role
+## Role invocation
 
 There are two equivalent ways; both start a conversation with a specialist.
 
@@ -54,6 +54,6 @@ Either way, you write in plain language. The role answers in plain language too;
 - `docs/work/` entries — the execution record belongs to whoever executed.
 - Code — describing behavior is your job; implementing it is not.
 
-## If you need something outside your lane
+## Requests outside your lane
 
 Ask the role you have. Every role knows the full catalog and will pull in the right specialist — you never need to know who owns what on the technical side.

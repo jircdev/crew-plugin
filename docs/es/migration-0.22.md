@@ -4,7 +4,7 @@ v0.22.0 le da al trabajo de interfaz lo que le faltaba: un **método** que viaja
 
 La versión corta: **nada de lo que tenés se rompe, y nada se te exige.** Todo lo nuevo es opt-in, y una capacidad sin declarar es un estado válido — los roles simplemente dicen en voz alta qué no pudieron verificar, en lugar de asumirlo.
 
-## Quién tiene que hacer qué
+## Acciones requeridas
 
 | Tu situación | Acción necesaria |
 |---|---|
@@ -13,7 +13,7 @@ La versión corta: **nada de lo que tenés se rompe, y nada se te exige.** Todo 
 | Repo con `crew.json` y trabajo de UI | Opcional: correr `/crew:setup` para declarar qué puede hacer el proyecto, y completar `docs/design/`. |
 | Ves la línea de arranque "este proyecto se configuró antes de que existiera la marca" | Corré `/crew:setup` una vez. Aceptar el estado actual tal cual la cierra para siempre. |
 
-## Qué cambió
+## Cambios
 
 **Una skill `design`.** Todo rol cuyo trabajo cambie lo que el usuario ve, entiende, elige o hace carga ahora un método compartido: cómo pasar de un problema a una dirección, cómo entregarla de forma implementable, cómo revisar una implementación, cómo juzgar un render. Lleva procedimiento y preguntas — nunca valores, paletas, escalas, nombres de estilo ni librerías. Qué es bueno en *tu* producto lo declarás vos.
 
@@ -27,7 +27,7 @@ La versión corta: **nada de lo que tenés se rompe, y nada se te exige.** Todo 
 
 **Una marca de configuración** (`configuredWith`). Una línea que registra con qué versión del plugin se configuró el proyecto. Nada la lee para decidir comportamiento; existe para que una versión futura que sí requiera acción pueda avisarte, una vez, al arrancar la sesión. Las capacidades opcionales que no usás nunca van a generar un aviso.
 
-## Cómo adoptarlo, si querés
+## Adopción opcional
 
 Tres pasos, en este orden, ninguno urgente:
 
@@ -35,7 +35,7 @@ Tres pasos, en este orden, ninguno urgente:
 2. **Tres entradas en `docs/design/`.** Una referencia, un patrón aprobado, un patrón rechazado. Con eso ya alcanza para cambiar lo que producen los roles. Escribí pocas y reales: una memoria inventada en una tarde describe una aspiración y deja de describir tu producto.
 3. **Declará un canal de render** si lo tenés. Es el único cambio que mueve el trabajo de interfaz de "suena bien" a "fue mirado".
 
-## Qué no cambió
+## Sin cambios
 
 Stories, requirements, tablas de estimación, ADRs, entradas de work, guards, la puerta de calidad, `/crew:metrics` — intactos. No se agregó, fusionó ni retiró ningún rol; ningún alias cambió. El circuito de entrega es exactamente el que era.
 

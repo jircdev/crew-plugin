@@ -1,8 +1,8 @@
-# Metrics — from estimation table to numbers you can trust
+# Metrics
 
 Every implemented item closes with an `## Estimation` table — added at planning by whoever executes it (a story is authored without one; hours are not the analyst's deliverable). Filled with real-time timestamps and closed under the [estimation gate](enforcement.md#estimation-closure-gate), those tables become a dataset: `/crew:metrics` reads them and reports how long work actually takes versus what was estimated. This page covers the discipline that makes the numbers reliable, what the report says, and what decisions it feeds.
 
-## The table
+## Table
 
 ```markdown
 ## Estimation
@@ -25,7 +25,7 @@ Every implemented item closes with an `## Estimation` table — added at plannin
 
 **Earlier tables.** A table with the six previous columns (no AI columns), or with the AI figure written as "AI est." in Notes, still closes and conforms until the next minor version; `conformance.js --check` flags it as deprecated.
 
-## The real-time discipline
+## Real-time discipline
 
 The numbers are only worth aggregating if they were never reconstructed. The rule:
 
@@ -39,7 +39,7 @@ With `"metrics": true` in `crew.json`, the [timestamps guard](enforcement.md#tim
 
 Session dies mid-milestone, you resume tomorrow: write `Finished` with the **real resumption time** when the milestone actually closes, and note the gap in `Notes`. Do not backdate. The wall-clock span will include the pause, and that is by design (see the limitation below). `Actual hours` is where the honest keyboard figure lives.
 
-## What `/crew:metrics` reports
+## `/crew:metrics` report
 
 ```
 /crew:metrics             # everything
@@ -120,7 +120,7 @@ The period argument and `--csv` belong to the markdown report; in factory mode t
 
 `/crew:metrics catalog` works the same in factory mode: it reads the local catalog usage log and never asks factory.
 
-## Reading the numbers
+## Interpretation
 
 **Lead time vs execution time.** The gap between them is queue time: how long the item sat written-but-not-started. A story with 20 days of lead and 6 hours of exec is a prioritization signal: the work was fast, the wait was long. Execution time is the one to compare against estimates; lead time is the one the requester feels.
 
@@ -128,11 +128,11 @@ The period argument and `--csv` belong to the markdown report; in factory mode t
 
 **Milestone sizing.** Execution medians tell you what a milestone should weigh. If p90 exec is far above the median, some items balloon: look at whether their milestones were too coarse — milestones that take days hide the moment things went off-plan.
 
-## The assumed limitation
+## Assumed limitation
 
 The metric is **wall-clock, end-to-end**. Execution time includes pauses, waits, review round-trips, and interrupted sessions — deliberately. It measures *what a requirement costs from start to done*. Do not read execution hours as effort hours: `Actual hours` is the effort figure, execution time is the calendar figure, and both are useful for different questions. Comparing individuals on wall-clock numbers is a misuse; the dataset is for calibrating the system.
 
-## What the data feeds
+## Downstream decisions
 
 - **Estimation calibration** — the average and per-folder deviation feed directly back into the next `Est. hours` written at planning by whoever executes.
 - **Milestone sizing** — median/p90 execution time defines what "one milestone" should mean in this project.

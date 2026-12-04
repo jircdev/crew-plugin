@@ -2,11 +2,11 @@
 
 Un solo cambio, mecánico, con **una acción obligatoria** en cualquier repo que instalara el gate de calidad antes de esta versión.
 
-## Qué cambió, en un párrafo
+## Resumen
 
 El directorio de ejecutables del plugin dejó de llamarse `bin/` y pasa a llamarse `scripts/`. Los cuatro ejecutables (`init-project.sh`, `metrics.js`, `check-quality.sh`, `check-staged.js`) son idénticos: solo se movieron. El motivo: un `bin/` de primer nivel hace que el validador de las instalaciones alojadas en claude.ai rechace el plugin entero — en la CLI su contenido se añade al `PATH`, pero no aparece en la superficie de aprobación del administrador, así que tanto el sync del marketplace desde la app de escritorio como un `.plugin` empaquetado fallan con `Plugin contains a top-level bin/ directory`. Con `bin/` el plugin solo era instalable por CLI.
 
-## La acción obligatoria: el hook de pre-commit
+## Acción obligatoria: hook de pre-commit
 
 `scripts/init-project.sh` instala el gate como `.git/hooks/pre-commit` con una ruta **absoluta** al plugin. Todo repo scaffoldeado antes de 0.24 tiene ahí una línea que apunta a `bin/check-quality.sh`, una ruta que ya no existe.
 
@@ -24,7 +24,7 @@ El script detecta el hook antiguo, reescribe la ruta en su sitio y lo reporta co
 bin/check-quality.sh   →   scripts/check-quality.sh
 ```
 
-## Qué más hay que revisar
+## Otras revisiones
 
 | Dónde | Qué buscar |
 |---|---|
@@ -32,7 +32,7 @@ bin/check-quality.sh   →   scripts/check-quality.sh
 | Alias y scripts propios | rutas al plugin escritas a mano |
 | `AGENTS.md` del proyecto | referencias al directorio `bin/` del plugin |
 
-## Qué no hay que hacer
+## Sin acción requerida
 
 - **Las instalaciones por CLI no requieren nada**: `/plugin update crew@factory-crew` y listo. El renombrado es interno al plugin.
 - **Las instalaciones de autor / dev local** que consumen el working tree solo necesitan `git pull`.

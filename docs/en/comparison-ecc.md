@@ -36,7 +36,7 @@ The table is a snapshot at crew 1.0. What changed in 1.2 is in [Since 1.0](#sinc
 | Documentation | Long guides in 14 languages | Spanish and English | Spanish and English, audited for plain language, with a 1.0 setup guide | ECC in volume, crew in clarity |
 | Community and maturity | 275k stars, weekly releases | One maintainer | One maintainer, 1.0 published | ECC |
 
-## What ECC still does better
+## ECC strengths
 
 - Per-language reviewers and build resolvers.
 - Automatic memory across sessions.
@@ -61,7 +61,7 @@ Crew 1.2 adds what the table above does not show:
 - **Delivery evidence:** the delivery evaluation does not yet show crew improving acceptance; its tasks are too easy for the current model, and harder ones are next.
 - **Evals:** the five human-run sets still need a run.
 
-## What was left out of ECC, and why
+## Discarded from ECC
 
 The adoption plan ([docs/requirements/ecc-adoption/](../requirements/ecc-adoption/README.md)) evaluated 39 capabilities: 5 adopted, 19 adapted and 15 left out. The main exclusions:
 
