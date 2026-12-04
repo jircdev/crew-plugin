@@ -9,7 +9,7 @@ These rules govern when and how documentation changes. Owned by the `documentati
 3. **No drift.** A doc that contradicts the code is worse than no doc. Detect and fix on every review.
 4. **No tutorial prose.** Docs answer questions. Examples are minimal and runnable.
 
-## When to update which doc
+## Update map
 
 | Change | Update |
 |--------|--------|
@@ -28,7 +28,7 @@ These rules govern when and how documentation changes. Owned by the `documentati
 
 Folder = nature, state = field, files never move. A story/requirement is born `Draft`, becomes `Ready` via owner-approved PR, and freezes at `Closed`. The estimation table inside each work item is mandatory before implementation and must be completed (actual hours) at closure. Full circuit: [`guides/delivery-circuit.md`](guides/delivery-circuit.md).
 
-## What does NOT belong in docs
+## Exclusions
 
 - Changelogs that duplicate `git log`.
 - Tutorial walkthroughs of trivial code.

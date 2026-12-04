@@ -7,13 +7,13 @@ description: "The design craft, loadable by ANY role whose work changes what a u
 
 The domain truth belongs to the owning role (informational spec to `data-experience-architect`, visual authority to `ux-architect`, implementation to `frontend-architect`, verdict to `qa-test-architect`). This skill governs **how** you get from a problem to a composition, and how you prove the composition is good.
 
-## The frontier this skill respects
+## Frontier
 
 **The plugin carries method; the project carries capability and memory.** What is beautiful *here*, which components exist, which references this product aspires to, which patterns it has rejected — none of that is in this file, and none of it may be invented. It is declared by the project in `docs/design/` (memory) and `crew.json` (capabilities).
 
 **Test of the opposite aesthetic** — apply it to every sentence you are about to write as if it were a rule: *would this still be true in a project with the opposite aesthetic, another stack, and other form factors?* If not, it is not method — it is taste, and taste belongs to the project. Never smuggle a value, a palette, a scale, a spacing rhythm, a named style, or a library into a recommendation as if it were craft.
 
-## Before anything: read the capability
+## Capability check
 
 Read `crew.json` and `docs/design/`. Each declared capability enables something and each absence forces a named admission. **Never degrade silently.**
 
@@ -37,13 +37,13 @@ An unrecognized capability form (a `kind` the plugin does not know) is treated a
 
 **Memory first, baseline second, plugin taste never.** `design.memory` says what is good *here*. A declared `design.baseline` is the fallback for questions the memory does not answer — not a second opinion competing with it: on any conflict the memory wins and the baseline is dropped without discussion. Load or read the baseline only when the memory is silent, and name it in the seal whenever it was used. With neither declared the method still runs, and the deliverable says the direction rests on the brief alone. The gap is reported; the plugin does not fill it with taste of its own.
 
-## The four modes
+## Modes
 
 Declare which mode you are in. They are not phases to run in order; pick the one the task is actually in.
 
-### 1. `shape` — from problem to direction
+### 1. `shape`
 
-This mode produces **questions and a procedure, never a catalogue of answers**. The answers come from the brief, the informational spec, the registry, and the design memory.
+This mode takes a problem to a direction. It produces **questions and a procedure, never a catalogue of answers**. The answers come from the brief, the informational spec, the registry, and the design memory.
 
 1. **Name the job.** Who is this person, what are they trying to finish, and what does "done" look like for them? A surface designed without a declared job is decoration.
 2. **Ask what only the project can answer.** Do not infer what you can ask (see *Questions before inference* below).
@@ -57,9 +57,9 @@ This mode produces **questions and a procedure, never a catalogue of answers**. 
 
 **Fallback**: with no design memory declared, `shape` still runs against the declared baseline, and its output says the direction was contrasted against that baseline rather than against anything the product itself has approved. With no baseline either, it says the direction rests on the brief alone.
 
-### 2. `handoff` — from direction to implementable specification
+### 2. `handoff`
 
-Here the invariant plane stops applying. **Concrete identifiers are the deliverable**: the components reused, the tokens, the values, the breakpoints, the paths, the variants. Withholding them is not craft, it is an unimplementable handoff.
+This mode turns a direction into an implementable specification. Here the invariant plane stops applying. **Concrete identifiers are the deliverable**: the components reused, the tokens, the values, the breakpoints, the paths, the variants. Withholding them is not craft, it is an unimplementable handoff.
 
 Carry: screen or flow name · layout and hierarchy · components reused (named) and any new one with its rationale · the visual resource per data block, tied to the nature of that data · interaction flows, primary and alternative · every state from the list above · accessibility notes (keyboard, screen reader, contrast, focus order) · behavior at each target breakpoint the project declares · privacy and consent surfaces required by `security-compliance`.
 
@@ -67,15 +67,15 @@ Consult the registry **before** proposing anything new. When the registry contra
 
 **Fallback**: no registry declared → the handoff says "reuse not verified", and any new component is proposed as *unconfirmed new*, not as new.
 
-### 3. `implementation-review` — code against specification
+### 3. `implementation-review`
 
-Verify what the code does against the specification and the project's declared standards. Name files, components and values freely — this mode exists to be actionable.
+This mode checks code against the specification. Verify what the code does against the specification and the project's declared standards. Name files, components and values freely — this mode exists to be actionable.
 
 This mode alone **cannot** produce a verdict on visual quality. Its output is *code conformity*, labeled as such, and it says so even when everything matches. Findings carry severity (see *Severity* below), bounded by the evidence this mode has: no render, no blocking claim on visual grounds.
 
-### 4. `visual-review` — judgment on the render
+### 4. `visual-review`
 
-Requires a render. With `design.capture` declared, capture it; with only `design.runtime.url`, inspect what runs; with neither, **stop and say the verdict is unavailable** — do not substitute code reading for looking.
+This mode judges the render, and it requires one. With `design.capture` declared, capture it; with only `design.runtime.url`, inspect what runs; with neither, **stop and say the verdict is unavailable** — do not substitute code reading for looking.
 
 Capture at minimum the target viewports the project declares, and at least two states: the nominal one and one non-ideal (empty or error).
 

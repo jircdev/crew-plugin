@@ -1,4 +1,4 @@
-# Testing — what this project verifies, and how
+# Testing
 
 The project's own answer to a question every work item asks at planning: *this behavior has to be verifiable — at what level, with what harness, and what does it cost?*
 
@@ -26,7 +26,7 @@ Levels this project does **not** use, and why: (write it — an absent level tha
 - **Fixtures and data:** (what a test may assume exists, what it creates, what it must clean up.)
 - **Configuration traps:** (the settings a new spec gets wrong the first time — base URL, proxy target, auth bypass, timezone, seeded users.)
 
-## What a contract in pixels requires
+## Pixel contracts
 
 A rule worth writing down before the first visual test: **a contract expressed in geometry is verified by measuring.** Reading class names or eyeballing a screenshot is not enough. A test asserting on the class string passes while the layout is broken, because another rule overrode it in CSS. Whatever runs without a real layout engine cannot answer a geometric question, so those assertions belong in the browser-driven level or nowhere.
 
@@ -50,6 +50,6 @@ The part no harness covers. If humans test this product, the protocol is theirs 
 - **What they report** — the fields of a report, and a severity scale written in words rather than numbers.
 - **Mandatory conditions** — the states that hide defects until someone looks: empty data, a large-volume view, an interrupted flow, the smallest supported screen.
 
-## What is not verified
+## Exclusions
 
 The honest list. Every entry: what is uncovered, why, and what would have to exist to cover it. This section is the one that keeps an estimate truthful — work that is not written here only shows up after the estimate.

@@ -4,7 +4,7 @@ What **this product** considers good, written down. The crew plugin carries the 
 
 Without this folder, any role doing interface work can still apply the method, but it will say so out loud: *"no design memory declared: the direction was not contrasted against the product's references."* That admission is the point — an agent that invents a standard is worse than one that declares it has none.
 
-## The three files
+## Files
 
 | File | Answers | Written when |
 |---|---|---|
@@ -14,7 +14,7 @@ Without this folder, any role doing interface work can still apply the method, b
 
 `rejected.md` is the one most projects skip and the one that pays most. It is what stops the same bad idea from being re-proposed every quarter, and it is the anchor for judging whether a new screen reads as generic.
 
-## How to fill it in
+## Usage
 
 Start with three entries. One reference, one approved pattern, one rejected pattern is already enough to change what the agents produce. Add entries as decisions actually happen; a memory invented in one sitting describes an aspiration and stops describing the product.
 

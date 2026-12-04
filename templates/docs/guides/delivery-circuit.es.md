@@ -1,10 +1,10 @@
-# Circuito de entrega — de la intención al cierre
+# Circuito de entrega
 
 El estándar de entrega spec-driven (guiado por especificaciones). Define qué artefacto se crea en cada paso, quién lo escribe (humano + rol de agente) y cómo se encadenan. Todo agente que participe en cualquier paso debe conocer este documento.
 
 **Principio rector:** una fuente de verdad por artefacto, siempre en el repo. Los agentes consumen las especificaciones leyendo los archivos directamente — una especificación nunca se re-pega en un prompt. Se escribe una vez y se consume N veces (implementación, QA, validación, auditoría). Un tracker externo, si se usa, guarda solo estado + responsable + un link.
 
-## El circuito
+## Etapas
 
 ![Circuito de entrega: intención, análisis, implementación, validación y cierre](./assets/delivery-circuit.es.jpg)
 
@@ -49,7 +49,7 @@ Estado → Closed (el archivo se congela). Trabajo significativo → entrada en 
 
 **Cerrar una sesión, archivarla.** Una sesión se informa cerrada, o se archiva, recién cuando el chequeo de cierre (`scripts/closure-check.js` del plugin crew) corrió sobre los work items que tocó y la persona decidió sobre lo que encontró. El chequeo lista cuatro cosas: hitos con Started y sin Finished (la fila Total incluida), items en Delivered sin una validación registrada en `## Changes`, archivos que la sesión escribió y no están commiteados, y la pregunta que su último reporte dejó sin responder. Que una sesión esté inactiva nunca prueba que su trabajo esté cerrado. Todo reporte de cierre termina con una línea `Pendiente:` sacada de los archivos, que dice `ninguno` cuando no queda nada. La guarda de archivado del plugin rechaza el pedido de archivar de un agente hasta que ese chequeo esté limpio o tenga la decisión de la persona.
 
-## Tamaño — ceremonia proporcional al pedido
+## Tamaño y ceremonia
 
 No todo pedido necesita todos los pasos. Antes de arrancar el circuito, el rol que coordina dimensiona el pedido con la señal más alta que aplique y lo registra en el campo opcional `Size:` del work item:
 
@@ -72,7 +72,7 @@ No todo pedido necesita todos los pasos. Antes de arrancar el circuito, el rol q
 | Validación | Analistas funcionales | `FA` | sección Validación de la story | la story + el producto corriendo |
 | Cierre | Implementador | implementador | `work/`, tabla de estimación | — |
 
-## Política de encadenamiento — cuándo correr el siguiente rol, cuándo parar
+## Política de encadenamiento
 
 Tras cerrar su entregable un rol, la siguiente etapa puede encadenarse en la misma sesión o pasarse por el artefacto. La decisión sigue una regla fija:
 
@@ -85,7 +85,7 @@ Tras cerrar su entregable un rol, la siguiente etapa puede encadenarse en la mis
 
 **Fallback:** si falta el mapa de propiedad o el rol no está mapeado, pregunta al usuario una vez y escribe la respuesta en el mapa — la pregunta nunca debe repetirse.
 
-## Economía de tokens — reglas para agentes
+## Economía de tokens
 
 1. **Nunca re-expliques una especificación en un prompt.** Apunta al archivo. Si el archivo no alcanza, el archivo está incompleto — arréglalo ahí.
 2. **Nunca dupliques contenido entre artefactos.** La story enlaza el ADR; el ADR no repite los criterios; el tracker solo enlaza. Cada duplicación es drift futuro y contexto gastado dos veces.

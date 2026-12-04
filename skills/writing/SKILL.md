@@ -43,6 +43,9 @@ Generated text betrays itself by structure more than by vocabulary: word lists a
 
 - **No emoji** in authored pieces — the ✅ especially is a statistical signature of generated text.
 - **Headings in sentence case.** Title Case is a tell in English and an anglicism in Spanish.
+- **Headings are topic labels.** A heading names the topic of its section in a short noun phrase — one to three words where possible. Descriptive headings (a plain-language clause that narrates the content) and headings phrased as questions are banned; the section's first sentence carries what the heading would have narrated.
+  - Banned: "Lo que observamos", "Cómo quedó la estimación paralela", "Por qué la rehicimos", "What changed", "How to fill it in", "¿Qué falta?".
+  - Correct: "Observaciones", "Estimación paralela", "Motivo", "Nota", "Alcance", "Changes", "Usage", "Pendientes".
 - **Prose where the content argues; bullets only where it enumerates.** A wall of bullets with bolded lead-ins is the most recognizable generated layout.
 - The em dash is deliberately **not** banned: it is a weak marker (widely human-used, model-dependent) and this catalog's own house style. Density, not presence, is what reads generated.
 

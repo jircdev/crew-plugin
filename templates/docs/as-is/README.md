@@ -1,4 +1,4 @@
-# As-is — what the system does today
+# As-is
 
 Written when crew is adopted into a project whose code already exists (`/crew:adopt`). One file per capability, describing behavior **as observed**, before anyone decides what it should be. Evidence, never a backlog: no acceptance criteria, no estimates. Decisions taken from here become stories or requirements that link the as-is file they start from.
 

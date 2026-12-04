@@ -1,4 +1,4 @@
-# Testing — qué verifica este proyecto, y cómo
+# Testing
 
 La respuesta propia del proyecto a una pregunta que todo work item hace en planning: *este comportamiento tiene que quedar verificable — ¿en qué nivel, con qué arnés, y cuánto cuesta?*
 
@@ -26,7 +26,7 @@ Niveles que este proyecto **no** usa, y por qué: (escríbelo — un nivel ausen
 - **Fixtures y datos:** (qué puede asumir existente un test, qué crea, qué debe limpiar.)
 - **Trampas de configuración:** (los ajustes que una spec nueva se equivoca la primera vez — base URL, destino del proxy, bypass de auth, zona horaria, usuarios sembrados.)
 
-## Qué exige un contrato en píxeles
+## Contratos en píxeles
 
 Una regla que conviene dejar escrita antes del primer test visual: **un contrato expresado en geometría se verifica midiendo.** Leer nombres de clases o mirar una captura no alcanza. Un test que aserta sobre el string de clases pasa mientras el layout está roto, porque otra regla lo pisó en CSS. Lo que corre sin motor de layout real no puede responder una pregunta geométrica, así que esas aserciones van al nivel que corre en navegador o no van.
 
@@ -50,6 +50,6 @@ La parte que ningún arnés cubre. Si hay personas probando este producto, el pr
 - **Qué reportan** — los campos de un reporte, y una escala de severidad escrita en palabras y no en números.
 - **Condiciones obligatorias** — los estados que esconden defectos hasta que alguien mira: datos vacíos, una vista con volumen alto, un flujo interrumpido, la pantalla más chica soportada.
 
-## Qué no se verifica
+## Exclusiones
 
 La lista honesta. Cada entrada: qué queda descubierto, por qué, y qué tendría que existir para cubrirlo. Esta sección es la que mantiene una estimación veraz — el trabajo que no está escrito acá aparece recién después de estimar.

@@ -4,6 +4,17 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+Headings name a topic. A review of an estimation document turned up headings such as "Lo que observamos" and "Cómo quedó la estimación paralela"; the reader scans headings to find a section, and a narrating phrase makes them read the sentence before they know the topic.
+
+### Added
+
+- **Topic-label headings** in the `writing` skill ([`skills/writing/SKILL.md`](skills/writing/SKILL.md), Voice → Format): a heading is a short noun phrase in sentence case ("Observaciones", "Motivo", "Nota", "Alcance"). Descriptive phrases ("Lo que observamos", "Por qué la rehicimos", "What changed") and questions are banned as headings, with banned and correct examples. The session baseline and every role's Human voice paragraph carry the one-line version.
+
+### Changed
+
+- **Templates follow the rule.** The work-log entry format is now `Change / Motive / Approach / Promoted knowledge / Follow-ups`, and the work-log reminder names it. Descriptive headings in the scaffolded docs (`docs/AGENTS.md`, `MAINTAINING.md`, briefs, decisions, design, as-is, the delivery circuit and testing guides in both languages) became topic labels; "Chaining policy" keeps its name, so `§ Chaining policy` references still resolve. Existing projects keep their copies until they choose to refresh them.
+- The same pass renamed descriptive headings in the `design` and `task-closure` skills, the findings and configuration-interview standards, and the roles' chat section (now "Chat replies"). The `design` modes moved their one-line purpose into each mode's first sentence.
+
 ## [1.8.0] — 2026-12-03
 
 Open work is read from the files before a session is reported closed or archived. On 2026-12-02 eight factory sessions were archived in bulk as closed because they were idle, while they still held an unrun production step, an approved plan not yet built, a delivery waiting for validation and an uncommitted work log. The same audit found the work-in-progress notice reporting 8 open milestones of which 7 were false, and missing most deliveries written as `Entregado`.

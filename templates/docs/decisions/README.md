@@ -2,7 +2,7 @@
 
 This folder records architectural decisions: what was decided, why, what alternatives were considered, and what trade-offs were accepted.
 
-## Why ADRs
+## Purpose
 
 The code shows *what* was built. Git history shows *when*. ADRs capture *why* — the constraints, alternatives, and rationale that aren't visible in the diff.
 
@@ -27,7 +27,7 @@ Read these when:
 
 State lives in the file header and changes in place — a Proposed ADR is born in this folder and **never moves** when accepted. There is no separate "pending decisions" folder: work to be done is a story or requirement; a decision (in any state) is an ADR here.
 
-## When to write an ADR
+## Triggers
 
 Yes:
 - Picking one technology or pattern over named alternatives.

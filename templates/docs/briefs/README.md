@@ -6,7 +6,7 @@ It is written by `COM` (commercial-strategist) when it starts from a client enga
 
 This is the gate between *idea* and *backlog*: new projects, new product directions, initiatives with meaningful cost. A small change inside an already-approved scope does not need one.
 
-## How it reads
+## Style
 
 **Written as prose.** Continuous prose under a few headings, Why-first. A reader who is not technical should understand it end to end and recognize that it does what they set out to do. The earlier strict, bulleted, fixed-length gate is gone: a manifesto persuades and aligns the team.
 

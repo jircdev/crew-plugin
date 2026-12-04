@@ -9,7 +9,7 @@ Prescriptive guide: **when, where, and why** to write documentation in this proj
 3. **Every significant task leaves a trace.** If a change affects behavior, structure, conventions, or decisions, it gets recorded in the corresponding layer. When in doubt, record it.
 4. **Accepted deviations are intentional.** If this project diverges from this standard, the divergence is recorded in [`DEVIATIONS.md`](DEVIATIONS.md). Agents respect recorded deviations — they are decisions, not defects to fix.
 
-## Where to write — decision criteria
+## Placement criteria
 
 ### `docs/briefs/` — Executive decision requests
 
@@ -89,7 +89,7 @@ Four rules give it its shape:
 
 When `crew.json` declares `testing`, closure without this table is invalid and hook-enforced, in both team and solo mode. Undeclared, the table is still the standard and nothing blocks. What the project can verify, at what levels and with what harness, lives in [`guides/testing.md`](guides/testing.md).
 
-## Completeness check (when closing a task)
+## Closure completeness check
 
 - [ ] Did observable behavior change? → changelog entry (project-specific location).
 - [ ] Did you implement a story/requirement? → state, branch, estimation table (with its Total) and verification table updated in its file.

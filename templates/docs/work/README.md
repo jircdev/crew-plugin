@@ -24,13 +24,13 @@ Under this contract, `work/` can grow indefinitely at zero token cost — nothin
 ```markdown
 # YYYY-MM-DD — {one-line title}
 
-## What changed
+## Change
 {2–4 sentences}
 
-## Why
+## Motive
 {the constraint or trigger}
 
-## How
+## Approach
 {the approach — patterns, modules, key files}
 
 ## Promoted knowledge

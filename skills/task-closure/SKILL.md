@@ -24,7 +24,7 @@ It lists milestones with Started and no Finished (the Total row included), items
 - **Every closing report ends with a `Pendiente:` (or `Pending:`) line** copied from the check's last line, `Pendiente: ninguno` when nothing is open.
 - Statuses read as delivered: `Delivered`, `Delivered — …`, `Delivered (…)`, `Entregado`, `Entregada`, `Entregado en …`. New files use the canonical vocabulary: `Draft`, `Ready`, `In progress`, `Delivered`, `Closed`.
 
-## What the plugin tells you
+## Plugin signals
 
 Two plugin hooks hand you a notice in repositories linked to factory (outside `solo` mode). Neither one talks to the person: you act, and you ask in chat.
 
@@ -50,7 +50,7 @@ Person hours are asked once, at the commit that closes the task.
    - Load only a number the person gave or confirmed.
 5. **No answer never blocks.** Carry on with the session. The task stays closed and the capture's record stays a proposal for the person to resolve in Mis horas. A session without capture leaves no proposal: say so in one line, so the person can give a number or load it later.
 
-## Adjustments after closing
+## Later adjustments
 
 When the person asks for a change on work you closed:
 
@@ -70,6 +70,6 @@ When the person asks for a change on work you closed:
 - **A confirmed week reopens.** When `update_time`, `log_time`, `reclassify_time` or `classify_time` answers `weekReopened: true`, tell the person the week needs confirming again in Mis horas; factory also sends them a notice, because the captured hours of that week stop counting until then. That weekly confirmation stays the final close, and it is theirs: agents never confirm a week.
 - **A locked month refuses the change.** The correction goes to the open month: tell the person.
 
-## What to tell the person
+## Report to the person
 
 One or two lines, in their language: the task closed, the hours loaded or left as a proposal, and the week reopened when that happened. Never present a proposal as loaded hours.

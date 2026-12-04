@@ -1,8 +1,8 @@
-# Findings — the shared shape of a review
+# Findings
 
 Every review in the crew — QA's verdict, the design skill's visual and implementation reviews, a SEC ruling's conditions, a DOC audit — reports findings in this one shape, so a reader triages them the same way whoever wrote them. Read on demand by the reviewing role; the session baseline does not inline it.
 
-## The shape
+## Shape
 
 Each finding carries five fields:
 

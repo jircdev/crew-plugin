@@ -1,10 +1,10 @@
-# Delivery circuit — from intent to closure
+# Delivery circuit
 
 The spec-driven delivery standard. Defines which artifact is created at each step, who writes it (human + agent role), and how they chain. Every agent participating in any step must know this document.
 
 **Governing principle:** one source of truth per artifact, always in the repo. Agents consume specs by reading files directly — a spec is never re-pasted into a prompt. It is written once and consumed N times (implementation, QA, validation, audit). An external tracker, if used, holds only state + assignee + a link.
 
-## The circuit
+## Stages
 
 ```
 1. Intent          2. Analysis          3. Implementation       4. Validation     5. Closure
@@ -54,7 +54,7 @@ State → Closed (file freezes). Significant work → entry in `work/YYYY-MM/`. 
 
 **Closing a session, archiving it.** A session is reported closed, or archived, only after the closure check (`scripts/closure-check.js` in the crew plugin) ran over the work items it touched and the person decided on what it found. The check lists four things: milestones with Started and no Finished (the Total row included), items Delivered with no validation recorded in `## Changes`, files the session wrote that are not committed, and the question its last report left unanswered. A session being idle is never evidence that its work is closed. Every closing report ends with a `Pending:` line (`Pendiente:` in Spanish) taken from the files, which says `none` when nothing is pending. The plugin's archive guard refuses an agent's archive call until that check is clean or carries the person's decision.
 
-## Size — ceremony proportional to the request
+## Size and ceremony
 
 Not every request needs every step. Before the circuit starts, the coordinating role sizes the request with the highest signal that applies, and records it in the work item's optional `Size:` field:
 
@@ -77,7 +77,7 @@ Not every request needs every step. Before the circuit starts, the coordinating 
 | Validation | Functional analysts | `FA` | Validation section of the story | the story + the running product |
 | Closure | Implementer | implementer | `work/`, estimation table | — |
 
-## Chaining policy — when to run the next role, when to stop
+## Chaining policy
 
 After a role closes its deliverable, the next stage may be chained in the same session or handed off through the artifact. The decision follows a fixed rule:
 
@@ -90,7 +90,7 @@ After a role closes its deliverable, the next stage may be chained in the same s
 
 **Fallback:** if the ownership map is missing or the role is unmapped, ask the user once and write the answer into the map — the question must never repeat.
 
-## Token economy — rules for agents
+## Token economy
 
 1. **Never re-explain a spec in a prompt.** Point at the file. If the file is not enough, the file is incomplete — fix it there.
 2. **Never duplicate content across artifacts.** Story links ADR; ADR does not repeat criteria; tracker only links. Every duplication is future drift and double-spent context.

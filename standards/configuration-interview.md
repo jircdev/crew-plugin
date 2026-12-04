@@ -1,10 +1,10 @@
-# Configuration interview — what must be asked before writing `crew.json`
+# Configuration interview
 
 Canonical question set for configuring a project. The `crew` role reads this file before touching a project's configuration; `/crew:setup` is its entry point.
 
 **Why an interview and not inference.** Every field here grants a capability an agent will then act on — connecting to a URL, running a launch profile, capturing renders, claiming a component was reused. A wrong guess does not produce a wrong config; it produces work built on a false premise, discovered several steps later. Asking costs one line. Inferring costs the work.
 
-## Rules of the interview
+## Interview rules
 
 1. **Never infer what the human can answer in one line.** Reading the repo to *propose* an answer is good; writing it as fact without confirmation is not.
 2. **Maximum two open questions per turn.** Ask the ones that unblock the next write; defer the rest. A configuration wizard that fires twelve questions gets abandoned at the fourth.
@@ -15,7 +15,7 @@ Canonical question set for configuring a project. The `crew` role reads this fil
 7. **Ask before writing into a populated file.** Surgical edit, never a rewrite; everything not under discussion stays byte-identical.
 8. **Update the marker at the end**, always — including when nothing else changed. That is what closes the pending-configuration notice.
 
-## What to consult before asking
+## Prior sources
 
 | Source | What it may already answer |
 |---|---|
@@ -26,11 +26,11 @@ Canonical question set for configuring a project. The `crew` role reads this fil
 | `docs/design/` | Whether design memory exists and whether it has content or is still the empty scaffold |
 | The repo's shape | Whether the project even has an interface — if it does not, skip the whole design block |
 
-## The question set
+## Question set
 
 Ask in this order. Stop at the first block the project has no use for.
 
-### 0. Does this project have a user interface?
+### 0. User interface
 
 If no: declare nothing under `design`, say so, update the marker, end. Everything below is irrelevant and asking it anyway is what makes setup wizards hated.
 
@@ -40,7 +40,7 @@ If no: declare nothing under `design`, say so, update the marker, end. Everythin
 - Do you want honest estimation numbers — real timestamps, deviation tracking? *(metrics)*
 - At write time, should a file over its size ceiling be blocked or just flagged, with the hard stop at commit? *(quality)*
 
-### 2. Where the app runs — the two permissions
+### 2. Runtime location and permissions
 
 Ask them separately. They are different risks: connecting to something already running is inspection; running a launch profile executes a command on the machine.
 
@@ -121,7 +121,7 @@ Two separate questions. The first is a team decision written to the shared `crew
 
 Some answers lower a control the agents work under: `quality` from `enforce` to `advise` or `off`, turning off `metrics` or `testing`, switching to `solo`, raising a ceiling. The policy guard denies those edits in a `team` project with `quality: enforce` unless the relaxation is registered. When the user confirms one, register it first in the `crew:policy` block of `docs/DEVIATIONS.md` with the user's own reason (and an owner or expiry if they give one), then edit `crew.json`. Never word the reason yourself.
 
-## Closing the interview
+## Closure
 
 1. Show what will be written, in full, before writing it.
 2. Write surgically — only the confirmed keys.
