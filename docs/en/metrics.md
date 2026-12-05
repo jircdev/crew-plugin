@@ -19,7 +19,7 @@ Every implemented item closes with an `## Estimation` table — added at plannin
 
 - **`Est. hours`** is person pace: what the milestone would take a person without agents. It is fixed before deciding who executes, so nobody inflates it to show leverage.
 - **`Est. AI hours`** is the agents' processing time for that milestone. `0` says the milestone has no agent work; an empty cell says nobody estimated it.
-- **Human review is its own milestone**: the person's time reading, correcting and approving what the agents produced, with `Est. AI hours` at `0`.
+- **Human review is its own milestone**, with `Est. AI hours` at `0`: the person tries what the agents built and confirms it behaves as asked. Its hours come from the behaviors to try, never from a percentage of the person-pace hours: building a login takes about 8 hours and validating it about one.
 
 `Started`, `Finished`, `Actual hours` and `Actual AI hours` are recorded during execution. `Actual hours` is the person's time; `Actual AI hours` comes from a capture (factory, the harness's session log); a figure typed from memory loses its value as evidence, and `—` says nothing measured it. Each estimate is contrasted with its real counterpart: person against human hours, AI against AI hours. Timestamps carry a mandatory timezone offset: `YYYY-MM-DD HH:mm ±TZ` (`Z` accepted).
 

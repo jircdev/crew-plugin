@@ -14,6 +14,8 @@ Headings name a topic. A review of an estimation document turned up headings suc
 
 - **One estimation row per task** in the `planning` skill (section 4) and the requirement template. A milestone is a task someone can picture and check, never a "Development" or "Tests" bucket, and its Notes say in plain words what it builds or proves. It came from the same estimate, where a block showed 72 hours of development and 16 agent hours in one row, and a task named "sync protocol envelope" that nobody outside the technical team could judge.
 
+- **Human review sized by the behaviors to try** in the `planning` skill (section 4) and the requirement template. Human review of agent work is validating behavior: the person tries what the agents built and checks it does what was asked. Its hours come from what there is to try, estimated per development task with a row that says what the person tries, never from a percentage of the person-pace hours; when unsure, the planner consults `qa-test-architect`. It came from the same estimate, which put human review at 20 % of the person-pace hours and gave 16 hours to validating a handful of message formats; building a login takes about 8 hours and validating it about one.
+
 ### Changed
 
 - **Templates follow the rule.** The work-log entry format is now `Change / Motive / Approach / Promoted knowledge / Follow-ups`, and the work-log reminder names it. Descriptive headings in the scaffolded docs (`docs/AGENTS.md`, `MAINTAINING.md`, briefs, decisions, design, as-is, the delivery circuit and testing guides in both languages) became topic labels; "Chaining policy" keeps its name, so `§ Chaining policy` references still resolve. Existing projects keep their copies until they choose to refresh them.

@@ -19,7 +19,7 @@ Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en pl
 
 - **`Est. hours`** es el ritmo de persona: lo que llevaría el hito a una persona sin agentes. Se fija antes de decidir quién lo ejecuta, así nadie la infla para mostrar más rendimiento.
 - **`Est. AI hours`** es el tiempo que los agentes procesan ese hito. `0` dice que el hito no lleva trabajo de agentes; vacía dice que nadie lo estimó.
-- **La revisión humana es un hito propio**: el tiempo de la persona leyendo, corrigiendo y aprobando lo que hicieron los agentes, con `Est. AI hours` en `0`.
+- **La revisión humana es un hito propio**, con `Est. AI hours` en `0`: la persona prueba lo que hicieron los agentes y confirma que se comporta como se pidió. Sus horas salen de los comportamientos a probar, nunca de un porcentaje de las horas a ritmo de persona: hacer un login lleva unas 8 horas y validarlo, alrededor de una.
 
 `Started`, `Finished`, `Actual hours` y `Actual AI hours` se registran durante la ejecución. `Actual hours` es el tiempo de la persona; `Actual AI hours` sale de una captura (factory, el registro de sesiones del harness); una cifra tipeada de memoria pierde su valor como evidencia, y `—` dice que nada lo midió. Cada estimación se contrasta con su real: persona contra horas humanas, IA contra horas IA. Los timestamps llevan offset de zona horaria obligatorio: `YYYY-MM-DD HH:mm ±TZ` (`Z` aceptado). El heading es literalmente `## Estimation` — incluso en proyectos en español.
 
