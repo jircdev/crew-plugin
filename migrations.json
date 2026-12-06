@@ -140,6 +140,13 @@
       "title": "Open work is read from the files before a session closes",
       "summary": "The work-in-progress notice reads only the first table under Estimation and matches its columns by name, so an options table no longer shows as open milestones; a Total row with Started and no Finished is reported. Delivered also reads as Delivered — …, Delivered (…), Entregado and Entregada, and Cerrado closes like Cerrada. A closure check (scripts/closure-check.js) lists open milestones, unvalidated deliveries, uncommitted files and the last unanswered question, and the archive guard refuses an agent's archive_session until it is clean or the person decided. Nothing to configure.",
       "doc": "CHANGELOG.md"
+    },
+    {
+      "version": "1.9.0",
+      "required": false,
+      "title": "Estimates in two models; headings state the conclusion",
+      "summary": "The estimation table shows each milestone in two models: Est. without AI, and the agentic model as Est. agentic: AI plus Est. agentic: person. Human review has no row of its own: its hours go in the agentic person column of the task it reviews. Tables on Est. hours | Est. AI hours, and the ones without AI columns, keep conforming and closing until 1.10.0; conformance.js --check prints the new columns. In documents that report, propose or decide, each heading states the conclusion of its section; template headings and reference docs keep topic labels. Factory still takes two figures per milestone: the person hours of the agentic model stay in the file.",
+      "doc": "CHANGELOG.md"
     }
   ]
 }
