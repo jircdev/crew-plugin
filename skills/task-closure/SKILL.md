@@ -35,7 +35,7 @@ Person hours are asked once, at the commit that closes the task.
 
 ## Closing
 
-1. **Close the task.** When the programmer says the commit closes it, or you consider it finished: `update_activity` with `action: complete`, on the activity you declared with `declare_work`. Do not wait for a review. Human review stops being a step to finish a task: a human review milestone of that task closes with it, and its time is part of the person hours below. Then update the work item's status in the repository as the project's standard asks.
+1. **Close the task.** When the programmer says the commit closes it, or you consider it finished: `update_activity` with `action: complete`, on the activity you declared with `declare_work`. Do not wait for a review. Human review stops being a step to finish a task: its estimate lives in the agentic person hours of that task (an earlier table may carry it as a Human review milestone, which closes with the task), and its time is part of the person hours below. Then update the work item's status in the repository as the project's standard asks.
 2. **Read the time.** `my_week` with `activityId`, and find the record of today's `workDate`. Without `activityId` a full week can exceed what you can read. For a week other than the current one, send `weekStart`. The capture built it from the work blocks of the session. Its `hours` are the person's time and its `agentHours` are the agent's.
 3. **Propose the task, its package and the person hours in one message,** the hours rounded up to the next 5 minutes, at least 10 minutes, in the person's language:
 

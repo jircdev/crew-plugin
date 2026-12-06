@@ -66,8 +66,9 @@ function tableRows(content, heading) {
 
 // The total row carries no timestamps by construction — it sums the milestones,
 // it is not one. A table with the AI columns fills them too: "—" in Actual AI
-// hours is an answer (no capture measured it), an empty cell is not. A legacy
-// table (no AI columns, or "AI est." in Notes) is judged as before.
+// hours is an answer (no capture measured it), an empty cell is not. A table
+// on the two models also fills the person hours of the agentic model. The
+// earlier tables (single model, or no AI columns) are judged as before.
 function estimationIncomplete(content) {
   const table = estimationTable(content);
   if (table === null) return "no Estimation section found";
@@ -76,10 +77,14 @@ function estimationIncomplete(content) {
   if (milestones.length === 0) return "the estimation table has no milestone rows";
   for (const r of milestones) {
     if ([r.milestone, r.est, r.started, r.finished, r.actual].some((c) => !c)) {
-      return `milestone "${r.milestone || "?"}" is missing Est. hours, Started, Finished, or Actual hours`;
+      const est = table.twoModels ? "Est. without AI" : "Est. hours";
+      return `milestone "${r.milestone || "?"}" is missing ${est}, Started, Finished, or Actual hours`;
     }
     if (table.ai && (!r.estAi || !r.actualAi)) {
       return `milestone "${r.milestone}" is missing Est. AI hours or Actual AI hours (0 when it has no agent work, "—" when no capture measured it)`;
+    }
+    if (table.twoModels && !r.estPerson) {
+      return `milestone "${r.milestone}" is missing Est. agentic: person (the person's hours in the agentic model: reviewing the agents' work plus what only a person can do; 0 when there is none)`;
     }
   }
   if (totals.length === 0) {
@@ -91,6 +96,9 @@ function estimationIncomplete(content) {
   }
   if (table.ai && (!total.estAi || !total.actualAi)) {
     return "the **Total** row is missing estimated or actual AI hours";
+  }
+  if (table.twoModels && !total.estPerson) {
+    return "the **Total** row is missing the person hours of the agentic model";
   }
   return null;
 }
@@ -163,10 +171,10 @@ try {
   if (problem) {
     deny(
       `Cannot close this work item: ${problem}. Complete the estimation table ` +
-        `(Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | ` +
-        `Actual AI hours, closed by a **Total** row) with real timezone-stamped ` +
-        `timestamps before setting Status to Closed (crew standard). A table ` +
-        `without the AI columns is still accepted.`,
+        `(Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | ` +
+        `Finished | Actual hours | Actual AI hours, closed by a **Total** row) with real ` +
+        `timezone-stamped timestamps before setting Status to Closed (crew standard). A table ` +
+        `on the earlier columns (Est. hours | Est. AI hours, or without AI columns) is still accepted.`,
     );
   }
 

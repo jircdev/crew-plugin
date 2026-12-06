@@ -2,7 +2,7 @@
 // Returns human-readable problems; an empty list means the item conforms.
 // Content checks only — whether a problem blocks, warns or stays silent is the
 // caller's decision (guard-shape.js applies crew.json policy).
-const { sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, same } = require("./standards");
+const { sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS, same } = require("./standards");
 
 function headerFields(content) {
   const head = content.split(/^##\s/m)[0];
@@ -11,8 +11,9 @@ function headerFields(content) {
 
 const sameColumns = (a, b) => a.length === b.length && a.every((c, i) => same(c, b[i]));
 
-// Estimation: while the legacy table is accepted, the current crew shape and the
-// pre-AI shape stand for one another — whichever the template carries.
+// Estimation: while the earlier tables are accepted, the current crew shape,
+// the single-model shape and the pre-AI shape stand for one another —
+// whichever the template carries.
 function interchangeable(name, got, expected, shapes) {
   if (!/^estimation$/i.test(name) || !shapes) return false;
   return shapes.some((s) => sameColumns(s, expected)) && shapes.some((s) => sameColumns(s, got));
@@ -57,17 +58,31 @@ function problems(content, std) {
   return out;
 }
 
-// Accepted today, due to change: an estimation table on the legacy columns.
-// Never a problem — a notice for conformance.js to print.
+// The current columns, as the notices print them.
+const TWO_MODELS = "Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes";
+
+// Accepted today, due to change: an estimation table on the columns of an
+// earlier version. Never a problem — a notice for conformance.js to print.
 function deprecations(content, std) {
   if (!content || !std) return [];
   const s = sections(content.replace(/\r\n/g, "\n")).find((x) => /^estimation$/i.test(x.name));
   const t = s && firstTable(s.body);
-  if (!t || !sameColumns(t.columns, LEGACY_COLUMNS)) return [];
-  return [
-    "the estimation table has no AI columns (legacy shape, accepted until the next minor version): " +
-      "add Est. AI hours and Actual AI hours — see scripts/conformance.js for the current columns",
-  ];
+  if (!t) return [];
+  if (sameColumns(t.columns, SINGLE_MODEL_COLUMNS)) {
+    return [
+      "the estimation table carries one person figure (Est. hours) with human review as its own row " +
+        "(earlier shape, accepted until 1.10.0). The current table shows the two models of each milestone: " +
+        `${TWO_MODELS}. Est. hours becomes Est. without AI, Est. AI hours becomes Est. agentic: AI, and the ` +
+        "Human review row goes away: its hours move to Est. agentic: person of the task they review",
+    ];
+  }
+  if (sameColumns(t.columns, LEGACY_COLUMNS)) {
+    return [
+      "the estimation table has no AI columns (earlier shape, accepted until 1.10.0). " +
+        `The current table shows the two models of each milestone: ${TWO_MODELS}`,
+    ];
+  }
+  return [];
 }
 
-module.exports = { problems, deprecations, headerFields };
+module.exports = { problems, deprecations, headerFields, TWO_MODELS };

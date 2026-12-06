@@ -43,9 +43,15 @@ Generated text betrays itself by structure more than by vocabulary: word lists a
 
 - **No emoji** in authored pieces — the ✅ especially is a statistical signature of generated text.
 - **Headings in sentence case.** Title Case is a tell in English and an anglicism in Spanish.
-- **Headings are topic labels.** A heading names the topic of its section in a short noun phrase — one to three words where possible. Descriptive headings (a plain-language clause that narrates the content) and headings phrased as questions are banned; the section's first sentence carries what the heading would have narrated.
-  - Banned: "Lo que observamos", "Cómo quedó la estimación paralela", "Por qué la rehicimos", "What changed", "How to fill it in", "¿Qué falta?".
-  - Correct: "Observaciones", "Estimación paralela", "Motivo", "Nota", "Alcance", "Changes", "Usage", "Pendientes".
+- **Headings state the conclusion.** The title of a document and the heading of each section say what that section concludes, with its figure when there is one. Someone who reads only the headings takes the whole argument with them. A heading that only names the topic ("Supuestos", "Estimación", "Scope") or announces it without resolving it ("Qué pide Juan", "Qué entra y qué queda fuera", "What changed") gets rewritten: write the section's conclusion first, and that sentence becomes the heading.
+  - "Estimación" → "Sin IA son 270 horas; con agentes, 61 de IA y 58 de persona".
+  - "Qué entra y qué queda fuera" → "Entran las tres pantallas de carga; los reportes quedan para la segunda etapa".
+  - "Supuestos" → "El plan depende de que el cliente entregue los datos antes del 15 de enero".
+  - "Risks" → "The payment sandbox is the one risk that can move the date".
+- **Where the rule applies.** Documents that report, propose or decide: plans, estimates, reports, briefs, proposals, the README of a plan. Two kinds of heading keep a short topic label in sentence case:
+  - **Fixed template headings**, which hooks and scripts read by name: `## Estimation`, `## Verification`, `## Changes`, `## Context` and the rest of the story, requirement, ADR and work-log templates. Renaming one breaks the gate that looks for it.
+  - **Reference documentation** (a README, a guide, a command reference, a changelog), where the reader looks up a topic: "Installation", "Usage", "Configuración".
+  - Questions stay out of headings in both cases; the answer is the heading.
 - **Prose where the content argues; bullets only where it enumerates.** A wall of bullets with bolded lead-ins is the most recognizable generated layout.
 - The em dash is deliberately **not** banned: it is a weak marker (widely human-used, model-dependent) and this catalog's own house style. Density, not presence, is what reads generated.
 

@@ -38,11 +38,11 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). Dis
 
 **Solución.** Al menos una fila real de hito, completa.
 
-### "Cannot close this work item: milestone … is missing Est. hours, Started, Finished, or Actual hours"
+### "Cannot close this work item: milestone … is missing Est. without AI, Started, Finished, or Actual hours"
 
-**Causa.** Una fila de hito tiene vacía alguna de `Milestone`, `Est. hours`, `Started`, `Finished` y `Actual hours`. Solo `Notes` puede quedar vacía.
+**Causa.** Una fila de hito tiene vacía alguna de `Milestone`, `Est. without AI`, `Started`, `Finished` y `Actual hours`. Solo `Notes` puede quedar vacía. En una tabla de una versión anterior el mensaje nombra `Est. hours`.
 
-La tabla estándar tiene ocho columnas: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#tabla)). Una tabla con las seis columnas anteriores, sin las dos de IA, sigue cerrando hasta la próxima versión menor.
+La tabla estándar tiene nueve columnas: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#tabla)). Una tabla con las columnas de una versión anterior (`Est. hours | Est. AI hours` con fila Human review, o las seis columnas sin IA) sigue cerrando hasta la 1.10.0.
 
 **Solución.** Completá toda fila iniciada antes de poner `Status:` en `Closed`. Si un hito planificado nunca se ejecutó, borrá la fila o fusionala con otra — una fila vacía no es un registro válido. El sentido de la puerta es que el cierre certifica los números que van a consumir las [métricas](metrics.md).
 
@@ -50,7 +50,13 @@ La tabla estándar tiene ocho columnas: `Milestone | Est. hours | Est. AI hours 
 
 **Causa.** La tabla tiene las columnas de IA y un hito dejó una vacía. Cuando la tabla las tiene, son parte del registro.
 
-**Solución.** `Est. AI hours` es `0` cuando el hito no tiene trabajo de agentes. `Actual AI hours` sale de una captura, o `—` cuando nada lo midió; una celda vacía no es una respuesta.
+**Solución.** La estimación de IA es `0` cuando el hito no tiene trabajo de agentes. `Actual AI hours` sale de una captura, o `—` cuando nada lo midió; una celda vacía deja la pregunta sin responder.
+
+### "Cannot close this work item: milestone … is missing Est. agentic: person"
+
+**Causa.** La tabla estima los dos modelos y un hito dejó vacías las horas de persona del modelo agéntico.
+
+**Solución.** Escribe las horas que la persona dedica a ese hito cuando el trabajo lo hacen los agentes: revisar lo que construyeron, más lo que solo puede hacer una persona. `0` cuando no hay ninguna.
 
 ### "Cannot close this work item: the estimation table has no **Total** row"
 

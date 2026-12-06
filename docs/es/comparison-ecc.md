@@ -48,7 +48,7 @@ La tabla es una foto de crew 1.0. Lo que cambió en la 1.2 está en [Desde la 1.
 
 Crew 1.2 suma lo que la tabla de arriba no muestra:
 
-- **Las horas de agente se estiman**, junto a las horas a ritmo de persona, en cada hito, y `/crew:metrics` informa el desvío de cada una.
+- **Las horas de agente se estiman** en cada hito, junto a la cifra sin IA y a las horas de persona del modelo agéntico, y `/crew:metrics` informa el desvío de cada una.
 - **Los recibos respaldan el código sobre el que corrieron**: un recibo tomado antes de que cambiara el código ya no cierra un work item, y `testing.criteria` pide una fila de verificación por cada criterio de aceptación.
 - **Un procedimiento por tipo de cambio** (oficio `execution`): defecto, funcionalidad, refactor y migración, escalados al riesgo.
 - **Ejecución de planes**: el coordinador de entrega corre en paralelo los items listos de un plan, en worktrees, y los integra detrás de una puerta en verde.

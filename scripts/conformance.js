@@ -10,8 +10,8 @@
 const { resolve: resolvePath } = require("node:path");
 const { readFileSync, existsSync } = require("node:fs");
 const { resolve } = require("../hooks/lib/standards");
-const { problems, deprecations } = require("../hooks/lib/shape");
-const { LEGACY_COLUMNS } = require("../hooks/lib/standards");
+const { problems, deprecations, TWO_MODELS } = require("../hooks/lib/shape");
+const { LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("../hooks/lib/standards");
 
 // The project's own planning principles: a section of its requirements README
 // whose heading names principles of planning or estimation, in English or
@@ -56,25 +56,35 @@ function describe(std, target) {
   return lines.join("\n");
 }
 
-// How to fill the two estimates, printed with the standard so a role never has
-// to guess; plus the legacy notice when the project's template predates them.
+// How to fill the two models of an estimate, printed with the standard so a
+// role never has to guess; plus the notice when the project's template still
+// carries the columns of an earlier version.
+const TWO_MODELS_NOTE =
+  "Every milestone is estimated in two models. Est. without AI: the milestone done by people alone. Agentic: " +
+  "Est. agentic: AI for the agents' time (0 when the milestone has no agent work) and Est. agentic: person for the " +
+  "person's time in that model, which is reviewing the agents' work (sized by the behaviors to try) plus what only " +
+  "a person can do, such as a meeting. Human review has no row of its own and never adds to the figure without AI. " +
+  "Actual hours are the person's; Actual AI hours come from a capture, or \"—\" when none measured them. " +
+  "The **Total** row sums every hours column, so the totals read per model.";
+
 function estimationNotes(std) {
   const cols = std.tables.Estimation || Object.entries(std.optionalTables).find(([n]) => /^estimation$/i.test(n))?.[1];
   if (!cols) return [];
   const same = (a, b) => a.length === b.length && a.every((c, i) => c.toLowerCase() === b[i].toLowerCase());
-  if (same(cols, LEGACY_COLUMNS)) {
+  const earlier = same(cols, LEGACY_COLUMNS)
+    ? "predates the AI estimate"
+    : same(cols, SINGLE_MODEL_COLUMNS)
+      ? "carries one person figure with human review as its own row"
+      : null;
+  if (earlier) {
     return [
-      "Notice: this Estimation table predates the AI estimate. Legacy shape, accepted until the next minor version; " +
-        "the crew table adds Est. AI hours and Actual AI hours (either shape conforms meanwhile).",
+      `Notice: this Estimation table ${earlier}. Earlier shape, accepted until 1.10.0 (either shape conforms meanwhile). ` +
+        `Write new tables on the current columns: ${TWO_MODELS}.`,
+      TWO_MODELS_NOTE,
     ];
   }
-  if (!cols.some((c) => /\b(ai|ia)\b/i.test(c))) return [];
-  return [
-    "Every milestone carries two estimates: Est. hours at person pace (fixed before deciding who executes) and " +
-      "Est. AI hours for the agents' processing time (0 when the milestone has no agent work). Human review is its own " +
-      "milestone. Actual hours are the person's; Actual AI hours come from a capture, or \"—\" when none measured them. " +
-      "The **Total** row sums all four.",
-  ];
+  if (!cols.some((c) => /ag[eé]nti/i.test(c))) return [];
+  return [TWO_MODELS_NOTE];
 }
 
 function main(argv) {

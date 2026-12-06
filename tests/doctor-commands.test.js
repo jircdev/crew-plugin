@@ -17,7 +17,7 @@ const doctor = (dir, ...args) => spawnSync(process.execPath, [path.join(root, 's
 
 test('doctor standard prints a path standard and lists every item off it', t => {
   const dir = project(t);
-  assert.match(doctor(dir, 'standard', 'docs/requirements/p/001-x.md').stdout, /Table "Estimation": Milestone \| Est\. hours/);
+  assert.match(doctor(dir, 'standard', 'docs/requirements/p/001-x.md').stdout, /Table "Estimation": Milestone \| Est\. without AI/);
   assert.match(doctor(dir, 'standard').stdout, /Every work item follows its standard/);
   fs.mkdirSync(path.join(dir, 'docs/requirements/p'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'docs/requirements/p/001-x.md'), '# 001\n\n- **Status:** Draft\n');

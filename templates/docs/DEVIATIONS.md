@@ -38,7 +38,7 @@ Grammar, one rule per line:
 ```
 requirement omit section Verification                              # rationale
 story omit header Branch                                           # rationale
-requirement columns Estimation Milestone | Est. hours | Actual hours | Notes   # rationale
+requirement columns Estimation Milestone | Est. without AI | Actual hours | Notes   # rationale
 ```
 
 (Write those lines inside the block above — only the first `crew:standard` block in this file is read.)

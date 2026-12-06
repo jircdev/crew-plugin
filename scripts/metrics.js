@@ -58,12 +58,15 @@ function analyze(file) {
   if (!/\*\*(Status|Estado):\*\*\s*(Closed|Cerrad[oa])\b/i.test(content.slice(0, 600))) return null;
   const table = estimationTable(content);
   if (!table) return null;
-  let est = 0, actual = 0, estAi = null, actualAi = null, first = null, last = null;
+  // On a two-model table the person's actual hours are contrasted with the
+  // person hours of the agentic model; the figure without AI is reported apart.
+  let est = 0, actual = 0, estAi = null, actualAi = null, withoutAi = null, first = null, last = null;
   for (const r of table.rows) {
     if (r.cells.length < 5) continue;
     // The Total row sums the milestones; counting it would double every figure.
     if (r.total) continue;
-    est += hours(r.est) || 0;
+    est += hours(table.twoModels ? r.estPerson : r.est) || 0;
+    if (table.twoModels && hours(r.est) !== null) withoutAi = (withoutAi || 0) + hours(r.est);
     actual += hours(r.actual) || 0;
     // AI figures count only where written: "—" (not measured) adds nothing.
     if (hours(r.estAi) !== null) estAi = (estAi || 0) + hours(r.estAi);
@@ -84,7 +87,7 @@ function analyze(file) {
     month: new Date(last).toISOString().slice(0, 7),
     leadDays: Math.max(0, (last - Date.parse(created)) / 86400000),
     execHours: (last - first) / 3600000,
-    est, actual, estAi, actualAi,
+    est, actual, estAi, actualAi, withoutAi,
     deviation: est > 0 ? ((actual - est) / est) * 100 : null,
     // Calibrates the AI estimate only where both sides exist.
     aiDeviation: estAi > 0 && actualAi !== null ? ((actualAi - estAi) / estAi) * 100 : null,
@@ -111,11 +114,13 @@ function markdownReport() {
   // The AI columns appear only once some item carries an AI estimate or actual:
   // a project on the legacy table sees the report it always saw.
   const ai = items.some((i) => i.estAi !== null || i.actualAi !== null);
+  // The figure without AI appears only once some item estimates the two models.
+  const two = items.some((i) => i.withoutAi !== null);
   const pct = (x) => (x === null ? "—" : n(x, 0) + "%");
-  console.log(`| Item | Lead (days) | Exec (h) | Est (h) | Actual (h) | Deviation |${ai ? " Est AI (h) | Actual AI (h) | AI deviation |" : ""}`);
-  console.log(`|---|---|---|---|---|---|${ai ? "---|---|---|" : ""}`);
+  console.log(`| Item | Lead (days) | Exec (h) | Est (h) | Actual (h) | Deviation |${ai ? " Est AI (h) | Actual AI (h) | AI deviation |" : ""}${two ? " Without AI (h) |" : ""}`);
+  console.log(`|---|---|---|---|---|---|${ai ? "---|---|---|" : ""}${two ? "---|" : ""}`);
   for (const i of items.sort((a, b) => a.month.localeCompare(b.month))) {
-    const aiCells = ai ? ` ${n(i.estAi)} | ${n(i.actualAi)} | ${pct(i.aiDeviation)} |` : "";
+    const aiCells = (ai ? ` ${n(i.estAi)} | ${n(i.actualAi)} | ${pct(i.aiDeviation)} |` : "") + (two ? ` ${n(i.withoutAi)} |` : "");
     console.log(`| ${i.item} | ${n(i.leadDays)} | ${n(i.execHours)} | ${n(i.est)} | ${n(i.actual)} | ${pct(i.deviation)} |${aiCells}`);
   }
 
@@ -140,10 +145,10 @@ function markdownReport() {
 
   if (csv) {
     const out = join(root, "docs", "work", "metrics.csv");
-    const lines = ["item,folder,month,size,lead_days,exec_hours,est_hours,actual_hours,deviation_pct,est_ai_hours,actual_ai_hours,ai_deviation_pct"];
+    const lines = ["item,folder,month,size,lead_days,exec_hours,est_hours,actual_hours,deviation_pct,est_ai_hours,actual_ai_hours,ai_deviation_pct,est_without_ai_hours"];
     const opt = (x, d) => (x === null ? "" : n(x, d));
     for (const i of items) {
-      lines.push([i.item, i.folder, i.month, i.size, n(i.leadDays, 2), n(i.execHours, 2), n(i.est, 2), n(i.actual, 2), opt(i.deviation, 1), opt(i.estAi, 2), opt(i.actualAi, 2), opt(i.aiDeviation, 1)].join(","));
+      lines.push([i.item, i.folder, i.month, i.size, n(i.leadDays, 2), n(i.execHours, 2), n(i.est, 2), n(i.actual, 2), opt(i.deviation, 1), opt(i.estAi, 2), opt(i.actualAi, 2), opt(i.aiDeviation, 1), opt(i.withoutAi, 2)].join(","));
     }
     writeFileSync(out, lines.join("\n") + "\n");
     console.log(`\nCSV written: ${relative(process.cwd(), out)}`);

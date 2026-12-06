@@ -7,23 +7,23 @@ Every implemented item closes with an `## Estimation` table — added at plannin
 ```markdown
 ## Estimation
 
-| Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes |
-|-----------|-----------|---------------|---------|----------|--------------|-----------------|-------|
-| API contract | 2 | 0.3 | 2026-07-14 09:12 -03:00 | 2026-07-14 11:05 -03:00 | 1.8 | 0.2 | |
-| Implementation | 4 | 0.8 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 4.5 | 1.1 | session interrupted, ~18h gap |
-| Human review | 1 | 0 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:30 -03:00 | 0.7 | — | |
-| **Total** | 7 | 1.1 | — | — | 7 | 1.3 | |
+| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
+|-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
+| API contract | 2 | 0.3 | 0.5 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | The person reads the contract and tries two calls |
+| Implementation | 4 | 0.8 | 1 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | session interrupted, ~18h gap; the person tries the three flows |
+| Kickoff meeting | 1 | 0 | 1 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:45 -03:00 | 1 | — | person only: the same in both models |
+| **Total** | 7 | 1.1 | 2.5 | — | — | 2.8 | 1.3 | |
 ```
 
-`Milestone` and both estimates are filled by **whoever executes**, at planning, before coding, always both:
+`Milestone` and the estimates are filled by **whoever executes**, at planning, before coding. Every milestone is estimated in two models of the same work, and the table above reads "without AI, 7 hours; agentic, 1.1 of AI and 2.5 of a person":
 
-- **`Est. hours`** is person pace: what the milestone would take a person without agents. It is fixed before deciding who executes, so nobody inflates it to show leverage.
-- **`Est. AI hours`** is the agents' processing time for that milestone. `0` says the milestone has no agent work; an empty cell says nobody estimated it.
-- **Human review is its own milestone**, with `Est. AI hours` at `0`: the person tries what the agents built and confirms it behaves as asked. Its hours come from the behaviors to try, never from a percentage of the person-pace hours: building a login takes about 8 hours and validating it about one.
+- **Without AI (`Est. without AI`):** what the milestone takes when people do all of it. It is fixed before deciding who executes, so nobody inflates it to show leverage.
+- **Agentic (`Est. agentic: AI` and `Est. agentic: person`):** the agents' processing time (`0` says the milestone has no agent work), and the person's time in that model: reviewing what the agents built, plus what only a person can do, such as a meeting. An empty cell says nobody estimated it.
+- **Human review belongs to the agentic model.** It has no row of its own: its hours go in `Est. agentic: person` of the task it reviews, and they never add to the figure without AI. The person tries what the agents built and confirms it behaves as asked; the hours come from the behaviors to try, never from a percentage: building a login takes about 8 hours and validating it about one.
 
-`Started`, `Finished`, `Actual hours` and `Actual AI hours` are recorded during execution. `Actual hours` is the person's time; `Actual AI hours` comes from a capture (factory, the harness's session log); a figure typed from memory loses its value as evidence, and `—` says nothing measured it. Each estimate is contrasted with its real counterpart: person against human hours, AI against AI hours. Timestamps carry a mandatory timezone offset: `YYYY-MM-DD HH:mm ±TZ` (`Z` accepted).
+`Started`, `Finished`, `Actual hours` and `Actual AI hours` are recorded during execution. `Actual hours` is the person's time; `Actual AI hours` comes from a capture (factory, the harness's session log); a figure typed from memory loses its value as evidence, and `—` says nothing measured it. Each actual is contrasted with its estimate in the agentic model: `Actual hours` with `Est. agentic: person`, `Actual AI hours` with `Est. agentic: AI`. Timestamps carry a mandatory timezone offset: `YYYY-MM-DD HH:mm ±TZ` (`Z` accepted).
 
-**Earlier tables.** A table with the six previous columns (no AI columns), or with the AI figure written as "AI est." in Notes, still closes and conforms until the next minor version; `conformance.js --check` flags it as deprecated.
+**Earlier tables.** A table on `Est. hours | Est. AI hours` with a Human review row (1.8 and earlier), on the six columns without AI, or with the AI figure written as "AI est." in Notes, still closes and conforms until 1.10.0; `conformance.js --check` flags it as deprecated and prints the current columns. To move one over: `Est. hours` becomes `Est. without AI`, `Est. AI hours` becomes `Est. agentic: AI`, and the hours of the Human review row are spread into `Est. agentic: person` of the tasks they review.
 
 ## Real-time discipline
 
@@ -53,10 +53,11 @@ The command runs [`../../scripts/metrics.js`](../../scripts/metrics.js), which s
 |---|---|
 | Lead (days) | File creation (from git history) → last `Finished`. The full life of the item, from written down to done. |
 | Exec (h) | First `Started` → last `Finished`. The execution window, once work actually began. |
-| Est (h) | Sum of `Est. hours` across milestones. |
+| Est (h) | The person estimate the actual is contrasted with: the sum of `Est. agentic: person` on a two-model table, of `Est. hours` on an earlier one. |
 | Actual (h) | Sum of `Actual hours` across milestones. |
 | Deviation | `(Actual − Est) / Est`, as a percentage. Positive = took longer than estimated. |
 | Est AI (h), Actual AI (h), AI deviation | Shown once some item carries AI columns. They sum `Est. AI hours` and `Actual AI hours` (a `—` adds nothing), and the AI deviation is `(Actual AI − Est AI) / Est AI`, computed only where both figures exist. |
+| Without AI (h) | Shown once some item estimates the two models: the sum of `Est. without AI`, the same work done by people alone. |
 
 Aggregates: **median and p90 execution time** across items, **average estimate deviation**, the **average AI deviation** with how many items carry it, plus per-folder and per-month breakdowns (items, median exec, total est → actual). `--csv` writes the raw rows to `docs/work/metrics.csv` for a spreadsheet.
 
@@ -134,7 +135,7 @@ The metric is **wall-clock, end-to-end**. Execution time includes pauses, waits,
 
 ## Downstream decisions
 
-- **Estimation calibration** — the average and per-folder deviation feed directly back into the next `Est. hours` written at planning by whoever executes.
+- **Estimation calibration** — the average and per-folder deviation feed directly back into the next estimates written at planning by whoever executes.
 - **Milestone sizing** — median/p90 execution time defines what "one milestone" should mean in this project.
 - **Spotting systematic bias** — persistent under-estimation in one folder or one month is a signal about the work: hidden complexity, flaky dependencies.
 - **Prioritization honesty** — lead-vs-exec gaps show where things wait, which is an input for [the delivery circuit](../../templates/docs/guides/delivery-circuit.md). Starting everything at once shrinks the gap without fixing the wait.

@@ -64,17 +64,17 @@ Estimation happens at two levels, and neither belongs to the authoring of a stor
 
 A story is written without estimation — hours are not the analyst's deliverable. By closure every implemented story/requirement carries its complete table: that is how the team measures the cost of each agentic iteration — do not skip it, do not estimate retroactively.
 
-**Every milestone is estimated twice, always, without waiting to be asked:**
+**Every milestone is estimated in two models of the same work, always, without waiting to be asked:**
 
-- **`Est. hours`** — person pace: what the milestone would take a person working without agents. It is fixed before deciding who executes, so nobody inflates it to show leverage.
-- **`Est. AI hours`** — the agents' processing time for the same milestone. `0` when the milestone carries no agent work (a meeting, a review). An empty cell means nobody estimated it.
-- **Human review is its own milestone** — the person's time reading, correcting and approving what the agents produced, with its own `Est. hours` and `Est. AI hours` of `0`.
+- **Without AI — `Est. without AI`:** what the milestone takes when people do all of it. It is fixed before deciding who executes, so nobody inflates it to show leverage.
+- **Agentic — `Est. agentic: AI` and `Est. agentic: person`:** the agents' processing time (`0` when the milestone carries no agent work), and the person's time in that model, which is reviewing what the agents built plus what only a person can do, such as a meeting. An empty cell means nobody estimated it.
+- **Human review belongs to the agentic model.** It has no row of its own: its hours go in `Est. agentic: person` of the task it reviews, sized by the behaviors the person tries, and they never add to `Est. without AI`.
 
-The actuals mirror them: **`Actual hours`** is the person's time, **`Actual AI hours`** the agents' time, taken from a capture (factory, the harness's session log), where a figure typed from memory would lose its value as evidence; `—` says no capture measured it. The two pairs exist so each can be contrasted with its real counterpart: the person estimate against human hours, the AI estimate against AI hours. Tables without the AI columns, including those that wrote "AI est." in Notes, stay valid until the next minor version.
+The actuals mirror the agentic model: **`Actual hours`** is the person's time, contrasted with `Est. agentic: person`; **`Actual AI hours`** is the agents' time, contrasted with `Est. agentic: AI` and taken from a capture (factory, the harness's session log), where a figure typed from memory would lose its value as evidence; `—` says no capture measured it. Tables on the columns of an earlier version (`Est. hours | Est. AI hours` with a Human review row, or without AI columns) stay valid until 1.10.0.
 
 Timestamps are timezone-stamped: `YYYY-MM-DD HH:MM -ZZ:ZZ`, taken from the clock (`date "+%Y-%m-%d %H:%M %z"`), never reconstructed from memory. Closure with an incomplete table is invalid and hook-enforced.
 
-**The table closes with a `**Total**` row** — estimated and actual hours summed, person and AI each in its own column. A document whose reader has to add the column themselves is not reporting a number, it is storing one. The total is what makes a plan comparable to its outcome at a glance, and it is hook-enforced at closure like the rest of the table.
+**The table closes with a `**Total**` row** — every hours column summed, so the totals read per model: without AI, and agentic as AI hours plus person hours. A document whose reader has to add the column themselves is not reporting a number, it is storing one. The total is what makes a plan comparable to its outcome at a glance, and it is hook-enforced at closure like the rest of the table.
 
 ## Verification discipline
 

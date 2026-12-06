@@ -19,7 +19,7 @@ docs/requirements/
 Draft → Ready → In progress → Delivered → Closed
 ```
 
-`Draft` is a proposed plan; `Ready` is the plan its owner approved. In a repository linked to factory (`factory` in `crew.json`), committing the file loads the requirement into factory with its milestones and both estimates, and writes its `**Factory activity:**` link: proposed while `Draft`, approved from `Ready` on. `- **Factory:** skip` in the header keeps a requirement on a sensitive subject out of factory.
+`Draft` is a proposed plan; `Ready` is the plan its owner approved. In a repository linked to factory (`factory` in `crew.json`), committing the file loads the requirement into factory with its milestones and their estimates, and writes its `**Factory activity:**` link: proposed while `Draft`, approved from `Ready` on. `- **Factory:** skip` in the header keeps a requirement on a sensitive subject out of factory.
 
 **Status vocabulary.** The header's `Status` holds one word of the lifecycle, in English: `Draft`, `Ready`, `In progress`, `Delivered` (built, awaiting the owner's validation), `Closed`. The branch, dates and notes go in `## Changes`. A delivery is validated when a dated line of `## Changes` records it ("2026-12-03: validated by <owner> in the browser"); until then the plugin lists the item as delivered and awaiting validation. Older spellings are still read as their state (`Delivered — human review pending`, `Delivered (…)`, `Entregado`, `Entregada`, `Entregado en dev (…)`), and a new file uses the canonical word.
 
@@ -28,7 +28,7 @@ Same semantics as stories, minus functional validation: a requirement is verifie
 ## Rules
 
 - A requirement describes work to do. The decision taken belongs elsewhere: if executing it produces a decision with trade-offs, that decision is an ADR in `decisions/` and the requirement links it.
-- The `## Estimation` table is filled at **planning**, by whoever executes: milestones with both estimates (person pace and AI) before coding, a human-review milestone, and real start/finish per milestone during execution. It closes with a **Total** row (estimated and actual, person and AI). Tables written before the AI columns existed stay valid until the next minor version. The empty section ships in this template because the author of a requirement is typically also its executor (an architect role); it stays empty until the work is taken. Closing with an incomplete table is invalid (see [`../AGENTS.md`](../AGENTS.md#estimation-discipline-mandatory)).
+- The `## Estimation` table is filled at **planning**, by whoever executes: milestones estimated in two models before coding (without AI, and agentic: the agents' hours plus the person's), and real start/finish per milestone during execution. It closes with a **Total** row that sums every hours column, so the totals read per model. Tables on the columns of an earlier version (`Est. hours | Est. AI hours` with a Human review row, or without AI columns) stay valid until 1.10.0. The empty section ships in this template because the author of a requirement is typically also its executor (an architect role); it stays empty until the work is taken. Closing with an incomplete table is invalid (see [`../AGENTS.md`](../AGENTS.md#estimation-discipline-mandatory)).
 - The `## Verification` table is filled at the **same moment and by the same person**: writing the tests is work, and work that is not in the table is work that was not estimated. A requirement whose verification is `manual` or `not verified` is a legitimate outcome as long as the reason is written; silence is not (see [`../AGENTS.md`](../AGENTS.md#verification-discipline)).
 - Branch convention: `req/<plan>-NNN-slug`.
 
@@ -70,13 +70,12 @@ Mandatory for every person or agent that writes a plan or sizes work in this rep
 
 ## Estimation
 
-| Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes |
-|-----------|-----------|---------------|---------|----------|--------------|-----------------|-------|
-| | | | | | | | |
-| Human review | | 0 | | | | | |
-| **Total** | | | — | — | | | |
+| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
+|-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
+| | | | | | | | | |
+| **Total** | | | | — | — | | | |
 
-(Filled by the evaluating agent BEFORE implementation; Started/Finished recorded during execution as `YYYY-MM-DD HH:MM -ZZ:ZZ` — format and discipline in [`../AGENTS.md`](../AGENTS.md#estimation-discipline-mandatory). Every milestone is estimated twice: `Est. hours` at person pace, fixed before deciding who executes, and `Est. AI hours`, the agents' processing time (`0` when the milestone has no agent work). Human review of agent work is its own milestone: the person tries what the agents built and confirms it behaves as asked, sized by the behaviors to try (about one hour for a login), never as a percentage of the person-pace hours. Each task is its own row, never a "Development" or "Tests" bucket, and its Notes say in plain words what it builds or proves. `Actual hours` are the person's time; `Actual AI hours` come from a capture, or `—` when nothing measured them. The **Total** row sums all four; a reader must never have to add a column themselves.)
+(Filled by the evaluating agent BEFORE implementation; Started/Finished recorded during execution as `YYYY-MM-DD HH:MM -ZZ:ZZ` — format and discipline in [`../AGENTS.md`](../AGENTS.md#estimation-discipline-mandatory). Every milestone is estimated in two models. `Est. without AI` is the milestone done by people alone, fixed before deciding who executes. The agentic model takes two columns: `Est. agentic: AI`, the agents' processing time (`0` when the milestone has no agent work), and `Est. agentic: person`, the person's time in that model: reviewing what the agents built, plus what only a person can do, such as a meeting. Human review has no row of its own and never adds to `Est. without AI`: the person tries what the agents built and confirms it behaves as asked, sized by the behaviors to try (about one hour for a login), never as a percentage, and the row's Notes say what the person tries. Each task is its own row, never a "Development" or "Tests" bucket, and its Notes say in plain words what it builds or proves. `Actual hours` are the person's time, contrasted with `Est. agentic: person`; `Actual AI hours` come from a capture, or `—` when nothing measured them. The **Total** row sums every hours column, so the plan reads per model: without AI, and agentic as AI hours plus person hours. A reader must never have to add a column themselves.)
 
 ## Verification
 

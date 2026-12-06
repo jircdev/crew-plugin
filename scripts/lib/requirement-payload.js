@@ -1,7 +1,12 @@
 // A requirement file as factory's requirement entry takes it: code, title,
-// plan status, the milestones of its ## Estimation table with both estimates
-// (person pace and AI), the cost center and where the file lives. Pure over
-// the file text: no network, no git.
+// plan status, the milestones of its ## Estimation table with the two
+// estimates factory takes, the cost center and where the file lives. Pure
+// over the file text: no network, no git.
+//
+// Factory has two fields per milestone. `estimatedHours` carries the figure
+// without AI (the person figure of an earlier table) and `estimatedAiHours`
+// the agents' time. The person hours of the agentic model stay in the file
+// until factory takes a third field.
 //
 // The plan status comes from the header. `Draft` (or `Proposed`) is a plan
 // nobody approved yet; the person's approval is the move to `Ready` (or

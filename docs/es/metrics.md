@@ -7,23 +7,23 @@ Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en pl
 ```markdown
 ## Estimation
 
-| Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes |
-|-----------|-----------|---------------|---------|----------|--------------|-----------------|-------|
-| Contrato de API | 2 | 0.3 | 2026-07-14 09:12 -03:00 | 2026-07-14 11:05 -03:00 | 1.8 | 0.2 | |
-| Implementación | 4 | 0.8 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 4.5 | 1.1 | sesión interrumpida, hueco de ~18h |
-| Human review | 1 | 0 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:30 -03:00 | 0.7 | — | |
-| **Total** | 7 | 1.1 | — | — | 7 | 1.3 | |
+| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
+|-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
+| Contrato de API | 2 | 0.3 | 0.5 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | La persona lee el contrato y prueba dos llamadas |
+| Implementación | 4 | 0.8 | 1 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | sesión interrumpida, hueco de ~18h; la persona prueba los tres flujos |
+| Reunión de arranque | 1 | 0 | 1 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:45 -03:00 | 1 | — | solo persona: igual en los dos modelos |
+| **Total** | 7 | 1.1 | 2.5 | — | — | 2.8 | 1.3 | |
 ```
 
-`Milestone` y las dos estimaciones los llena **quien ejecuta**, en planning, antes de codificar, siempre las dos:
+`Milestone` y las estimaciones los llena **quien ejecuta**, en planning, antes de codificar. Cada hito se estima en dos modelos del mismo trabajo, y la tabla de arriba se lee "sin IA, 7 horas; agéntico, 1.1 de IA y 2.5 de persona":
 
-- **`Est. hours`** es el ritmo de persona: lo que llevaría el hito a una persona sin agentes. Se fija antes de decidir quién lo ejecuta, así nadie la infla para mostrar más rendimiento.
-- **`Est. AI hours`** es el tiempo que los agentes procesan ese hito. `0` dice que el hito no lleva trabajo de agentes; vacía dice que nadie lo estimó.
-- **La revisión humana es un hito propio**, con `Est. AI hours` en `0`: la persona prueba lo que hicieron los agentes y confirma que se comporta como se pidió. Sus horas salen de los comportamientos a probar, nunca de un porcentaje de las horas a ritmo de persona: hacer un login lleva unas 8 horas y validarlo, alrededor de una.
+- **Sin IA (`Est. without AI`):** lo que lleva el hito cuando todo el trabajo lo hacen personas. Se fija antes de decidir quién lo ejecuta, así nadie la infla para mostrar más rendimiento.
+- **Agéntico (`Est. agentic: AI` y `Est. agentic: person`):** el tiempo que los agentes procesan ese hito (`0` dice que el hito no lleva trabajo de agentes), y el tiempo de la persona en ese modelo: revisar lo que construyeron los agentes, más lo que solo puede hacer una persona, como una reunión. Una celda vacía dice que nadie lo estimó.
+- **La revisión humana pertenece al modelo agéntico.** Va sin fila propia: sus horas se escriben en `Est. agentic: person` de la tarea que revisa y quedan fuera de la cifra sin IA. La persona prueba lo que hicieron los agentes y confirma que se comporta como se pidió; las horas salen de los comportamientos a probar, nunca de un porcentaje: hacer un login lleva unas 8 horas y validarlo, alrededor de una.
 
-`Started`, `Finished`, `Actual hours` y `Actual AI hours` se registran durante la ejecución. `Actual hours` es el tiempo de la persona; `Actual AI hours` sale de una captura (factory, el registro de sesiones del harness); una cifra tipeada de memoria pierde su valor como evidencia, y `—` dice que nada lo midió. Cada estimación se contrasta con su real: persona contra horas humanas, IA contra horas IA. Los timestamps llevan offset de zona horaria obligatorio: `YYYY-MM-DD HH:mm ±TZ` (`Z` aceptado). El heading es literalmente `## Estimation` — incluso en proyectos en español.
+`Started`, `Finished`, `Actual hours` y `Actual AI hours` se registran durante la ejecución. `Actual hours` es el tiempo de la persona; `Actual AI hours` sale de una captura (factory, el registro de sesiones del harness); una cifra tipeada de memoria pierde su valor como evidencia, y `—` dice que nada lo midió. Cada real se contrasta con su estimación del modelo agéntico: `Actual hours` con `Est. agentic: person`, `Actual AI hours` con `Est. agentic: AI`. Los timestamps llevan offset de zona horaria obligatorio: `YYYY-MM-DD HH:mm ±TZ` (`Z` aceptado). El heading es literalmente `## Estimation` — incluso en proyectos en español.
 
-**Tablas anteriores.** Una tabla con las seis columnas previas (sin las de IA), o con la IA anotada como "AI est." en Notes, sigue cerrando y conformando hasta la próxima versión minor; `conformance.js --check` la marca como deprecada.
+**Tablas anteriores.** Una tabla con `Est. hours | Est. AI hours` y fila Human review (1.8 y anteriores), con las seis columnas sin IA, o con la IA anotada como "AI est." en Notes, sigue cerrando y conformando hasta la 1.10.0; `conformance.js --check` la marca como deprecada e imprime las columnas actuales. Para pasarla: `Est. hours` pasa a `Est. without AI`, `Est. AI hours` pasa a `Est. agentic: AI`, y las horas de la fila Human review se reparten en `Est. agentic: person` de las tareas que revisan.
 
 ## Disciplina de tiempo real
 
@@ -53,10 +53,11 @@ El comando corre [`../../scripts/metrics.js`](../../scripts/metrics.js), que esc
 |---|---|
 | Lead (days) | Creación del archivo (según el historial git) → último `Finished`. La vida completa del ítem, de escrito a terminado. |
 | Exec (h) | Primer `Started` → último `Finished`. La ventana de ejecución, una vez que el trabajo arrancó. |
-| Est (h) | Suma de `Est. hours` de todos los hitos. |
+| Est (h) | La estimación de persona con la que se contrasta el real: la suma de `Est. agentic: person` en una tabla de dos modelos, de `Est. hours` en una anterior. |
 | Actual (h) | Suma de `Actual hours` de todos los hitos. |
 | Deviation | `(Actual − Est) / Est`, en porcentaje. Positivo = tardó más de lo estimado. |
 | Est AI (h), Actual AI (h), AI deviation | Aparecen cuando algún ítem tiene columnas de IA. Suman `Est. AI hours` y `Actual AI hours` (un `—` no suma), y la desviación IA es `(Actual AI − Est AI) / Est AI`, calculada solo donde existen las dos cifras. |
+| Without AI (h) | Aparece cuando algún ítem estima los dos modelos: la suma de `Est. without AI`, el mismo trabajo hecho solo por personas. |
 
 Agregados: **mediana y p90 del tiempo de ejecución** entre ítems, **desviación promedio de la estimación**, la **desviación IA promedio** con cuántos ítems la sostienen, más desgloses por carpeta y por mes (ítems, mediana de exec, total est → actual). `--csv` escribe las filas crudas en `docs/work/metrics.csv` para una planilla.
 
@@ -134,7 +135,7 @@ La métrica es **wall-clock, de punta a punta**. El tiempo de ejecución incluye
 
 ## Decisiones derivadas
 
-- **Calibración de estimaciones** — la desviación promedio y por carpeta retroalimenta directamente las próximas `Est. hours` que se escriban en planning.
+- **Calibración de estimaciones** — la desviación promedio y por carpeta retroalimenta directamente las próximas estimaciones que se escriban en planning.
 - **Tamaño de hitos** — la mediana/p90 del tiempo de ejecución define qué significa "un hito" en este proyecto.
 - **Detectar sesgo sistemático** — la subestimación persistente en una carpeta o un mes es una señal sobre el trabajo: complejidad oculta, dependencias frágiles.
 - **Honestidad en la priorización** — las brechas lead-vs-exec muestran dónde esperan las cosas, un insumo para [el circuito de entrega](../../templates/docs/guides/delivery-circuit.es.md). Arrancar todo a la vez achica la brecha sin resolver la espera.

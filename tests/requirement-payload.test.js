@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { payloadOf, planStatus, isRequirement } = require('../scripts/lib/requirement-payload');
+const { payloadOf, planStatus, isRequirement, milestones } = require('../scripts/lib/requirement-payload');
 const { withLink } = require('../scripts/lib/requirement-sync');
 const { ensureHook } = require('../scripts/lib/requirement-hook');
 const { factorySkipped } = require('../hooks/lib/factory-skip');
@@ -85,4 +85,14 @@ test('the hook line follows the plugin when it moves, and a hook manager keeps i
   const managed = ensureHook(r.dir, '/new/crew/1.7.0');
   assert.equal(managed.action, 'manual');
   assert.match(managed.why, /Lefthook owns the pre-commit hook/);
+});
+
+test('a two-model table sends the figure without AI and the agents\' hours; the agentic person hours stay in the file', () => {
+  const text = '# 001 — X\n\n- **Status:** Draft\n\n## Estimation\n\n' +
+    '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n' +
+    '|---|---|---|---|---|---|---|---|---|\n| M1 Login | 8 | 1.5 | 1 | | | | | |\n| M2 Kickoff | 2 | 0 | 2 | | | | | |\n| **Total** | 10 | 1.5 | 3 | — | — | | | |\n';
+  assert.deepEqual(milestones(text), [
+    { code: 'M1', title: 'Login', estimatedHours: 8, estimatedAiHours: 1.5, status: 'pending' },
+    { code: 'M2', title: 'Kickoff', estimatedHours: 2, estimatedAiHours: 0, status: 'pending' },
+  ]);
 });

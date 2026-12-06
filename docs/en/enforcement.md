@@ -38,11 +38,11 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). It 
 
 **Fix.** At least one real milestone row, fully filled.
 
-### "Cannot close this work item: milestone … is missing Est. hours, Started, Finished, or Actual hours"
+### "Cannot close this work item: milestone … is missing Est. without AI, Started, Finished, or Actual hours"
 
-**Cause.** A milestone row has an empty cell among `Milestone`, `Est. hours`, `Started`, `Finished` and `Actual hours`. Only `Notes` may be empty.
+**Cause.** A milestone row has an empty cell among `Milestone`, `Est. without AI`, `Started`, `Finished` and `Actual hours`. Only `Notes` may be empty. On a table of an earlier version the message names `Est. hours`.
 
-The standard table has eight columns: `Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#table)). A table on the previous six columns, without the two AI columns, still closes until the next minor version.
+The standard table has nine columns: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#table)). A table on the columns of an earlier version (`Est. hours | Est. AI hours` with a Human review row, or the six columns without AI) still closes until 1.10.0.
 
 **Fix.** Complete every started row before flipping `Status:` to `Closed`. If a planned milestone was never executed, remove the row or fold it into another — an empty row is not a valid record. The point of the gate is that closure certifies the numbers [metrics](metrics.md) will consume.
 
@@ -50,7 +50,13 @@ The standard table has eight columns: `Milestone | Est. hours | Est. AI hours | 
 
 **Cause.** The table carries the AI columns and a milestone left one of them empty. Once a table has them, they are part of the record.
 
-**Fix.** `Est. AI hours` is `0` when the milestone has no agent work. `Actual AI hours` comes from a capture, or `—` when nothing measured it; an empty cell is no answer.
+**Fix.** The AI estimate is `0` when the milestone has no agent work. `Actual AI hours` comes from a capture, or `—` when nothing measured it; an empty cell is no answer.
+
+### "Cannot close this work item: milestone … is missing Est. agentic: person"
+
+**Cause.** The table estimates the two models and a milestone left the person hours of the agentic model empty.
+
+**Fix.** Write the hours the person spends on that milestone when agents do the work: reviewing what they built, plus what only a person can do. `0` when there is none.
 
 ### "Cannot close this work item: the estimation table has no **Total** row"
 

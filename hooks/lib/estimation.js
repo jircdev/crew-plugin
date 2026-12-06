@@ -3,22 +3,32 @@
 // means whatever the table's width or order.
 //
 // Every field is found by its header, in English or Spanish: Milestone,
-// Est. hours, Est. AI hours, Started, Finished, Actual hours, Actual AI hours,
-// Notes. A column the header does not name is a column the table does not
-// carry: its cells are never guessed from their position. Only the row label
-// falls back to the first column, since that is what a table row is.
+// Est. without AI, Est. agentic: AI, Est. agentic: person, Started, Finished,
+// Actual hours, Actual AI hours, Notes. A column the header does not name is a
+// column the table does not carry: its cells are never guessed from their
+// position. Only the row label falls back to the first column, since that is
+// what a table row is.
 //
-// Two shapes are understood: the current one (with the AI columns) and the
-// legacy one (Milestone | Est. hours | Started | Finished | Actual hours |
-// Notes), accepted until the next minor version (see CHANGELOG).
-const { sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS } = require("./standards");
+// Three shapes are understood. The current one carries the two models of an
+// estimate: `est` is the work done without AI, `estAi` and `estPerson` are the
+// agentic model (the agents' time, and the person's time reviewing it plus
+// what only a person can do). The single-model one (Est. hours | Est. AI
+// hours, human review as its own row) and the pre-AI one are accepted until
+// 1.10.0 (see CHANGELOG); in both, `est` is the person figure.
+const { sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("./standards");
 
 const AI = /\b(ai|ia)\b/i;
+const EST = /^est/i;
+// "Est. without AI", "Est. sin IA", "Est. no-AI hours".
+const NO_AI = (h) => /\b(without|sin|no)[\s-]+(ai|ia)\b/i.test(h);
+// "Est. agentic: person", "Est. agéntica: persona".
+const AGENTIC_PERSON = (h) => /ag[eé]nti/i.test(h) && /\bperson/i.test(h);
 const MATCH = {
   milestone: (h) => /^(milestone|hito|etapa|fase|step)/i.test(h),
-  estAi: (h) => AI.test(h) && /^est/i.test(h),
-  actualAi: (h) => AI.test(h) && !/^est/i.test(h) && /(actual|real)/i.test(h),
-  est: (h) => !AI.test(h) && /^est/i.test(h),
+  estPerson: (h) => EST.test(h) && AGENTIC_PERSON(h),
+  estAi: (h) => EST.test(h) && AI.test(h) && !NO_AI(h) && !AGENTIC_PERSON(h),
+  actualAi: (h) => AI.test(h) && !EST.test(h) && /(actual|real)/i.test(h),
+  est: (h) => EST.test(h) && !AGENTIC_PERSON(h) && (NO_AI(h) || !AI.test(h)),
   started: (h) => /^(started|start|inicio|iniciado|comienzo|empezado)/i.test(h),
   finished: (h) => /^(finished|finish|end|fin|finalizado|terminado|cierre)\b/i.test(h),
   actual: (h) => !AI.test(h) && /^(actual|real|horas reales)/i.test(h),
@@ -28,7 +38,7 @@ const FIELDS = Object.keys(MATCH);
 
 // Column index per field, or null for a field the header does not name.
 function layout(columns) {
-  const at = { ai: columns.some((c) => AI.test(c)) };
+  const at = { ai: columns.some((c) => AI.test(c)), twoModels: columns.some((c) => MATCH.estPerson(c)) };
   for (const field of FIELDS) {
     const i = columns.findIndex((c) => MATCH[field](c));
     at[field] = i >= 0 ? i : null;
@@ -44,6 +54,7 @@ function rowOf(cells, at) {
     milestone: cells[at.milestone] || "",
     est: get("est"),
     estAi: get("estAi"),
+    estPerson: get("estPerson"),
     started: get("started"),
     finished: get("finished"),
     actual: get("actual"),
@@ -53,17 +64,17 @@ function rowOf(cells, at) {
   };
 }
 
-// { columns, ai, rows } for the first table under ## Estimation, or null when
+// { columns, ai, twoModels, rows } for the first table under ## Estimation, or null when
 // the section is missing. Blank rows (only pipes, dashes, spaces) are dropped.
 function estimationTable(content) {
   const text = String(content || "").replace(/\r\n/g, "\n");
   const section = sections(text).find((s) => /^estimation$/i.test(s.name));
   if (!section) return null;
   const table = firstTable(section.body);
-  if (!table) return { columns: [], ai: false, rows: [] };
+  if (!table) return { columns: [], ai: false, twoModels: false, rows: [] };
   const at = layout(table.columns);
   const rows = table.rows.filter((r) => r.join("").replace(/[|\s-]/g, "") !== "").map((r) => rowOf(r, at));
-  return { columns: table.columns, ai: at.ai, rows };
+  return { columns: table.columns, ai: at.ai, twoModels: at.twoModels, rows };
 }
 
 // Hours in a cell ("1.5", "1,5", "2 h"); null when the cell holds no number.
@@ -72,4 +83,4 @@ function hours(cell) {
   return Number.isNaN(n) ? null : n;
 }
 
-module.exports = { estimationTable, hours, layout, LEGACY_COLUMNS };
+module.exports = { estimationTable, hours, layout, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS };

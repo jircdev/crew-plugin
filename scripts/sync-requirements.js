@@ -2,7 +2,7 @@
 // Requirement files reach factory when they enter a commit — no agent has to
 // remember. In a repository whose crew.json declares `factory`, every
 // docs/requirements/**/NNN-*.md of the commit is loaded (or updated) as a
-// factory requirement with its milestones, both estimates and its plan status,
+// factory requirement with its milestones, their estimates and its plan status,
 // and its `**Factory activity:**` link is written into the commit and the file.
 //
 //   node sync-requirements.js            the pre-commit step (its own line in
