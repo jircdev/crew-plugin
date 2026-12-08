@@ -12,6 +12,7 @@ const { readFileSync, existsSync } = require("node:fs");
 const { resolve } = require("../hooks/lib/standards");
 const { problems, deprecations, TWO_MODELS } = require("../hooks/lib/shape");
 const { LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("../hooks/lib/standards");
+const { personWithoutAction } = require("../hooks/lib/estimation");
 
 // The project's own planning principles: a section of its requirements README
 // whose heading names principles of planning or estimation, in English or
@@ -62,8 +63,10 @@ function describe(std, target) {
 const TWO_MODELS_NOTE =
   "Every milestone is estimated in two models. Est. without AI: the milestone done by people alone. Agentic: " +
   "Est. agentic: AI for the agents' time (0 when the milestone has no agent work) and Est. agentic: person for the " +
-  "person's time in that model, which is reviewing the agents' work (sized by the behaviors to try) plus what only " +
-  "a person can do, such as a meeting. Human review has no row of its own and never adds to the figure without AI. " +
+  "person's time in that model, which is reviewing the agents' work plus what only a person can do, such as a " +
+  "meeting. Human review has no row of its own and never adds to the figure without AI. Every figure is reasoned " +
+  "from what the task implies: a row with person time says in its Notes what the person concretely does and its " +
+  "minutes, setup counts once per validation session, and the requirement's person minutes round up to the next 5. " +
   "Actual hours are the person's; Actual AI hours come from a capture, or \"—\" when none measured them. " +
   "The **Total** row sums every hours column, so the totals read per model.";
 
@@ -114,6 +117,12 @@ function main(argv) {
     const found = problems(text, std);
     console.log(found.length ? `${target}: does not conform\n  - ${found.join("\n  - ")}` : `${target}: conforms (${std.source} template)`);
     for (const note of deprecations(text, std)) console.log(`  · deprecated: ${note}`);
+    for (const row of personWithoutAction(text)) {
+      console.log(
+        `  · notice: milestone "${row}" has person time and its Notes do not say what the person does and its ` +
+          "minutes (planning skill, section 4). This does not block.",
+      );
+    }
     if (found.length) failed++;
   }
   return failed ? 1 : 0;

@@ -9,17 +9,17 @@ Every implemented item closes with an `## Estimation` table — added at plannin
 
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
-| API contract | 2 | 0.3 | 0.5 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | The person reads the contract and tries two calls |
-| Implementation | 4 | 0.8 | 1 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | session interrupted, ~18h gap; the person tries the three flows |
+| API contract | 2 | 0.3 | 0.25 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | The person reads the contract (5 min) and tries two calls from a local client (10 min): 15 min |
+| Implementation | 4 | 0.8 | 0.5 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | session interrupted, ~18h gap; the person walks the three flows in a local browser, 10 min each: 30 min |
 | Kickoff meeting | 1 | 0 | 1 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:45 -03:00 | 1 | — | person only: the same in both models |
-| **Total** | 7 | 1.1 | 2.5 | — | — | 2.8 | 1.3 | |
+| **Total** | 7 | 1.1 | 1.75 | — | — | 2.8 | 1.3 | |
 ```
 
-`Milestone` and the estimates are filled by **whoever executes**, at planning, before coding. Every milestone is estimated in two models of the same work, and the table above reads "without AI, 7 hours; agentic, 1.1 of AI and 2.5 of a person":
+`Milestone` and the estimates are filled by **whoever executes**, at planning, before coding. Every milestone is estimated in two models of the same work, and the table above reads "without AI, 7 hours; agentic, 1.1 of AI and 1.75 of a person":
 
 - **Without AI (`Est. without AI`):** what the milestone takes when people do all of it. It is fixed before deciding who executes, so nobody inflates it to show leverage.
 - **Agentic (`Est. agentic: AI` and `Est. agentic: person`):** the agents' processing time (`0` says the milestone has no agent work), and the person's time in that model: reviewing what the agents built, plus what only a person can do, such as a meeting. An empty cell says nobody estimated it.
-- **Human review belongs to the agentic model.** It has no row of its own: its hours go in `Est. agentic: person` of the task it reviews, and they never add to the figure without AI. The person tries what the agents built and confirms it behaves as asked; the hours come from the behaviors to try, never from a percentage: building a login takes about 8 hours and validating it about one.
+- **Human review belongs to the agentic model.** It has no row of its own: its hours go in `Est. agentic: person` of the task it reviews, and they never add to the figure without AI. The person tries what the agents built and confirms it behaves as asked. Every figure is reasoned from what the task implies: a row with person time says in its Notes, in one sentence, what the person concretely does and its minutes, timed as if doing it yourself (looking at a screen takes about 5, walking a flow in a local browser 10 to 15), and a row an automated test covers completely gets `0`. Setup counts once per validation session, and the requirement's person minutes round up to the next 5, at least 10 per session. The [`planning` skill](../../skills/planning/SKILL.md), section 4, has the full rule; `conformance.js --check` prints a notice, without blocking, for a row with person time whose Notes give no minutes.
 
 `Started`, `Finished`, `Actual hours` and `Actual AI hours` are recorded during execution. `Actual hours` is the person's time; `Actual AI hours` comes from a capture (factory, the harness's session log); a figure typed from memory loses its value as evidence, and `—` says nothing measured it. Each actual is contrasted with its estimate in the agentic model: `Actual hours` with `Est. agentic: person`, `Actual AI hours` with `Est. agentic: AI`. Timestamps carry a mandatory timezone offset: `YYYY-MM-DD HH:mm ±TZ` (`Z` accepted).
 

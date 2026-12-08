@@ -83,4 +83,21 @@ function hours(cell) {
   return Number.isNaN(n) ? null : n;
 }
 
-module.exports = { estimationTable, hours, layout, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS };
+// Milestones whose agentic person figure is above zero and whose Notes do not
+// say what the person does with its minutes ("walks the login flow in a local
+// browser, 15 min"). Read by `conformance.js --check` for a notice that never
+// blocks; the closing gate keeps checking only the table's shape.
+const MINUTES = /\d+(?:\s*[–-]\s*\d+)?\s*(?:min\b|mins\b|minutes?\b|minutos?\b|')/i;
+function personWithoutAction(content) {
+  const table = estimationTable(content);
+  if (!table || !table.twoModels) return [];
+  return table.rows
+    .filter((r) => !r.total && (hours(r.estPerson) || 0) > 0)
+    .filter((r) => {
+      const notes = String(r.notes || "").trim();
+      return !MINUTES.test(notes) || notes.split(/\s+/).length < 4;
+    })
+    .map((r) => r.milestone.trim());
+}
+
+module.exports = { estimationTable, hours, layout, personWithoutAction, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS };

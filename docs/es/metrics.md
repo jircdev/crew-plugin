@@ -9,17 +9,17 @@ Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en pl
 
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
-| Contrato de API | 2 | 0.3 | 0.5 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | La persona lee el contrato y prueba dos llamadas |
-| Implementación | 4 | 0.8 | 1 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | sesión interrumpida, hueco de ~18h; la persona prueba los tres flujos |
+| Contrato de API | 2 | 0.3 | 0.25 | 2026-07-14 09:12 -03:00 | 2026-07-14 09:50 -03:00 | 0.6 | 0.2 | La persona lee el contrato (5 min) y prueba dos llamadas desde un cliente local (10 min): 15 min |
+| Implementación | 4 | 0.8 | 0.5 | 2026-07-14 11:20 -03:00 | 2026-07-15 10:40 -03:00 | 1.2 | 1.1 | sesión interrumpida, hueco de ~18h; la persona recorre los tres flujos en un navegador local, 10 min cada uno: 30 min |
 | Reunión de arranque | 1 | 0 | 1 | 2026-07-15 10:45 -03:00 | 2026-07-15 11:45 -03:00 | 1 | — | solo persona: igual en los dos modelos |
-| **Total** | 7 | 1.1 | 2.5 | — | — | 2.8 | 1.3 | |
+| **Total** | 7 | 1.1 | 1.75 | — | — | 2.8 | 1.3 | |
 ```
 
-`Milestone` y las estimaciones los llena **quien ejecuta**, en planning, antes de codificar. Cada hito se estima en dos modelos del mismo trabajo, y la tabla de arriba se lee "sin IA, 7 horas; agéntico, 1.1 de IA y 2.5 de persona":
+`Milestone` y las estimaciones los llena **quien ejecuta**, en planning, antes de codificar. Cada hito se estima en dos modelos del mismo trabajo, y la tabla de arriba se lee "sin IA, 7 horas; agéntico, 1.1 de IA y 1.75 de persona":
 
 - **Sin IA (`Est. without AI`):** lo que lleva el hito cuando todo el trabajo lo hacen personas. Se fija antes de decidir quién lo ejecuta, así nadie la infla para mostrar más rendimiento.
 - **Agéntico (`Est. agentic: AI` y `Est. agentic: person`):** el tiempo que los agentes procesan ese hito (`0` dice que el hito no lleva trabajo de agentes), y el tiempo de la persona en ese modelo: revisar lo que construyeron los agentes, más lo que solo puede hacer una persona, como una reunión. Una celda vacía dice que nadie lo estimó.
-- **La revisión humana pertenece al modelo agéntico.** Va sin fila propia: sus horas se escriben en `Est. agentic: person` de la tarea que revisa y quedan fuera de la cifra sin IA. La persona prueba lo que hicieron los agentes y confirma que se comporta como se pidió; las horas salen de los comportamientos a probar, nunca de un porcentaje: hacer un login lleva unas 8 horas y validarlo, alrededor de una.
+- **La revisión humana pertenece al modelo agéntico.** Va sin fila propia: sus horas se escriben en `Est. agentic: person` de la tarea que revisa y quedan fuera de la cifra sin IA. La persona prueba lo que hicieron los agentes y confirma que se comporta como se pidió. Cada cifra se razona a partir de lo que implica la tarea: una fila con tiempo de persona dice en sus Notes, en una oración, qué hace concretamente la persona y cuántos minutos le lleva, medidos como si uno mismo hiciera esa acción (mirar una pantalla lleva unos 5, recorrer un flujo en un navegador local entre 10 y 15), y una fila que una prueba automática cubre por completo lleva `0`. La preparación se cuenta una vez por sesión de validación, y los minutos de persona del requerimiento se redondean hacia arriba de a 5, con un mínimo de 10 por sesión. La regla completa está en la [skill `planning`](../../skills/planning/SKILL.md), sección 4; `conformance.js --check` imprime un aviso, sin bloquear, para una fila con tiempo de persona cuyas Notes no dan los minutos.
 
 `Started`, `Finished`, `Actual hours` y `Actual AI hours` se registran durante la ejecución. `Actual hours` es el tiempo de la persona; `Actual AI hours` sale de una captura (factory, el registro de sesiones del harness); una cifra tipeada de memoria pierde su valor como evidencia, y `—` dice que nada lo midió. Cada real se contrasta con su estimación del modelo agéntico: `Actual hours` con `Est. agentic: person`, `Actual AI hours` con `Est. agentic: AI`. Los timestamps llevan offset de zona horaria obligatorio: `YYYY-MM-DD HH:mm ±TZ` (`Z` aceptado). El heading es literalmente `## Estimation` — incluso en proyectos en español.
 

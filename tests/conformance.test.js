@@ -132,3 +132,27 @@ test('every role carries the same standards rule; the baseline routes plans to t
   assert.match(baseline, /load the `planning` skill first and live in the repo/);
   assert.ok(fs.existsSync(path.join(root, 'skills/planning/SKILL.md')));
 });
+
+test('person time: --check notices rows whose Notes do not say what the person does, and never blocks', t => {
+  const dir = fixture(t);
+  const head = '# 001 — x\n\n- **Status:** Draft\n\n## Context\n\nx\n\n## Estimation\n\n' +
+    '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n' +
+    '|---|---|---|---|---|---|---|---|---|\n';
+  const rows = '| Entry screen | 3 | 0.5 | 0.25 | | | | | Looks at the entry screen and its empty state in a local browser, 15 min |\n' +
+    '| Classify files | 2 | 0.3 | 0.5 | | | | | Review |\n' +
+    '| Parser | 4 | 0.6 | 0 | | | | | Covered by the parser unit tests |\n' +
+    '| **Total** | 9 | 1.4 | 0.75 | — | — | | | |\n';
+  const item = put(dir, 'docs/requirements/p/001-x.md', head + rows);
+  const out = spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), '--check', item], { encoding: 'utf8' });
+  const clean = put(dir, "docs/requirements/p/002-x.md", head + rows.replace("| Review |", "| Approves the list of 15 files the agent prepared, 5 min |"));
+  const quiet = spawnSync(process.execPath, [path.join(root, "scripts/conformance.js"), "--check", clean], { encoding: "utf8" });
+  assert.doesNotMatch(quiet.stdout, /notice:/);
+  assert.equal(out.status, quiet.status, "the notice does not change the exit code");
+  assert.match(out.stdout, /notice: milestone "Classify files" has person time/);
+  assert.doesNotMatch(out.stdout, /"Entry screen"|"Parser"|"\*\*Total\*\*"/);
+  const skill = fs.readFileSync(path.join(root, 'skills/planning/SKILL.md'), 'utf8');
+  assert.doesNotMatch(skill, /one hour per|about one hour/i, 'the one-hour anchor is gone');
+  assert.match(skill, /Person time is an action, timed/);
+  const template = fs.readFileSync(path.join(root, 'templates/docs/requirements/README.md'), 'utf8');
+  assert.doesNotMatch(template, /about one hour/i);
+});
