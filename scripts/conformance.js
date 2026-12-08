@@ -13,6 +13,7 @@ const { resolve } = require("../hooks/lib/standards");
 const { problems, deprecations, TWO_MODELS } = require("../hooks/lib/shape");
 const { LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("../hooks/lib/standards");
 const { personWithoutAction } = require("../hooks/lib/estimation");
+const { missingGuides } = require("../hooks/lib/human-test");
 
 // The project's own planning principles: a section of its requirements README
 // whose heading names principles of planning or estimation, in English or
@@ -123,6 +124,7 @@ function main(argv) {
           "minutes (planning skill, section 4). This does not block.",
       );
     }
+    for (const gap of missingGuides(text)) console.log(`  · notice: ${gap} (planning skill, section 4). This does not block.`);
     if (found.length) failed++;
   }
   return failed ? 1 : 0;

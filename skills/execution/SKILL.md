@@ -64,6 +64,7 @@ This is test-driven development applied where it pays most: the failing test com
 
 - Run the commands the project declares under `testing`. With receipts declared, run them through `/crew:check` so the result is recorded.
 - Report in four parts: what changed; which criterion each test proves; what ran and with what result; what stayed unverified and why.
+- **The human test closes the loop.** When the work item has a `## Human test` section, the agents' part ends by asking the person to run it: show the setup, the steps and the expected result of each entry, and wait for their confirmation. Until the person confirms it or marks it pending, the item is reported as delivered with its human test pending (`task-closure` skill, *Ask for the human test*).
 - No coverage percentage replaces this. The question is which behaviors are protected, and the report answers it by name.
 
 ## 4. Anti-patterns

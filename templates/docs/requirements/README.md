@@ -30,6 +30,18 @@ Same semantics as stories, minus functional validation: a requirement is verifie
 - A requirement describes work to do. The decision taken belongs elsewhere: if executing it produces a decision with trade-offs, that decision is an ADR in `decisions/` and the requirement links it.
 - The `## Estimation` table is filled at **planning**, by whoever executes: milestones estimated in two models before coding (without AI, and agentic: the agents' hours plus the person's), and real start/finish per milestone during execution. It closes with a **Total** row that sums every hours column, so the totals read per model. Tables on the columns of an earlier version (`Est. hours | Est. AI hours` with a Human review row, or without AI columns) stay valid until 1.10.0. The empty section ships in this template because the author of a requirement is typically also its executor (an architect role); it stays empty until the work is taken. Closing with an incomplete table is invalid (see [`../AGENTS.md`](../AGENTS.md#estimation-discipline-mandatory)).
 - The `## Verification` table is filled at the **same moment and by the same person**: writing the tests is work, and work that is not in the table is work that was not estimated. A requirement whose verification is `manual` or `not verified` is a legitimate outcome as long as the reason is written; silence is not (see [`../AGENTS.md`](../AGENTS.md#verification-discipline)).
+- **The human test is a guide in the requirement.** Every `manual` row of `## Verification` has its entry in a `## Human test` section, written at planning after the Verification table: a `###` heading with the row's scenario name, then the setup (data, test accounts and devices, and where they come from; secrets are named by where they are kept and never written here), the numbered steps and the expected result the person confirms. The section appears only when the requirement has manual rows. When the agents' part ends, the agent shows it to the person and waits for their confirmation before reporting the requirement closed (`task-closure` skill). Shape of an entry:
+
+  ```
+  ## Human test
+
+  ### Login with a locked account
+  - **Setup:** local app on `npm run dev`; test account `locked@example.test` from the seed.
+  - **Steps:**
+    1. Open `/login` and sign in with the locked account.
+    2. Read the message under the form.
+  - **Expected:** the form says the account is locked and offers the unlock link; no session starts.
+  ```
 - Branch convention: `req/<plan>-NNN-slug`.
 
 ## Planning and estimation principles
@@ -83,7 +95,7 @@ Mandatory for every person or agent that writes a plan or sizes work in this rep
 |----------|-------|---------|----------|--------|
 | | | | | |
 
-(Filled at planning alongside the estimation, by whoever executes. One row per behavior this work item must leave verifiable. `Level`: unit / integration / contract / e2e / manual. `Harness`: what the project declares in `crew.json` `testing`, or `none`. `Artifact`: the path of the test, or what blocks writing it. `Status`: planned / written / passing / not verified — reason. Discipline in [`../AGENTS.md`](../AGENTS.md#verification-discipline).)
+(Filled at planning alongside the estimation, by whoever executes. One row per behavior this work item must leave verifiable. `Level`: unit / integration / contract / e2e / manual. `Harness`: what the project declares in `crew.json` `testing`, or `none`. `Artifact`: the path of the test, or what blocks writing it. `Status`: planned / written / passing / not verified — reason. Each `manual` row has its entry in `## Human test`, after this table. Discipline in [`../AGENTS.md`](../AGENTS.md#verification-discipline).)
 
 ## Changes
 

@@ -54,6 +54,7 @@ function instruction(sha, declared, projectId) {
     "In your reply, ask the programmer one question, in their language: does this commit close the task? " +
     "Ask nothing about hours yet, and ask nothing at all when you already closed this task and proposed its hours in this session. " +
     "If they say no, ask nothing more: intermediate commits never ask about hours. If they say yes, follow the task-closure skill: " +
+    "when the work item has a ## Human test section, first show its setup, steps and expected result and wait for the person to confirm it or mark it pending; then " +
     "close the activity (factory MCP update_activity, action complete); read my_week with that activityId; " +
     "in one message propose the task title, its package (cost center) and the person hours of today's record, " +
     "rounded up to the next 5 minutes, at least 10 minutes, and ask them to confirm or adjust. " +

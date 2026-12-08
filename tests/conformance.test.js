@@ -156,3 +156,22 @@ test('person time: --check notices rows whose Notes do not say what the person d
   const template = fs.readFileSync(path.join(root, 'templates/docs/requirements/README.md'), 'utf8');
   assert.doesNotMatch(template, /about one hour/i);
 });
+
+test('human test: --check notices manual rows without a guide; task-closure asks for it before closing', t => {
+  const dir = fixture(t);
+  const base = '# 001 — x\n\n- **Status:** Draft\n\n## Verification\n\n| Scenario | Level | Harness | Artifact | Status |\n|---|---|---|---|---|\n' +
+    '| Login with a locked account | manual | none | — | planned |\n| Parser rejects bad input | unit | node:test | tests/p.test.js | planned |\n';
+  const check = file => spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), '--check', file], { encoding: 'utf8' });
+  const bare = check(put(dir, 'docs/requirements/p/001-x.md', base));
+  assert.match(bare.stdout, /notice: manual scenario "Login with a locked account" has no entry in ## Human test/);
+  assert.doesNotMatch(bare.stdout, /Parser rejects/);
+  const partial = check(put(dir, 'docs/requirements/p/002-x.md', base + '\n## Human test\n\n### Login with a locked account\n\n- **Steps:**\n  1. Open /login.\n'));
+  assert.match(partial.stdout, /lacks an expected result/);
+  const full = check(put(dir, 'docs/requirements/p/003-x.md', base + '\n## Human test\n\n### Login with a locked account\n\n- **Setup:** seed account.\n- **Steps:**\n  1. Open /login.\n- **Expected:** the form says the account is locked.\n'));
+  assert.doesNotMatch(full.stdout, /Human test/);
+  assert.equal(bare.status, full.status, 'the notice does not change the exit code');
+  const closure = fs.readFileSync(path.join(root, 'skills/task-closure/SKILL.md'), 'utf8');
+  assert.match(closure, /## Ask for the human test/);
+  assert.match(closure, /never reported as closed/);
+  assert.match(fs.readFileSync(path.join(root, 'skills/execution/SKILL.md'), 'utf8'), /The human test closes the loop/);
+});
