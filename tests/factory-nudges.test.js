@@ -120,7 +120,8 @@ test('closure: a fresh commit asks whether it closes the task, with the whole ci
   assert.match(text, /my_week with that activityId/);
   assert.match(text, /rounded up to the next 5 minutes, at least 10 minutes/);
   assert.match(text, /never ask about them/);
-  assert.match(text, new RegExp(`create_activity in project ${PROJECT}, under the story or requirement in progress, without assignee`));
+  assert.match(text, new RegExp(`create_activity in project ${PROJECT}, under the story or requirement in progress, assigned to the person you act for`));
+  assert.match(text, /omitting assigneePersonId already assigns it to them/);
   assert.match(text, /"No planificado" is the fallback/);
   assert.match(text, /intermediate commits never ask about hours/);
   assert.match(text, /update_time on the day's record, or log_time/);

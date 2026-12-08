@@ -60,7 +60,8 @@ function instruction(sha, declared, projectId) {
     "rounded up to the next 5 minutes, at least 10 minutes, and ask them to confirm or adjust. " +
     "Show agentHours as data from the capture: never ask about them or change them. " +
     "If no activity exists for the work, propose in that same message the task to create, with its title and package, and create it " +
-    `only on their yes: create_activity in project ${projectId}, under the story or requirement in progress, without assignee. ` +
+    `only on their yes: create_activity in project ${projectId}, under the story or requirement in progress, assigned to the person you act for ` +
+    "(omitting assigneePersonId already assigns it to them), without listOnHome unless they ask. " +
     "The package is the parent item's; when it has none, the person picks one, and \"No planificado\" is the fallback. " +
     "Load only a number the programmer gave or confirmed: update_time on the day's record, or log_time when the day has none.";
 }

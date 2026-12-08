@@ -54,7 +54,7 @@ Person hours are asked once, at the commit that closes the task.
 
    Agent hours are shown as data. They come from the capture, so never ask about them and never try to change them.
 
-   **No task for the work?** Propose in that same message the task to create, with its title and package, and create it only on the person's yes: `create_activity` in the repository's factory project, under the story or requirement in progress, without assignee, so it never lands in anyone's own to-do list. The package is the parent item's; when it has none, the person picks one, and "No planificado" is the fallback. Time the capture left without a task goes to that task with `classify_time`, with the person's agreement, before you propose the hours.
+   **No task for the work?** Propose in that same message the task to create, with its title and package, and create it only on the person's yes: `create_activity` in the repository's factory project, under the story or requirement in progress, assigned to the person you act for, who is executing the work. In factory's `create_activity`, omitting `assigneePersonId` already makes that person the assignee. It stays out of their Inicio unless they ask for it there (no `listOnHome`). The package is the parent item's; when it has none, the person picks one, and "No planificado" is the fallback. Time the capture left without a task goes to that task with `classify_time`, with the person's agreement, before you propose the hours.
 4. **Load what the person answered.**
    - A record exists for that task and day: `update_time` with its `recordId` and the hours.
    - No record: `log_time` with `activityId`, `workDate`, the hours and a one-sentence plain description of what was done.
