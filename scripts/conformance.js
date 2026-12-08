@@ -12,7 +12,15 @@ const { readFileSync, existsSync } = require("node:fs");
 const { resolve } = require("../hooks/lib/standards");
 const { problems, deprecations, TWO_MODELS } = require("../hooks/lib/shape");
 const { LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("../hooks/lib/standards");
-const { personWithoutAction } = require("../hooks/lib/estimation");
+const { personWithoutAction, ratios, repeatedRatio } = require("../hooks/lib/estimation");
+
+// A repeated AI-to-without-AI ratio, said in a line that names the rule.
+function ratioNotice({ ratio, count, of }) {
+  return (
+    `${count} of ${of} milestones carry Est. agentic: AI at ${ratio} of Est. without AI. Estimate the AI figure ` +
+    "on its own, from what the agent reads, writes and runs (planning skill, section 4). This does not block."
+  );
+}
 const { missingGuides } = require("../hooks/lib/human-test");
 
 // The project's own planning principles: a section of its requirements README
@@ -66,7 +74,9 @@ const TWO_MODELS_NOTE =
   "Est. agentic: AI for the agents' time (0 when the milestone has no agent work) and Est. agentic: person for the " +
   "person's time in that model, which is reviewing the agents' work plus what only a person can do, such as a " +
   "meeting. Human review has no row of its own and never adds to the figure without AI. Every figure is reasoned " +
-  "from what the task implies: a row with person time says in its Notes what the person concretely does and its " +
+  "from what the task implies: each row counts in its Notes the units it changes (queries, files, routes, screens, " +
+  "tables) and the figure without AI comes from those units; the AI figure comes from what the agent reads, writes " +
+  "and runs, estimated on its own; the plan ends with everything working and tested in local; a row with person time says in its Notes what the person concretely does and its " +
   "minutes, setup counts once per validation session, and the requirement's person minutes round up to the next 5. " +
   "Actual hours are the person's; Actual AI hours come from a capture, or \"—\" when none measured them. " +
   "The **Total** row sums every hours column, so the totals read per model.";
@@ -99,6 +109,8 @@ function main(argv) {
     return 2;
   }
   let failed = 0;
+  const planRatios = [];
+  let checkedItems = 0;
   for (const target of targets) {
     const std = resolve(target);
     if (!std) {
@@ -125,8 +137,15 @@ function main(argv) {
       );
     }
     for (const gap of missingGuides(text)) console.log(`  · notice: ${gap} (planning skill, section 4). This does not block.`);
+    const rows = ratios(text);
+    planRatios.push(...rows);
+    checkedItems++;
+    const same = repeatedRatio(rows);
+    if (same) console.log(`  · notice: ${ratioNotice(same)}`);
     if (found.length) failed++;
   }
+  const plan = checkedItems > 1 ? repeatedRatio(planRatios) : null;
+  if (plan) console.log(`plan (${checkedItems} work items): notice: ${ratioNotice(plan)}`);
   return failed ? 1 : 0;
 }
 

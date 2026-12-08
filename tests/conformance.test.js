@@ -175,3 +175,29 @@ test('human test: --check notices manual rows without a guide; task-closure asks
   assert.match(closure, /never reported as closed/);
   assert.match(fs.readFileSync(path.join(root, 'skills/execution/SKILL.md'), 'utf8'), /The human test closes the loop/);
 });
+
+test('repeated ratio: --check notices an AI figure derived from the figure without AI, per work item and per plan, and never blocks', t => {
+  const dir = fixture(t);
+  const head = '# 001 — x\n\n- **Status:** Draft\n\n## Context\n\nx\n\n## Estimation\n\n' +
+    '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n' +
+    '|---|---|---|---|---|---|---|---|---|\n';
+  const table = rows => head + rows.map(([m, est, ai]) => `| ${m} | ${est} | ${ai} | 0 | | | | | 3 files; covered by the unit tests |\n`).join('') +
+    '| **Total** | | | | — | — | | | |\n';
+  const check = (...files) => spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), '--check', ...files], { encoding: 'utf8' });
+  const derived = put(dir, 'docs/requirements/p/001-x.md', table([['A', 5, 1], ['B', 10, 2], ['C', 2.5, 0.5], ['D', 4, 1.5], ['E', 3, 0.6]]));
+  const out = check(derived);
+  assert.match(out.stdout, /notice: 4 of 5 milestones carry Est\. agentic: AI at 0\.2 of Est\. without AI/);
+  const reasoned = put(dir, 'docs/requirements/p/002-x.md', table([['A', 5, 0.4], ['B', 10, 2], ['C', 2.5, 0.9], ['D', 4, 1.5], ['E', 3, 0.6]]));
+  const quiet = check(reasoned);
+  assert.doesNotMatch(quiet.stdout, /notice:/);
+  assert.equal(out.status, quiet.status, 'the notice does not change the exit code');
+  // Each item alone has too few rows to tell; together the plan repeats the ratio.
+  const one = put(dir, 'docs/requirements/p/003-x.md', table([['A', 4, 1], ['B', 8, 2], ['C', 3, 1.2]]));
+  const two = put(dir, 'docs/requirements/p/004-x.md', table([['D', 2, 0.5], ['E', 6, 1.5], ['F', 5, 0.7]]));
+  const plan = check(one, two);
+  assert.match(plan.stdout, /plan \(2 work items\): notice: 4 of 6 milestones carry Est\. agentic: AI at 0\.25/);
+  assert.doesNotMatch(check(one).stdout, /notice:/);
+  const skill = fs.readFileSync(path.join(root, 'skills/planning/SKILL.md'), 'utf8');
+  for (const rule of ['Estimate from the inventory', 'AI time is estimated on its own', 'Calibrate with what was recorded',
+    'A critical review comes before delivery', 'The plan ends in local']) assert.match(skill, new RegExp(rule));
+});

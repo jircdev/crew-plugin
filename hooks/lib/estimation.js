@@ -100,4 +100,39 @@ function personWithoutAction(content) {
     .map((r) => r.milestone.trim());
 }
 
-module.exports = { estimationTable, hours, layout, personWithoutAction, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS };
+// The AI-to-without-AI ratio of each milestone that carries both figures,
+// rounded to two decimals ("0.2" for 1 h of AI on 5 h without AI).
+function ratios(content) {
+  const table = estimationTable(content);
+  if (!table || !table.twoModels) return [];
+  return table.rows
+    .filter((r) => !r.total)
+    .map((r) => ({ milestone: r.milestone.trim(), est: hours(r.est), ai: hours(r.estAi) }))
+    .filter((r) => r.est > 0 && r.ai > 0)
+    .map((r) => ({ milestone: r.milestone, ratio: Math.round((r.ai / r.est) * 100) / 100 }));
+}
+
+// When the same rounded ratio holds in more than half of the rows (and at
+// least four rows carry both figures), the AI figure was most likely derived
+// from the figure without AI instead of estimated from what the agent does.
+// Returns { ratio, count, of } or null. Read by `conformance.js --check`,
+// per work item and across the whole set it checks; it never blocks.
+const RATIO_MIN_ROWS = 4;
+function repeatedRatio(rows) {
+  if (rows.length < RATIO_MIN_ROWS) return null;
+  const counts = new Map();
+  for (const r of rows) counts.set(r.ratio, (counts.get(r.ratio) || 0) + 1);
+  const [ratio, count] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+  return count * 2 > rows.length ? { ratio, count, of: rows.length } : null;
+}
+
+module.exports = {
+  estimationTable,
+  hours,
+  layout,
+  personWithoutAction,
+  ratios,
+  repeatedRatio,
+  LEGACY_COLUMNS,
+  SINGLE_MODEL_COLUMNS,
+};
