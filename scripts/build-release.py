@@ -34,9 +34,10 @@ def archive(source, target):
 def build(destination):
     claude = json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding='utf-8'))
     codex = json.loads((ROOT/'.codex-plugin/plugin.json').read_text(encoding='utf-8'))
+    antigravity = json.loads((ROOT/'.antigravity-plugin/plugin.json').read_text(encoding='utf-8'))
     marketplace = json.loads((ROOT/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
     version = claude['version']
-    assert codex['version'] == marketplace['plugins'][0]['version'] == version
+    assert codex['version'] == antigravity['version'] == marketplace['plugins'][0]['version'] == version
     assert f'## [{version}]' in (ROOT/'CHANGELOG.md').read_text(encoding='utf-8')
     if destination.exists():
         raise ValueError('Release destination must not exist; choose a new directory')

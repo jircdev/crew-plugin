@@ -3,12 +3,14 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { sync } = require('./sync-codex');
+const { sync: syncAntigravity } = require('./sync-antigravity');
 const root = path.resolve(__dirname, '..');
-const entries = ['.claude-plugin', '.codex-plugin', 'agents', 'commands', 'skills',
+const entries = ['.claude-plugin', '.codex-plugin', '.antigravity-plugin', 'hooks.json', 'agents', 'commands', 'skills',
   'standards', 'templates', 'hooks', 'scripts', 'integrations', 'docs', 'evals',
   'migrations.json', 'README.md', 'CHANGELOG.md', 'LICENSE'];
 function build(destination) {
   sync(true);
+  syncAntigravity(true);
   const target = path.resolve(destination);
   if (fs.existsSync(target)) throw new Error('Package destination must not exist; choose a new directory');
   fs.mkdirSync(target, { recursive: true });

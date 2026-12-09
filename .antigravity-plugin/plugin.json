@@ -1,0 +1,11 @@
+{
+  "name": "crew",
+  "displayName": "Crew",
+  "version": "1.9.0",
+  "description": "Shared Crew roles, crafts, guards and Factory capture for Claude Code, Codex and Antigravity.",
+  "author": {
+    "name": "Julio",
+    "email": "julio@beyondjs.com"
+  },
+  "homepage": "https://github.com/jircdev/crew-plugin"
+}

@@ -101,6 +101,26 @@ catalog, which has a different schema. As an alternative not verified on 0.130,
 `$plugin-creator` can register the source plugin in a personal marketplace while
 preserving its files.
 
+## Install in Antigravity
+
+Antigravity loads native plugins directly from `~/.gemini/config/plugins/<name>/`
+(or `.agents/plugins/` inside a workspace) when `.antigravity-plugin/plugin.json`
+and root `hooks.json` are present.
+
+1. **Install the plugin.** Build or copy the portable package (`node scripts/package-plugin.js <target>`,
+   or clone the repository) into `~/.gemini/config/plugins/crew/`. Antigravity automatically
+   discovers skills under `skills/`, specialist roles under `agents/`, and lifecycle hooks
+   from root `hooks.json`.
+2. **Connect Factory's MCP.** Run `node scripts/factory-login.js login` to store the personal
+   token in `~/.crew/factory-token` (never printed), then register Factory's Streamable HTTP
+   endpoint in `~/.gemini/config/mcp_config.json` with its `Authorization: Bearer <token>`
+   header. Never paste the token into chat.
+3. **Hooks and activity capture.** Root `hooks.json` delegates to `hooks/antigravity-hook.js`,
+   translating Antigravity's native camelCase events (`SessionStart`, `PreInvocation`,
+   `PreToolUse`, `PostToolUse`, `Stop`) into Crew's canonical guards and Factory activity
+   capture (`hooks/capture-activity.js`) without duplicating policy. `PreInvocation` emits a
+   human prompt turn only on `invocationNum === 1` so multi-tool loops do not distort intervals.
+
 ## Configure and activate a project
 
 Open the consumer repository and select `crew:crew` if you need to scaffold
