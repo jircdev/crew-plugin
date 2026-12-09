@@ -102,6 +102,27 @@ generado, que tiene otro esquema. Como alternativa no verificada en 0.130,
 `$plugin-creator` puede registrar el plugin fuente en un catálogo personal,
 preservando sus archivos.
 
+## Instalar en Antigravity
+
+Antigravity carga plugins nativos directamente desde `~/.gemini/config/plugins/<nombre>/`
+(o desde `.agents/plugins/` en un repositorio) cuando encuentra `.antigravity-plugin/plugin.json`
+y `hooks.json` en la raíz del plugin.
+
+1. **Instalar el plugin.** Empaqueta o copia el plugin (`node scripts/package-plugin.js <destino>`,
+   o clona el repositorio) dentro de `~/.gemini/config/plugins/crew/`. Antigravity descubre
+   automáticamente las skills bajo `skills/`, los subagentes bajo `agents/` y los hooks
+   declarados en `hooks.json` de la raíz.
+2. **Conectar el MCP de Factory.** Ejecuta `node scripts/factory-login.js login` para obtener
+   el token personal (se guarda en `~/.crew/factory-token` sin imprimirse) y registra el
+   servidor Streamable HTTP de Factory en `~/.gemini/config/mcp_config.json` con su
+   encabezado `Authorization: Bearer <token>`. Nunca pegues el token en el chat.
+3. **Hooks y captura automática.** `hooks.json` delega en `hooks/antigravity-hook.js`, que
+   traduce los eventos nativos de Antigravity (`SessionStart`, `PreInvocation`, `PreToolUse`,
+   `PostToolUse` y `Stop`) a los mismos guards canónicos y a la captura de actividad de Factory
+   (`hooks/capture-activity.js`) sin duplicar reglas. `PreInvocation` solo registra un turno
+   humano cuando `invocationNum === 1` para no distorsionar los intervalos entre llamadas de
+   herramientas.
+
 ## Configurar y activar un proyecto
 
 Abre el repositorio consumidor y selecciona la skill `crew:crew` si necesitas

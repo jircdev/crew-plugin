@@ -29,7 +29,8 @@ try { event = JSON.parse(readFileSync(0, "utf8").replace(/^\uFEFF/, "")); } catc
 try {
   process.stdout.write(readFileSync(join(root, "standards", "session-context.md"), "utf8"));
   if (process.env.PLUGIN_ROOT) {
-    process.stdout.write(`\n\nCrew plugin root: ${root}\n` + readFileSync(join(root, "integrations", "codex", "README.md"), "utf8"));
+    const adapter = process.env.CREW_HOST === "antigravity" ? "antigravity" : "codex";
+    process.stdout.write(`\n\nCrew plugin root: ${root}\n` + readFileSync(join(root, "integrations", adapter, "README.md"), "utf8"));
   }
 } catch {
   // A missing baseline must never break the session.
