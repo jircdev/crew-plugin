@@ -27,7 +27,10 @@ const KINDS = { requirement: "requirements", story: "stories" };
 // template.
 const SHARED_TABLES = ["Estimation", "Verification|Verificación"];
 const TOTAL_ROW = /^\**\s*totals?\s*\**$/i;
-// Estimation shapes of earlier versions, accepted until 1.10.0. Kept here because lib/estimation reads this module.
+// Estimation shapes of earlier versions, retired in 1.10.0. A new or edited
+// work item on them no longer conforms and no longer closes; the readers
+// (lib/estimation, metrics, the factory sync) still read them, so the history
+// of closed items keeps its figures.
 //   · LEGACY_COLUMNS: before the AI estimate.
 //   · SINGLE_MODEL_COLUMNS: one person figure and one AI figure, with human
 //     review as its own row (1.8 and earlier). The current table carries the
@@ -130,6 +133,13 @@ function deviations(root) {
 }
 
 const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+const sameColumns = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((c, i) => same(c, b[i]));
+// The retired shape a column list matches: "legacy", "single-model" or null.
+function retiredShape(columns) {
+  if (sameColumns(columns, LEGACY_COLUMNS)) return "legacy";
+  if (sameColumns(columns, SINGLE_MODEL_COLUMNS)) return "single-model";
+  return null;
+}
 
 // Effective standard for `path`, or null when the path is not a work item or
 // no template can be read at all.
@@ -155,11 +165,17 @@ function resolve(path, pluginRoot) {
     total: base.total || !!canonical.total,
     deviations: [],
     invalid: [],
-    // Estimation shapes that stand for one another while the earlier tables
-    // are accepted (lib/estimation): the current crew columns, the single-model
-    // ones and the pre-AI ones.
-    estimationShapes: [canonical.tables.Estimation, SINGLE_MODEL_COLUMNS, LEGACY_COLUMNS].filter(Boolean),
+    // The Estimation columns of the project's own template when they are a
+    // retired crew shape. Those columns are crew's, never the project's own
+    // decision, so the current crew columns replace them and conformance asks
+    // for the template to be updated.
+    retiredTemplate: null,
   };
+  const ownEstimation = Object.keys(std.tables).find((n) => /^estimation$/i.test(n));
+  if (ownEstimation && retiredShape(std.tables[ownEstimation]) && canonical.tables.Estimation) {
+    std.retiredTemplate = std.tables[ownEstimation];
+    std.tables[ownEstimation] = canonical.tables.Estimation;
+  }
   for (const alt of SHARED_TABLES) {
     const known = Object.keys(std.tables).some((n) => new RegExp(`^(${alt})$`, "i").test(n));
     const src = Object.keys(canonical.tables).find((n) => new RegExp(`^(${alt})$`, "i").test(n));
@@ -186,4 +202,4 @@ function resolve(path, pluginRoot) {
   return std;
 }
 
-module.exports = { resolve, kindOfPath, parseTemplate, sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS, same };
+module.exports = { resolve, kindOfPath, parseTemplate, sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS, retiredShape, same };

@@ -147,6 +147,13 @@
       "title": "Estimates in two models; headings state the conclusion",
       "summary": "The estimation table shows each milestone in two models: Est. without AI, and the agentic model as Est. agentic: AI plus Est. agentic: person. Human review has no row of its own: its hours go in the agentic person column of the task it reviews. Tables on Est. hours | Est. AI hours, and the ones without AI columns, keep conforming and closing until 1.10.0; conformance.js --check prints the new columns. In documents that report, propose or decide, each heading states the conclusion of its section; template headings and reference docs keep topic labels. Factory still takes two figures per milestone: the person hours of the agentic model stay in the file.",
       "doc": "CHANGELOG.md"
+    },
+    {
+      "version": "1.10.0",
+      "required": true,
+      "title": "The earlier estimation tables are retired",
+      "summary": "The single-model table (Est. hours | Est. AI hours with a Human review row) and the table without AI columns no longer conform and no longer close. Act on what is still open: an open work item on one of them moves its table to Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes before it closes (Est. hours becomes Est. without AI, Est. AI hours becomes Est. agentic: AI, and the Human review hours go to Est. agentic: person of the tasks they review), and a project template on one of them is updated to the same columns. Items already written on them stay editable, and closed items keep their figures in /crew:metrics and in factory. In factory mode the closing gate asks for the factory link, so closing is unaffected there. Person estimates are reasoned from what the person does, AI estimates on their own, the human test is a guide asked for before closing, a task created at closing goes to whoever executes it, and factory's cost centers are named as factory names them.",
+      "doc": "CHANGELOG.md"
     }
   ]
 }

@@ -25,6 +25,7 @@ const { factoryMode } = require("./lib/factory");
 const { factoryLinked } = require("./lib/activity-rules");
 const { factorySkipped } = require("./lib/factory-skip");
 const { estimationTable } = require("./lib/estimation");
+const { retiredShape } = require("./lib/standards");
 
 function deny(reason) {
   process.stdout.write(
@@ -68,10 +69,20 @@ function tableRows(content, heading) {
 // it is not one. A table with the AI columns fills them too: "—" in Actual AI
 // hours is an answer (no capture measured it), an empty cell is not. A table
 // on the two models also fills the person hours of the agentic model. The
-// earlier tables (single model, or no AI columns) are judged as before.
+// earlier tables (single model, or no AI columns) were retired in 1.10.0: a
+// work item closes only on the two models.
 function estimationIncomplete(content) {
   const table = estimationTable(content);
   if (table === null) return "no Estimation section found";
+  const retired = retiredShape(table.columns);
+  if (retired) {
+    return retired === "single-model"
+      ? "the estimation table is the single-model table of 1.8, retired in 1.10.0 (Est. hours becomes Est. without AI, " +
+          "Est. AI hours becomes Est. agentic: AI, and the Human review row goes away, its hours moving to Est. agentic: person " +
+          "of the task they review)"
+      : "the estimation table has no AI columns, a shape retired in 1.10.0 (Est. hours becomes Est. without AI, and each " +
+          "milestone gains Est. agentic: AI, Est. agentic: person and Actual AI hours)";
+  }
   const milestones = table.rows.filter((r) => !r.total);
   const totals = table.rows.filter((r) => r.total);
   if (milestones.length === 0) return "the estimation table has no milestone rows";
@@ -173,8 +184,7 @@ try {
       `Cannot close this work item: ${problem}. Complete the estimation table ` +
         `(Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | ` +
         `Finished | Actual hours | Actual AI hours, closed by a **Total** row) with real ` +
-        `timezone-stamped timestamps before setting Status to Closed (crew standard). A table ` +
-        `on the earlier columns (Est. hours | Est. AI hours, or without AI columns) is still accepted.`,
+        `timezone-stamped timestamps before setting Status to Closed (crew standard).`,
     );
   }
 

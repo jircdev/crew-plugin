@@ -13,8 +13,10 @@
 // estimate: `est` is the work done without AI, `estAi` and `estPerson` are the
 // agentic model (the agents' time, and the person's time reviewing it plus
 // what only a person can do). The single-model one (Est. hours | Est. AI
-// hours, human review as its own row) and the pre-AI one are accepted until
-// 1.10.0 (see CHANGELOG); in both, `est` is the person figure.
+// hours, human review as its own row) and the pre-AI one were retired in
+// 1.10.0 for new work (see CHANGELOG) and are still read here, so closed items
+// keep their figures in metrics and in factory; in both, `est` is the person
+// figure.
 const { sections, firstTable, TOTAL_ROW, LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("./standards");
 
 const AI = /\b(ai|ia)\b/i;

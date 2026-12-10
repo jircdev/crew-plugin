@@ -63,7 +63,10 @@ test('shape guard: a declared deviation is not reported; README indexes are not 
   const dir = fixture(t, { mode: 'team', quality: 'enforce' });
   put(dir, 'docs/DEVIATIONS.md', '<!-- crew:standard\nrequirement omit section Verification   # verified in the release checklist\n-->\n');
   const ok = fs.readFileSync(path.join(root, 'docs/requirements/ecc-adoption/002-catalog-integrity.md'), 'utf8')
-    .replace(/## Verification[\s\S]*?## Changes/, '## Changes');
+    .replace(/## Verification[\s\S]*?## Changes/, '## Changes')
+    // A delivered item of this repository, on the table retired in 1.10.0: a new item copies its body on the current columns.
+    .replace(/\| Milestone \| Est\. hours \| Started \| Finished \| Actual hours \| Notes \|\r?\n\|[-|]+\|/,
+      '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|---|');
   assert.equal(run('hooks/guard-shape.js', write(dir, 'docs/requirements/p/002-x.md', ok)), null);
   assert.equal(run('hooks/guard-shape.js', write(dir, 'docs/requirements/p/README.md', twoColumn)), null);
 });

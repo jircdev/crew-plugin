@@ -6,7 +6,7 @@ const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 const { estimationTable } = require('../hooks/lib/estimation');
 const { resolve } = require('../hooks/lib/standards');
-const { problems, deprecations } = require('../hooks/lib/shape');
+const { problems } = require('../hooks/lib/shape');
 const { state } = require('../hooks/lib/work-state');
 const root = path.resolve(__dirname, '..');
 
@@ -34,7 +34,7 @@ const write = (dir, rel, content) => ({ cwd: dir, tool_name: 'Write', tool_input
 
 const CURRENT = '| Milestone | Est. hours | Est. AI hours | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|\n';
 // The two models: without AI, and agentic (AI plus person). CURRENT above is the
-// single-model table of 1.8, still accepted.
+// single-model table of 1.8, retired in 1.10.0 and still read for history.
 const TWO = '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|---|\n';
 const LEGACY = '| Milestone | Est. hours | Started | Finished | Actual hours | Notes |\n|---|---|---|---|---|---|\n';
 const S = '2000-01-01 00:00 Z', F = '2000-01-01 01:00 Z';
@@ -53,23 +53,22 @@ test('reader: the current and the legacy table, both by column name', () => {
   assert.deepEqual([spanish.rows[0].est, spanish.rows[0].estAi, spanish.rows[0].started, spanish.rows[0].actual, spanish.rows[0].actualAi], ['2', '1', 'x', '3', '0.5']);
 });
 
-test('closure gate: the AI columns must be answered once the table carries them', t => {
+test('closure gate: the tables retired in 1.10.0 no longer close, and say how to move', t => {
   const dir = fixture(t, { mode: 'team' });
   const close = (content) => hook('guard-estimation.js', write(dir, 'docs/requirements/p/001-x.md', content));
   const review = `| Human review | 1 | 0 | ${S} | ${F} | 0.5 | — | |\n`;
-  assert.equal(close(closedCurrent(`| Build | 4 | 0.5 | ${S} | ${F} | 1 | 0.4 | |\n${review}| **Total** | 5 | 0.5 | — | — | 1.5 | 0.4 | |\n`)), null,
-    'a complete table closes; "—" answers Actual AI hours');
-  assert.match(close(closedCurrent(`| Build | 4 | | ${S} | ${F} | 1 | 0.4 | |\n| **Total** | 4 | 0 | — | — | 1 | 0.4 | |\n`)).permissionDecisionReason,
-    /"Build" is missing Est\. AI hours or Actual AI hours/);
-  assert.match(close(closedCurrent(`| Build | 4 | 0.5 | ${S} | ${F} | 1 | 0.4 | |\n| **Total** | 4 | | — | — | 1 | 0.4 | |\n`)).permissionDecisionReason,
-    /Total\*\* row is missing estimated or actual AI hours/);
+  assert.match(close(closedCurrent(`| Build | 4 | 0.5 | ${S} | ${F} | 1 | 0.4 | |\n${review}| **Total** | 5 | 0.5 | — | — | 1.5 | 0.4 | |\n`)).permissionDecisionReason,
+    /single-model table of 1\.8, retired in 1\.10\.0.*Human review row goes away/);
+  assert.doesNotMatch(close(closedCurrent(`| Build | 4 | 0.5 | ${S} | ${F} | 1 | 0.4 | |\n| **Total** | 4 | 0.5 | — | — | 1 | 0.4 | |\n`)).permissionDecisionReason,
+    /still accepted/);
 });
 
-test('closure gate: a legacy table still closes, with or without "AI est." in Notes', t => {
+test('closure gate: a table without AI columns no longer closes, with or without "AI est." in Notes', t => {
   const dir = fixture(t, { mode: 'team' });
   for (const notes of ['', 'AI est. 0.5 h']) {
     const content = item('Closed', LEGACY + `| Build | 4 | ${S} | ${F} | 1 | ${notes} |\n| **Total** | 4 | — | — | 1 | |\n`);
-    assert.equal(hook('guard-estimation.js', write(dir, 'docs/requirements/p/001-x.md', content)), null);
+    assert.match(hook('guard-estimation.js', write(dir, 'docs/requirements/p/001-x.md', content)).permissionDecisionReason,
+      /no AI columns, a shape retired in 1\.10\.0/);
   }
 });
 
@@ -89,25 +88,29 @@ test('timestamps guard reads the current table by name; AI hours may exceed the 
   assert.equal(hook('guard-timestamps.js', write(dir, 'docs/stories/f/002-y.md', planned)), null, 'the Total row is not a milestone');
 });
 
-test('shape: legacy and current estimation tables stand for one another during the window', t => {
+test('shape: a retired table deviates with its move; a project template on a retired shape gives way to the current columns', t => {
   const dir = fixture(t, {});
   const target = path.join(dir, 'docs/requirements/p/001-x.md');
   const crew = resolve(target, root);
   const legacyItem = item('Draft', LEGACY + '| A | 1 | | | | |\n| **Total** | 1 | — | — | | |\n');
-  assert.ok(!problems(legacyItem, crew).some((p) => /table "Estimation"/.test(p)), 'legacy item conforms to the crew template');
-  assert.match(deprecations(legacyItem, crew)[0], /no AI columns \(earlier shape, accepted until 1\.10\.0\).*Est\. without AI \| Est\. agentic: AI \| Est\. agentic: person/);
+  assert.ok(problems(legacyItem, crew).some((p) => /table "Estimation" has columns Milestone \| Est\. hours \| Started.*without AI columns, retired in 1\.10\.0/.test(p)));
   const tpl = fs.readFileSync(path.join(root, 'templates/docs/requirements/README.md'), 'utf8')
     .replace(/\| Milestone \| Est\. without AI[^\n]*\n[^\n]*\n/, LEGACY);
   put(dir, 'docs/requirements/README.md', tpl);
   const own = resolve(target, root);
   assert.equal(own.source, 'project');
-  const currentItem = item('Draft', CURRENT + '| A | 1 | 0 | | | | | |\n| **Total** | 1 | 0 | — | — | | | |\n');
-  assert.ok(!problems(currentItem, own).some((p) => /table "Estimation"/.test(p)), 'current item conforms to a legacy project template');
+  assert.deepEqual(own.retiredTemplate, LEGACY.split('\n')[0].split('|').slice(1, -1).map((c) => c.trim()));
+  const two = item('Draft', TWO + '| A | 1 | 0 | 0 | | | | | |\n| **Total** | 1 | 0 | 0 | — | — | | | |\n');
+  assert.ok(!problems(two, own).some((p) => /table "Estimation"/.test(p)), 'a two-model item conforms to a project whose template is on a retired shape');
+  assert.ok(problems(legacyItem, own).some((p) => /retired in 1\.10\.0/.test(p)), 'and an item on the retired shape deviates there too');
   const other = item('Draft', '| Hito | Horas |\n|---|---|\n| A | 1 |\n| **Total** | 1 |\n');
   assert.ok(problems(other, own).some((p) => /table "Estimation" has columns Hito \| Horas/), 'any other shape still deviates');
+  // A column set the project declared as a deviation, with its rationale, stays the project's decision.
+  put(dir, 'docs/DEVIATIONS.md', '<!-- crew:standard\nrequirement columns Estimation Milestone | Est. hours | Started | Finished | Actual hours | Notes   # client contract reports one figure\n-->\n');
+  assert.ok(!problems(legacyItem, resolve(target, root)).some((p) => /table "Estimation"/.test(p)));
 });
 
-test('conformance: prints the dual-estimate rule and flags legacy tables as deprecated', t => {
+test('conformance: prints the dual-estimate rule and reports a retired table as a deviation', t => {
   const dir = fixture(t);
   const file = put(dir, 'docs/requirements/p/001-x.md', item('Draft', LEGACY + '| A | 1 | | | | |\n| **Total** | 1 | — | — | | |\n'));
   const run = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), ...args], { encoding: 'utf8', windowsHide: true });
@@ -116,8 +119,8 @@ test('conformance: prints the dual-estimate rule and flags legacy tables as depr
   assert.match(described, /Every milestone is estimated in two models/);
   assert.match(described, /Human review has no row of its own and never adds to the figure without AI/);
   const checked = run('--check', file).stdout;
-  assert.doesNotMatch(checked, /table "Estimation"/);
-  assert.match(checked, /· deprecated: the estimation table has no AI columns/);
+  assert.match(checked, /table "Estimation" has columns Milestone \| Est\. hours.*retired in 1\.10\.0/);
+  assert.doesNotMatch(checked, /deprecated/);
 });
 
 test('metrics: AI estimate deviation is reported only where the table carries both AI figures', t => {
@@ -164,29 +167,36 @@ test('closure gate: a two-model table answers the three estimates, in every mile
     /Total\*\* row is missing the person hours of the agentic model/);
 });
 
-test('shape: the single-model table of 1.8 still conforms, with a notice that shows the two-model columns', t => {
+test('shape: the single-model table of 1.8 deviates with its move; a template on it gets a notice to update', t => {
   const dir = fixture(t, {});
   const target = path.join(dir, 'docs/requirements/p/001-x.md');
   const crew = resolve(target, root);
   const single = item('Draft', CURRENT + '| A | 4 | 1 | | | | | |\n| Human review | 1 | 0 | | | | | |\n| **Total** | 5 | 1 | — | — | | | |\n');
-  assert.ok(!problems(single, crew).some((p) => /table "Estimation"/.test(p)), 'a 1.8 item conforms to the crew template');
-  assert.match(deprecations(single, crew)[0], /accepted until 1\.10\.0.*Est\. without AI \| Est\. agentic: AI \| Est\. agentic: person.*Human review row goes away/);
+  assert.ok(problems(single, crew).some((p) => /single-model table of 1\.8, retired in 1\.10\.0.*Human review row goes away/.test(p)));
   const two = item('Draft', TWO + '| A | 4 | 1 | 1 | | | | | |\n| **Total** | 4 | 1 | 1 | — | — | | | |\n');
   assert.ok(!problems(two, crew).some((p) => /table "Estimation"/.test(p)));
-  assert.deepEqual(deprecations(two, crew), []);
-  // A project whose template still carries the 1.8 columns accepts the new table, and conformance says which to write.
   const tpl = fs.readFileSync(path.join(root, 'templates/docs/requirements/README.md'), 'utf8')
     .replace(/\| Milestone \| Est\. without AI[^\n]*\n[^\n]*\n/, CURRENT);
   put(dir, 'docs/requirements/README.md', tpl);
   const own = resolve(target, root);
   assert.equal(own.source, 'project');
   assert.ok(!problems(two, own).some((p) => /table "Estimation"/.test(p)), 'a two-model item conforms to a 1.8 project template');
-  const file = put(dir, 'docs/requirements/p/001-x.md', single);
+  const file = put(dir, 'docs/requirements/p/001-x.md', two);
   const run = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), ...args], { encoding: 'utf8', windowsHide: true });
-  assert.match(run(file).stdout, /Notice: this Estimation table carries one person figure with human review as its own row\. Earlier shape, accepted until 1\.10\.0.*Est\. agentic: person/);
-  const checked = run('--check', file).stdout;
-  assert.doesNotMatch(checked, /table "Estimation"/);
-  assert.match(checked, /· deprecated: the estimation table carries one person figure/);
+  assert.match(run(file).stdout, /Notice: the Estimation table of this project's template .* carries one person figure with human review as its own row, a crew shape retired in 1\.10\.0.*update the template/);
+  assert.match(run('--check', file).stdout, /· notice: the Estimation table of this project's template/);
+});
+
+test('shape guard: an item already on a retired table stays editable; a new one is held to the current columns', t => {
+  const dir = fixture(t, { mode: 'team', quality: 'enforce' });
+  const rel = 'docs/requirements/p/001-old.md';
+  const tpl = fs.readFileSync(path.join(root, 'templates/docs/requirements/README.md'), 'utf8');
+  const body = (table) => tpl.match(/```markdown\r?\n([\s\S]*?)\r?\n```/)[1]
+    .replace(/\| Milestone \| Est\. without AI[^\n]*\n[^\n]*\n/, table);
+  const target = put(dir, rel, body(CURRENT));
+  const edit = { cwd: dir, tool_name: 'Edit', tool_input: { file_path: target, old_string: '## Estimation', new_string: '## Estimation\n\nRe-planned on 2026-12-10.\n' } };
+  assert.equal(hook('guard-shape.js', edit), null, 'editing an older item adds no new deviation');
+  assert.match(hook('guard-shape.js', write(dir, 'docs/requirements/p/002-new.md', body(CURRENT))).permissionDecisionReason, /retired in 1\.10\.0/);
 });
 
 test('metrics: on a two-model table the actual is contrasted with the agentic person hours, and the figure without AI is shown apart', t => {

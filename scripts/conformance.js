@@ -10,8 +10,8 @@
 const { resolve: resolvePath } = require("node:path");
 const { readFileSync, existsSync } = require("node:fs");
 const { resolve } = require("../hooks/lib/standards");
-const { problems, deprecations, TWO_MODELS } = require("../hooks/lib/shape");
-const { LEGACY_COLUMNS, SINGLE_MODEL_COLUMNS } = require("../hooks/lib/standards");
+const { problems, TWO_MODELS } = require("../hooks/lib/shape");
+const { retiredShape } = require("../hooks/lib/standards");
 const { personWithoutAction, ratios, repeatedRatio } = require("../hooks/lib/estimation");
 
 // A repeated AI-to-without-AI ratio, said in a line that names the rule.
@@ -82,21 +82,16 @@ const TWO_MODELS_NOTE =
   "The **Total** row sums every hours column, so the totals read per model.";
 
 function estimationNotes(std) {
-  const cols = std.tables.Estimation || Object.entries(std.optionalTables).find(([n]) => /^estimation$/i.test(n))?.[1];
-  if (!cols) return [];
-  const same = (a, b) => a.length === b.length && a.every((c, i) => c.toLowerCase() === b[i].toLowerCase());
-  const earlier = same(cols, LEGACY_COLUMNS)
-    ? "predates the AI estimate"
-    : same(cols, SINGLE_MODEL_COLUMNS)
-      ? "carries one person figure with human review as its own row"
-      : null;
-  if (earlier) {
+  if (std.retiredTemplate) {
+    const shape = retiredShape(std.retiredTemplate) === "legacy" ? "has no AI columns" : "carries one person figure with human review as its own row";
     return [
-      `Notice: this Estimation table ${earlier}. Earlier shape, accepted until 1.10.0 (either shape conforms meanwhile). ` +
-        `Write new tables on the current columns: ${TWO_MODELS}.`,
+      `Notice: the Estimation table of this project's template (${std.template}) ${shape}, a crew shape retired in 1.10.0. ` +
+        `Work items are checked against the current columns, ${TWO_MODELS}; update the template to them.`,
       TWO_MODELS_NOTE,
     ];
   }
+  const cols = std.tables.Estimation || Object.entries(std.optionalTables).find(([n]) => /^estimation$/i.test(n))?.[1];
+  if (!cols) return [];
   if (!cols.some((c) => /ag[eé]nti/i.test(c))) return [];
   return [TWO_MODELS_NOTE];
 }
@@ -129,7 +124,7 @@ function main(argv) {
     const text = readFileSync(target, "utf8");
     const found = problems(text, std);
     console.log(found.length ? `${target}: does not conform\n  - ${found.join("\n  - ")}` : `${target}: conforms (${std.source} template)`);
-    for (const note of deprecations(text, std)) console.log(`  · deprecated: ${note}`);
+    if (std.retiredTemplate) console.log(`  · notice: ${estimationNotes(std)[0].replace(/^Notice: /, "")}`);
     for (const row of personWithoutAction(text)) {
       console.log(
         `  · notice: milestone "${row}" has person time and its Notes do not say what the person does and its ` +

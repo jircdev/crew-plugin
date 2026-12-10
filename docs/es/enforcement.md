@@ -42,7 +42,7 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). Dis
 
 **Causa.** Una fila de hito tiene vacía alguna de `Milestone`, `Est. without AI`, `Started`, `Finished` y `Actual hours`. Solo `Notes` puede quedar vacía. En una tabla de una versión anterior el mensaje nombra `Est. hours`.
 
-La tabla estándar tiene nueve columnas: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#tabla)). Una tabla con las columnas de una versión anterior (`Est. hours | Est. AI hours` con fila Human review, o las seis columnas sin IA) sigue cerrando hasta la 1.10.0.
+La tabla estándar tiene nueve columnas: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (ver [metrics.md](metrics.md#tabla)). Las columnas de versiones anteriores (`Est. hours | Est. AI hours` con fila Human review, y las seis columnas sin IA) se retiraron en la 1.10.0: un ítem con ellas cierra recién cuando su tabla pasa a las nueve columnas, y el rechazo dice cómo (ver [metrics.md](metrics.md#tabla)).
 
 **Solución.** Completá toda fila iniciada antes de poner `Status:` en `Closed`. Si un hito planificado nunca se ejecutó, borrá la fila o fusionala con otra — una fila vacía no es un registro válido. El sentido de la puerta es que el cierre certifica los números que van a consumir las [métricas](metrics.md).
 

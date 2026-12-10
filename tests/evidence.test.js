@@ -29,7 +29,7 @@ function verify(dir) {
   return newest.replace(/\.json$/, '').split('-').pop();
 }
 
-const TABLE = '## Estimation\n\n| Milestone | Est. hours | Started | Finished | Actual hours | Notes |\n|---|---|---|---|---|---|\n| A | 1 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | |\n| **Total** | 1 | — | — | 1 | |\n';
+const TABLE = '## Estimation\n\n| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|---|\n| A | 1 | 0.5 | 0.25 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | — | |\n| **Total** | 1 | 0.5 | 0.25 | — | — | 1 | — | |\n';
 
 function close(dir, rows, criteria = '') {
   const file = path.join(dir, 'docs/stories/f/001-x.md');

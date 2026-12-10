@@ -19,7 +19,7 @@ const bad = { kind: 'e2e', cmd: 'node -e "console.log(42); process.exit(3)"' };
 function closing(dir, status) {
   const file = path.join(dir, 'docs/requirements/p/001-x.md');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const body = s => `# 001\n\n- **Status:** ${s}\n\n## Estimation\n\n| Milestone | Est. hours | Started | Finished | Actual hours | Notes |\n|---|---|---|---|---|---|\n| A | 1 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | |\n| **Total** | 1 | — | — | 1 | |\n\n## Verification\n\n| Scenario | Level | Harness | Artifact | Status |\n|---|---|---|---|---|\n| s | unit | node | t.js | ${status} |\n`;
+  const body = s => `# 001\n\n- **Status:** ${s}\n\n## Estimation\n\n| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|---|\n| A | 1 | 0.5 | 0.25 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | — | |\n| **Total** | 1 | 0.5 | 0.25 | — | — | 1 | — | |\n\n## Verification\n\n| Scenario | Level | Harness | Artifact | Status |\n|---|---|---|---|---|\n| s | unit | node | t.js | ${status} |\n`;
   fs.writeFileSync(file, body('Delivered'));
   const run = spawnSync(process.execPath, [path.join(root, 'hooks/guard-estimation.js')], { encoding: 'utf8', windowsHide: true,
     input: JSON.stringify({ cwd: dir, tool_name: 'Write', tool_input: { file_path: file, content: body('Closed') } }) });

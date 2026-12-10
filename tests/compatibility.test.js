@@ -145,7 +145,7 @@ test('session uses payload cwd; Codex gets adapter and Claude retains baseline',
 
 test('valid closure and historical timestamps are allowed; config walks from nested cwd', t => {
   const dir = fixture(t, { mode: 'solo', metrics: true });
-  const content = '**Status:** Open\n## Estimation\n| Milestone | Est. hours | Started | Finished | Actual hours | Notes |\n|---|---|---|---|---|---|\n| A | 1 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | |\n| **Total** | 1 | | | 1 | |\n';
+  const content = '**Status:** Open\n## Estimation\n| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n|---|---|---|---|---|---|---|---|---|\n| A | 1 | 0.5 | 0.25 | 2000-01-01 00:00 Z | 2000-01-01 01:00 Z | 1 | — | |\n| **Total** | 1 | 0.5 | 0.25 | | | 1 | — | |\n';
   put(dir, 'docs/stories/valid.md', content);
   const nested = path.join(dir, 'docs');
   const input = patch(nested, '*** Update File: stories/valid.md\n@@\n-**Status:** Open\n+**Status:** Closed');

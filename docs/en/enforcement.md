@@ -42,7 +42,7 @@ Guard: [`../../hooks/guard-estimation.js`](../../hooks/guard-estimation.js). It 
 
 **Cause.** A milestone row has an empty cell among `Milestone`, `Est. without AI`, `Started`, `Finished` and `Actual hours`. Only `Notes` may be empty. On a table of an earlier version the message names `Est. hours`.
 
-The standard table has nine columns: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#table)). A table on the columns of an earlier version (`Est. hours | Est. AI hours` with a Human review row, or the six columns without AI) still closes until 1.10.0.
+The standard table has nine columns: `Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes` (see [metrics.md](metrics.md#table)). The columns of earlier versions (`Est. hours | Est. AI hours` with a Human review row, and the six columns without AI) were retired in 1.10.0: a work item on them closes only after its table moves to the nine columns, and the refusal says how (see [metrics.md](metrics.md#table)).
 
 **Fix.** Complete every started row before flipping `Status:` to `Closed`. If a planned milestone was never executed, remove the row or fold it into another — an empty row is not a valid record. The point of the gate is that closure certifies the numbers [metrics](metrics.md) will consume.
 
