@@ -118,7 +118,7 @@ When `crew.json` declares a `factory` block ([configuration.md](configuration.md
 | Own consumed (h) | Confirmed person time imputed to that activity itself. Factory does not add the children's hours here, so a requirement whose work lives in its stories shows little or none. |
 | Deviation | Shown on activities without children. For finished ones, consumed against the original estimate. For open ones, the current estimate against the original, which shows how far the plan has drifted so far. Positive means more hours than planned. |
 
-Below the tree comes the project summary: **quoted** hours (what the approved packages were quoted at), **consumed**, **pending** (current estimate of the open activities), and **forecast** (consumed + pending), with the forecast's deviation against the quoted figure.
+Below the tree comes the project summary: **quoted** hours (what the approved cost centers were quoted at), **consumed**, **pending** (current estimate of the open activities), and **forecast** (consumed + pending), with the forecast's deviation against the quoted figure.
 
 The period argument and `--csv` belong to the markdown report; in factory mode the report shows the live backlog. When this machine is not connected, or factory cannot answer (token rejected, missing permission, factory down), the report says so in one line and shows the local markdown report instead.
 

@@ -56,13 +56,13 @@ function instruction(sha, declared, projectId) {
     "If they say no, ask nothing more: intermediate commits never ask about hours. If they say yes, follow the task-closure skill: " +
     "when the work item has a ## Human test section, first show its setup, steps and expected result and wait for the person to confirm it or mark it pending; then " +
     "close the activity (factory MCP update_activity, action complete); read my_week with that activityId; " +
-    "in one message propose the task title, its package (cost center) and the person hours of today's record, " +
+    "in one message propose the task title, its cost center and the person hours of today's record, " +
     "rounded up to the next 5 minutes, at least 10 minutes, and ask them to confirm or adjust. " +
     "Show agentHours as data from the capture: never ask about them or change them. " +
-    "If no activity exists for the work, propose in that same message the task to create, with its title and package, and create it " +
+    "If no activity exists for the work, propose in that same message the task to create, with its title and cost center, and create it " +
     `only on their yes: create_activity in project ${projectId}, under the story or requirement in progress, assigned to the person you act for ` +
     "(omitting assigneePersonId already assigns it to them), without listOnHome unless they ask. " +
-    "The package is the parent item's; when it has none, the person picks one, and \"No planificado\" is the fallback. " +
+    "The cost center is the parent item's (say sub-center only when it hangs from another cost center, never package); when it has none, the person picks one, and \"No planificado\" is the fallback. " +
     "Load only a number the programmer gave or confirmed: update_time on the day's record, or log_time when the day has none.";
 }
 

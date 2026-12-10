@@ -88,7 +88,7 @@ These apply in every project; the project's own principles refine them.
 - **The data model of the whole plan is its first milestone.** The entities of every work item are defined together, at the start, and reviewed against the full entity-relationship picture, including what already exists. A plan that spreads new tables across its work items gets regrouped before it is estimated.
 - **Estimate on top of what already exists.** Before putting hours, read what the project's framework and codebase already solve: the stack specifications declared in `crew.json`, any capability inventory the project keeps, the code itself. The work item names the piece it reuses. A second way of doing something the project already does is a defect of the plan.
 - **One integrated estimate.** When several roles are consulted, whoever writes the plan integrates a single estimate and checks it against the project's reference sizes. Adding up each role's hours inflates the total, because each one counts its part from zero.
-- **Ceremony is sized once.** Tests, guides, help text and the person's review are sized in proportion to the change. The same package of milestones copied into every work item inflates the plan.
+- **Ceremony is sized once.** Tests, guides, help text and the person's review are sized in proportion to the change. The same set of milestones copied into every work item inflates the plan.
 - **Hours go to what is specific.** A milestone above the project's reference sizes names in `Notes` the rule that makes this work different. Where the project declares no reference sizes, the longest milestones carry that note all the same.
 - **Verify before presenting.** Whatever can be checked by reading the repository and its installed dependencies is checked before the plan is delivered. What stays as a risk needs production, a third party or a decision of the owner, and says which.
 
@@ -100,6 +100,7 @@ When `crew.json` declares `factory`, a requirement reaches factory by being comm
 - **The person's approval is the move to `Ready`.** Change the header when they approve, and commit: factory moves the plan to approved. `Ready` is written on the person's word, never on your own judgment.
 - **Leave the `**Factory activity:**` line to the commit.** Call `upsert_requirement` by hand only when the commit step is unavailable, and say so.
 - **Name the cost center when it is not the repository's default** (`factory.subcenter` in `crew.json`), with a `**Subcenter:**` header line.
+- **A plan the client has not approved stays in the repository.** The estimate of a prospect, or of an addition still being quoted, carries `- **Factory:** skip` until its cost center exists and is approved. Never create a cost center for it, and never load it into a cost center in draft: a cost center is what the client already accepted.
 - **A sensitive subject stays out**: a requirement about a person, pay, health, hiring or a security incident carries `- **Factory:** skip`. Ask the person before the first commit when you are unsure.
 - **A stopped commit names its reason.** Fix what factory refused or have the person sign in (`/crew:factory login`), and commit again with the hook in place.
 
