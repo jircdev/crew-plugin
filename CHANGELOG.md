@@ -2,6 +2,12 @@
 
 All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [Unreleased]
+
+### Changed
+
+- **The agent searches for an existing activity before it creates one at closing** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md), step 3; the commit notice in [`hooks/nudge-closure.js`](hooks/nudge-closure.js); the session-start line in [`hooks/session-start.js`](hooks/session-start.js); the [factory guide](docs/en/factory.md) in both languages). A review of the owner's activities from 2026-12-01 to 2026-12-21 found 60 tasks without a requirement code; of the 48 read, 35 had no parent, and the nine closed ones read in full went from created to done in under a minute. Cloud billing alone took six separate tasks next to its three requirements. The closing step said "no task for the work? propose one to create" and never asked for a search; the session-start line said "find or create". Now a session that reaches the closing commit with nothing declared calls `work_candidates` with the title of the work as hint, looks at the project's stories and requirements, and shows the person the activities of the same module or screen. An open one receives the time; a closed one is reopened and closed again. A new task is created only when the search finds none or the person says the work is something else. When the parent has no cost center, the agent proposes the sub-center of its module. The owner asked for this on 2026-12-22.
+
 ## [1.10.0] — 2026-12-10
 
 Estimates are reasoned from what each task implies, and the estimation tables of earlier versions are retired. The person figure of the agentic model is reasoned from what the person does. Two real plans (a multitenant migration and a multitenant closure) took the phrase "around one hour per development task" as an anchor and put 0.25 to 1.5 hours on every row, whatever the person did: 1.5 hours to review an entry screen that takes 15 minutes to look at, half an hour to approve a list of 15 files the agent had already classified. Re-estimated row by row, one plan went from 150 to 25.4 person hours and the other from 52 to 24. The owner asked on 2026-12-08 for a rule that makes the estimate reasoned and close to the real task.

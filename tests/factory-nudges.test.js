@@ -120,6 +120,13 @@ test('closure: a fresh commit asks whether it closes the task, with the whole ci
   assert.match(text, /my_week with that activityId/);
   assert.match(text, /rounded up to the next 5 minutes, at least 10 minutes/);
   assert.match(text, /never ask about them/);
+  // Before a new task: the search for an existing one, and the person's choice.
+  assert.match(text, new RegExp(`work_candidates with projectId ${PROJECT} and the title of the work as hint`));
+  assert.match(text, /project_planning or project_backlog/);
+  assert.match(text, /show the person the activities that name the same module or screen/);
+  assert.match(text, /reopen it \(update_activity, status in_progress, eventKind reopened\)/);
+  assert.match(text, /only when the person says it is something else/);
+  assert.match(text, /the sub-center of its module/);
   assert.match(text, new RegExp(`create_activity in project ${PROJECT}, under the story or requirement in progress, assigned to the person you act for`));
   assert.match(text, /omitting assigneePersonId already assigns it to them/);
   assert.match(text, /"No planificado" is the fallback/);

@@ -77,8 +77,9 @@ function factoryLines(config) {
   if (config.factory && config.factory.projectId && captureToken(config)) {
     // The protocol itself lives in the factory MCP server instructions; this
     // only says it applies here.
-    out.push("- Factory: this session's time is captured in work blocks. When you start on a task, find or create " +
-      "its factory activity and call `declare_work`; declare again when the work moves to another task. " +
+    out.push("- Factory: this session's time is captured in work blocks. When you start on a task, find " +
+      "its factory activity (the work item's header, or `work_candidates` with the task's title as hint) and call `declare_work`; " +
+      "create one only when the person says none of the existing ones is it. Declare again when the work moves to another task. " +
       "The rules are in the factory MCP instructions.");
   }
   return out;

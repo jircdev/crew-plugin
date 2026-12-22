@@ -59,10 +59,17 @@ function instruction(sha, declared, projectId) {
     "in one message propose the task title, its cost center and the person hours of today's record, " +
     "rounded up to the next 5 minutes, at least 10 minutes, and ask them to confirm or adjust. " +
     "Show agentHours as data from the capture: never ask about them or change them. " +
-    "If no activity exists for the work, propose in that same message the task to create, with its title and cost center, and create it " +
+    "If this session declared no activity for the work, search before you propose a new one: " +
+    `call work_candidates with projectId ${projectId} and the title of the work as hint, and look in project_planning or project_backlog ` +
+    "for the story or requirement of the module or screen you touched. In that same message, show the person the activities that name the same module or screen, " +
+    "each by its title and state, and ask which one this work belongs to. When they pick one that is closed, " +
+    "reopen it (update_activity, status in_progress, eventKind reopened) and close it again after loading the time; when they pick an open one, use it. " +
+    "Propose a new task, with its title, its parent and its cost center, only when the search finds none or " +
+    "only when the person says it is something else, and create it " +
     `only on their yes: create_activity in project ${projectId}, under the story or requirement in progress, assigned to the person you act for ` +
     "(omitting assigneePersonId already assigns it to them), without listOnHome unless they ask. " +
-    "The cost center is the parent item's (say sub-center only when it hangs from another cost center, never package); when it has none, the person picks one, and \"No planificado\" is the fallback. " +
+    "The cost center is the parent item's (say sub-center only when it hangs from another cost center, never package); when it has none, propose the sub-center of its module " +
+    "from list_cost_centers and let the person pick, and \"No planificado\" is the fallback. " +
     "Load only a number the programmer gave or confirmed: update_time on the day's record, or log_time when the day has none.";
 }
 

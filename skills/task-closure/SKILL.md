@@ -54,7 +54,18 @@ Person hours are asked once, at the commit that closes the task.
 
    Agent hours are shown as data. They come from the capture, so never ask about them and never try to change them.
 
-   **No task for the work?** Propose in that same message the task to create, with its title and cost center, and create it only on the person's yes: `create_activity` in the repository's factory project, under the story or requirement in progress, assigned to the person you act for, who is executing the work. In factory's `create_activity`, omitting `assigneePersonId` already makes that person the assignee. It stays out of their Inicio unless they ask for it there (no `listOnHome`). The cost center is the parent item's; when it has none, the person picks one, and "No planificado" is the fallback. Time the capture left without a task goes to that task with `classify_time`, with the person's agreement, before you propose the hours.
+   **No task declared for the work?** Search before you propose a new one. A session that fixed, audited or planned without editing a linked work item reaches this step with nothing declared, and the module it touched usually has an activity already.
+
+   1. **Search.** `work_candidates` with the repository's factory project and the title of the work as `hint`; then `project_planning` (or `project_backlog`) for the story or requirement of the module or screen you touched.
+   2. **Show what you found, in that same message.** List the activities that name the same module or screen, each by its title and state, and ask which one this work belongs to:
+
+      > This work touched cloud billing. I found "Costos de nube: consumo por cuenta de facturación" (requirement, open) and "Facturación y costos de cloud" (story, open). Does it go in one of them, or is it something else?
+
+   3. **Reuse what the person picks.** An open activity: `declare_work` with it and continue with step 2 of *Closing*. A closed one: reopen it as *Later adjustments* describes, load the time and close it again.
+   4. **Create only when the search finds none, or the person says it is something else,** and only on their yes: `create_activity` in the repository's factory project, under the story or requirement in progress, assigned to the person you act for, who is executing the work. In factory's `create_activity`, omitting `assigneePersonId` already makes that person the assignee. It stays out of their Inicio unless they ask for it there (no `listOnHome`). A plan or an audit hangs from the requirement or story it produced.
+   5. **Cost center.** It is the parent item's. When the parent has none, propose the sub-center of its module from `list_cost_centers` and let the person pick; "No planificado" is the fallback.
+
+   Time the capture left without a task goes to the chosen task with `classify_time`, with the person's agreement, before you propose the hours.
 4. **Load what the person answered.**
    - A record exists for that task and day: `update_time` with its `recordId` and the hours.
    - No record: `log_time` with `activityId`, `workDate`, the hours and a one-sentence plain description of what was done.
