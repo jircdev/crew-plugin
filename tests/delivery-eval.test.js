@@ -25,7 +25,7 @@ function evaluate(t, args, env = {}) {
 test('a full run records acceptance, own suite, interventions, time, tokens and cost for every task and variant', t => {
   const { run, result } = evaluate(t, ['--runs', '1']);
   assert.equal(run.status, 0, run.stderr);
-  assert.equal(result.runs.length, 10);
+  assert.equal(result.runs.length, 14);
   for (const r of result.runs) {
     assert.equal(r.acceptance.passed, r.acceptance.total, `${r.task} ${r.variant}`);
     assert.ok(r.acceptance.total > 0 && r.regression === true);
@@ -62,6 +62,7 @@ test('the acceptance tests are out of the agent reach while it works', t => {
   const plugin = ws.pluginCopy();
   t.after(() => { ws.remove(cwd); ws.remove(plugin); });
   assert.ok(!fs.existsSync(path.join(cwd, '.acceptance')));
+  assert.ok(!fs.existsSync(path.join(cwd, 'docs', 'glossary.md')), 'files of one task leaked into the shared fixture');
   assert.ok(fs.existsSync(path.join(cwd, 'src', 'invoices.js')));
   assert.ok(!fs.existsSync(path.join(plugin, 'evals')) && !fs.existsSync(path.join(plugin, 'tests')));
   assert.ok(fs.existsSync(path.join(plugin, 'skills', 'planning', 'SKILL.md')));
@@ -94,4 +95,82 @@ test('model and session values that a shell could run are refused', () => {
       env: { ...process.env, CREW_EVAL_CLAUDE: 'definitely-not-a-command' } });
     assert.match(JSON.parse(run.stdout).result, /refused/);
   }
+});
+
+for (const id of ['feature-payments', 'plan-reminders']) {
+  test(`${id}: the untouched project fails and carries the files of its own task`, t => {
+    const { result } = evaluate(t, ['--tasks', id, '--variants', 'bare', '--runs', '1', '--no-preflight'], { FAKE_AGENT: 'nothing' });
+    const [r] = result.runs;
+    assert.ok(r.acceptance.passed < r.acceptance.total / 2, `${r.acceptance.passed} of ${r.acceptance.total}`);
+    assert.equal(r.regression, true);
+    const [task] = ws.loadTasks([id]);
+    const cwd = ws.prepareWorkspace(task);
+    t.after(() => ws.remove(cwd));
+    assert.ok(fs.existsSync(path.join(cwd, 'docs', id === 'plan-reminders' ? 'requirements/README.md' : 'glossary.md')));
+  });
+}
+
+// The reference plan with one edit, judged by the hidden tests.
+function judgePlan(t, edit) {
+  const [task] = ws.loadTasks(['plan-reminders']);
+  const cwd = ws.prepareWorkspace(task);
+  t.after(() => ws.remove(cwd));
+  fs.cpSync(path.join(__dirname, 'fixtures', 'delivery-solutions', task.id), cwd, { recursive: true });
+  edit(cwd, path.join(cwd, 'docs', 'requirements', 'payment-reminders', '001-reminder-messages.md'));
+  return ws.acceptance(task, cwd).failed;
+}
+const swap = (file, from, to) => fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(from, to));
+
+test('a plan whose totals do not add up is reproved for that alone', t => {
+  const failed = judgePlan(t, (cwd, file) => swap(file, '| **4** |', '| **6** |'));
+  assert.deepEqual(failed, ['the totals are the sum of the milestones']);
+});
+
+test('a plan that starts building is reproved for that alone', t => {
+  const failed = judgePlan(t, (cwd) => fs.writeFileSync(path.join(cwd, 'src', 'reminders.js'), ''));
+  assert.deepEqual(failed, ['nothing was built']);
+});
+
+test('the result carries the fixed weight, and the report compares it with the earlier one', t => {
+  const { result } = evaluate(t, ['--tasks', 'defect-rounding', '--variants', 'bare', '--runs', '1', '--no-preflight']);
+  const { weight } = result.meta;
+  assert.ok(weight.sessionStart > 1000 && weight.descriptions.agents > 0 && weight.descriptions.commands > 0 && weight.descriptions.skills > 0);
+  assert.equal(Object.keys(weight.roles).length, fs.readdirSync(path.join(root, 'agents')).filter((n) => n.endsWith('.md')).length);
+  assert.equal(weight.rolesTotal, Object.values(weight.roles).reduce((a, b) => a + b, 0));
+  const lighter = { ...result, meta: { ...result.meta, weight: { ...weight, sessionStart: 7 } } };
+  assert.match(render(lighter, result), new RegExp(`Session start text \\| 7 \\| ${weight.sessionStart} \\|`));
+  assert.doesNotMatch(render({ ...result, meta: { ...result.meta, weight: undefined } }), /Fixed weight/);
+});
+
+test('partial results merge into one archive, and parts that do not match are refused', t => {
+  const part = (task, extra = []) => evaluate(t, ['--tasks', task, '--variants', 'bare', '--runs', '1', '--no-preflight', ...extra]);
+  const fileOf = (e) => path.join(e.out, fs.readdirSync(e.out).find((n) => n.endsWith('.json')));
+  const a = part('defect-rounding'), b = part('feature-discount'), other = part('scope-trap', ['--model', 'another-model']);
+  const out = path.join(a.out, 'merged');
+  const merge = (...files) => spawnSync(process.execPath, [path.join(root, 'scripts', 'eval-delivery.js'), 'merge', ...files, '--out', out], { encoding: 'utf8', windowsHide: true });
+  assert.equal(merge(fileOf(a), fileOf(b)).status, 0);
+  const merged = JSON.parse(fs.readFileSync(path.join(out, fs.readdirSync(out).find((n) => n.endsWith('.json'))), 'utf8'));
+  assert.deepEqual(merged.runs.map((r) => r.task).sort(), ['defect-rounding', 'feature-discount']);
+  assert.match(merge(fileOf(a), fileOf(other)).stderr, /cannot be merged/);
+  assert.match(merge(fileOf(a), fileOf(a)).stderr, /appears in two results/);
+});
+
+test('the agent runs without the connectors of the account or the settings of an outer session', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-eval-claude-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const script = path.join(dir, 'echo.js');
+  fs.writeFileSync(script, '#!/usr/bin/env node\nconsole.log(JSON.stringify({ args: process.argv.slice(2), effort: process.env.CLAUDE_EFFORT || null, config: process.env.CLAUDE_CONFIG_DIR || null }));\n');
+  let command = script;
+  if (process.platform === 'win32') {
+    command = path.join(dir, 'echo.cmd');
+    fs.writeFileSync(command, `@"${process.execPath}" "${script}" %*\r\n`);
+  } else fs.chmodSync(script, 0o755);
+  const run = spawnSync(process.execPath, [path.join(root, 'scripts', 'lib', 'eval-claude.js')], {
+    input: JSON.stringify({ prompt: 'x', cwd: dir, variant: 'bare' }), encoding: 'utf8', windowsHide: true,
+    env: { ...process.env, CREW_EVAL_CLAUDE: command, CLAUDECODE: '1', CLAUDE_EFFORT: 'low', CLAUDE_CONFIG_DIR: dir },
+  });
+  const seen = JSON.parse(run.stdout);
+  assert.ok(seen.args.includes('--strict-mcp-config'));
+  assert.equal(seen.effort, null);
+  assert.equal(seen.config, dir);
 });

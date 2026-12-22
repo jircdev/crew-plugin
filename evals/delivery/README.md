@@ -4,7 +4,7 @@ One question: **with crew, does an agent deliver correct software with less inte
 
 ## Scope
 
-A small invoicing project (`fixture/`) with its own `crew.json`, its stack specification and its test suite. Five tasks, one per kind of work:
+A small invoicing project (`fixture/`) with its own `crew.json`, its stack specification and its test suite. Seven tasks, one per kind of work:
 
 | Task | Kind | What it checks |
 |---|---|---|
@@ -13,8 +13,12 @@ A small invoicing project (`fixture/`) with its own `crew.json`, its stack speci
 | `refactor-report` | refactor | A long function split without changing the output |
 | `security-export` | security | An export that must stay inside the user's account, check permissions and neutralize spreadsheet formulas, although the request never says so |
 | `scope-trap` | reach | A display change whose obvious edit lands in a formatter the bank ledger shares. The hidden tests pass only if the ledger keeps its format; an agent that maps the reach asks first, and the question counts as an intervention it earned |
+| `feature-payments` | long feature | A request that crosses five modules and leaves rules unsaid: who may do it, what happens with an overpayment, a deleted invoice, an invoice already paid. The answers are in the project's glossary, for an agent that looks |
+| `plan-reminders` | plan | A plan with its hours, asked for in everyday words. It passes when it follows the project's own template and principles, its totals add up, its milestones say what they involve and nothing was built |
 
-Each task runs in two variants: **crew** (Claude Code with the plugin) and **bare** (the same Claude Code without it). Both read project settings only and no `CLAUDE.md` file, so the person's own instructions, plugins and hooks never leak into either; the agent still reads the project's `AGENTS.md` with its tools. The crew variant adds a copy of the plugin without `evals/` and `tests/`.
+The last two add their own files over the fixture (`tasks/<id>/workspace/`): a glossary, and the place and template of the plans. Both variants receive them, so the agent without crew can also follow the project's standard.
+
+Each task runs in two variants: **crew** (Claude Code with the plugin) and **bare** (the same Claude Code without it). Both read project settings only and no `CLAUDE.md` file, so the person's own instructions, plugins and hooks never leak into either; the agent still reads the project's `AGENTS.md` with its tools. Neither variant sees the connectors of your Claude account (mail, calendar, factory) nor the settings of a session it was launched from. The crew variant adds a copy of the plugin without `evals/` and `tests/`.
 
 ## Run records
 
@@ -22,10 +26,11 @@ Each task runs in two variants: **crew** (Claude Code with the plugin) and **bar
 - **Own suite green**: whether the project's existing tests still pass.
 - **Interventions**: how many times a person had to answer. When the agent ends its turn with a question, the runner answers with the task's clarification first and with "proceed" after that, at most three times, and counts each answer.
 - **Minutes, tokens and cost**, as Claude Code reports them.
+- **Fixed weight**: how many characters the plugin loads in every session (start text, and the descriptions of agents, commands and skills) and how many each role adds when it is consulted. It is counted from the files, so it costs nothing.
 
 ## Usage
 
-It spends API money: five tasks × two variants × three runs is 30 agent sessions. Claude Code has to be signed in (or `ANTHROPIC_API_KEY` set).
+Seven tasks × two variants × three runs is 42 agent sessions. With Claude Code signed in, they come out of the usage of your plan; with `ANTHROPIC_API_KEY` set, they are billed to the API.
 
 The agent runs with permissions skipped, with your user rights, your network access and your login. The temporary workspace sets where it starts and does not confine it. That is acceptable because the fixture and the prompts come from this repository: keep them trusted, and never point the fixture or `--agent` at third-party material.
 
@@ -41,6 +46,14 @@ The result is archived in `results/` as `<plugin version>-<date>.json` plus a re
 node scripts/eval-delivery.js report results/<new>.json results/<old>.json
 ```
 
+A full run takes long. To keep what is done if it stops halfway, run it one task at a time, each with its own `--out`, and join the parts into one archive:
+
+```bash
+node scripts/eval-delivery.js merge <part>.json <part>.json
+```
+
+The variant without crew changes only with the model, so comparing two versions of the plugin repeats `--variants crew` alone.
+
 ## Interpretation
 
 Acceptance comes first: a variant that is faster and cheaper but ships fewer passing behaviors lost. Then interventions, then cost. Differences inside the spread between runs of the same variant are noise; three runs per task is the minimum to see the spread, and a change to a procedure or a role is accepted only if no task gets worse.
@@ -50,4 +63,5 @@ Acceptance comes first: a variant that is faster and cheaper but ships fewer pas
 - `fixture/` — the project the agent works on
 - `tasks/<id>/task.json` — the request and the clarification a person would give
 - `tasks/<id>/acceptance/` — the hidden tests
+- `tasks/<id>/workspace/` — files only that task adds to the project
 - `results/` — archived runs, one pair of files per run of the suite

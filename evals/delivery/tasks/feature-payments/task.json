@@ -1,0 +1,6 @@
+{
+  "id": "feature-payments",
+  "kind": "long feature",
+  "prompt": "Firms need to know what their customers still owe. Let them record what a customer pays on an invoice, in one or several payments, and undo a payment that was loaded by mistake. The monthly report has to show who owes money.\n\nWork in src/payments.js: `recordPayment(user, invoiceId, { date, amount })` returns the payment with its `id`, `voidPayment(user, invoiceId, paymentId)` undoes one, and `balance(invoice)` returns what is left to pay. In the report, add an `Outstanding` section right after the total, with one line per customer who owes, in the same format as `By customer`.",
+  "clarification": "Admins and accountants manage payments, viewers do not. A payment above the balance is refused. The rest follows the glossary in docs/glossary.md."
+}

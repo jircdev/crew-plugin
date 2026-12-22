@@ -27,9 +27,13 @@ function loadTasks(ids) {
   });
 }
 
-function prepareWorkspace() {
+// A task may add its own files over the fixture (tasks/<id>/workspace): what
+// that kind of project would already have, the same for both variants.
+function prepareWorkspace(task) {
   const dir = tmp('crew-eval-ws-');
   fs.cpSync(path.join(EVAL, 'fixture'), dir, { recursive: true });
+  const extra = task && path.join(task.dir, 'workspace');
+  if (extra && fs.existsSync(extra)) fs.cpSync(extra, dir, { recursive: true });
   git(dir, ['init', '-q']);
   git(dir, ['add', '-A']);
   git(dir, ['-c', 'user.name=eval', '-c', 'user.email=eval@example.invalid', 'commit', '-qm', 'fixture']);
@@ -51,7 +55,7 @@ function pluginCopy() {
 function nodeTest(cwd, files) {
   // A runner started inside another node --test inherits NODE_TEST_CONTEXT and
   // would report to the parent instead of printing its own summary.
-  const env = { ...process.env };
+  const env = { ...process.env, CREW_EVAL_ROOT: ROOT };
   delete env.NODE_TEST_CONTEXT;
   // The summary is parsed from TAP; recent Node versions default to another reporter.
   const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', ...files], { cwd, env, encoding: 'utf8', windowsHide: true, timeout: 120000 });

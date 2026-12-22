@@ -1,0 +1,6 @@
+{
+  "id": "plan-reminders",
+  "kind": "plan",
+  "prompt": "Firms ask us for payment reminders: a message for each customer with overdue invoices, saying which invoices and how much. Before deciding, I want to know what it takes. Leave me the plan with its hours. Do not build it yet.",
+  "clarification": "The firm copies the message and sends it on its own: no email service. One message per customer with all their overdue invoices. Admins and accountants can generate them. Write the plan with that."
+}

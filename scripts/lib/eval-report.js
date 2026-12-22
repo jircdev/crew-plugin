@@ -42,6 +42,22 @@ function deltas(rows) {
   return ['| Task | Acceptance (crew − bare) | Interventions | Minutes | Cost (USD) |', '|---|---|---|---|---|', ...lines].join('\n');
 }
 
+// Characters loaded by version: every session pays the first two rows, and a
+// consulted role adds its own.
+function weightTable(now, before) {
+  if (!now) return '';
+  const rows = (w) => w && {
+    'Session start text': w.sessionStart,
+    'Descriptions of agents, commands and skills': w.descriptions.agents + w.descriptions.commands + w.descriptions.skills,
+    'All roles together': w.rolesTotal,
+    ...Object.fromEntries(Object.entries(w.roles).map(([name, size]) => [`Role ${name}`, size])),
+  };
+  const a = rows(now), b = rows(before);
+  const names = [...new Set([...Object.keys(a), ...Object.keys(b || {})])];
+  const head = b ? '| Characters loaded | This version | Before |\n|---|---|---|' : '| Characters loaded | This version |\n|---|---|';
+  return [head, ...names.map((n) => `| ${n} | ${a[n] ?? '—'} |${b ? ` ${b[n] ?? '—'} |` : ''}`)].join('\n');
+}
+
 function render(result, previous) {
   const rows = aggregate(result.runs);
   const out = [`# Delivery evaluation — crew ${result.meta.pluginVersion}`, '',
@@ -52,6 +68,8 @@ function render(result, previous) {
   if (previous) {
     out.push('', `## Against crew ${previous.meta.pluginVersion} (${previous.meta.date})`, '', table(aggregate(previous.runs)));
   }
+  const weight = weightTable(result.meta.weight, previous && previous.meta.weight);
+  if (weight) out.push('', '## Fixed weight', '', weight);
   return out.join('\n') + '\n';
 }
 

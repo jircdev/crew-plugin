@@ -4,6 +4,16 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Added
+
+- **The delivery evaluation measures a plan and a long feature** ([`evals/delivery/`](evals/delivery/README.md)). `plan-reminders` asks for a plan in everyday words and judges it against the project's own template, its totals and its principles. `feature-payments` crosses five modules and leaves rules unsaid that the project's glossary answers.
+- **The result reports the fixed weight of the plugin** ([`scripts/lib/eval-weight.js`](scripts/lib/eval-weight.js)): the characters every session loads and the ones each role adds.
+- **`eval-delivery.js merge`** joins results run one task at a time, so a run that stops halfway keeps what it finished.
+
+### Fixed
+
+- **The evaluated agent no longer sees the connectors of the person's Claude account** ([`scripts/lib/eval-claude.js`](scripts/lib/eval-claude.js)). It runs with permissions skipped, and mail, calendar and drive were within its reach. It also stops inheriting the settings of the session that launched it, which changed the effort being measured.
+
 ### Changed
 
 - **The agent searches for an existing activity before it creates one at closing** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md), step 3; the commit notice in [`hooks/nudge-closure.js`](hooks/nudge-closure.js); the session-start line in [`hooks/session-start.js`](hooks/session-start.js); the [factory guide](docs/en/factory.md) in both languages). A review of the owner's activities from 2026-12-01 to 2026-12-21 found 60 tasks without a requirement code; of the 48 read, 35 had no parent, and the nine closed ones read in full went from created to done in under a minute. Cloud billing alone took six separate tasks next to its three requirements. The closing step said "no task for the work? propose one to create" and never asked for a search; the session-start line said "find or create". Now a session that reaches the closing commit with nothing declared calls `work_candidates` with the title of the work as hint, looks at the project's stories and requirements, and shows the person the activities of the same module or screen. An open one receives the time; a closed one is reopened and closed again. A new task is created only when the search finds none or the person says the work is something else. When the parent has no cost center, the agent proposes the sub-center of its module. The owner asked for this on 2026-12-22.

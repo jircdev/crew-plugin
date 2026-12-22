@@ -6,6 +6,7 @@
 //   node scripts/eval-delivery.js [--tasks a,b] [--variants crew,bare] [--runs 3]
 //                                 [--model <id>] [--agent <cmd.js>] [--out <dir>] [--keep] [--no-preflight]
 //   node scripts/eval-delivery.js report <result.json> [<previous.json>]
+//   node scripts/eval-delivery.js merge <result.json> <result.json>... [--out <dir>]
 //
 // Real runs spend API money and need Claude Code signed in (or ANTHROPIC_API_KEY).
 // The agent runs with permissions skipped and the person's full rights, network
@@ -16,6 +17,7 @@ const path = require('node:path');
 const ws = require('./lib/eval-workspace');
 const { converse, call } = require('./lib/eval-agent');
 const { render } = require('./lib/eval-report');
+const { weigh } = require('./lib/eval-weight');
 
 function parse(argv) {
   const opt = { tasks: [], variants: ['crew', 'bare'], runs: 3, out: path.join(ws.EVAL, 'results'), preflight: true };
@@ -58,7 +60,7 @@ function preflight(opt, plugin) {
 }
 
 function runOne(opt, task, variant, run, plugin) {
-  const cwd = ws.prepareWorkspace();
+  const cwd = ws.prepareWorkspace(task);
   try {
     const talk = converse({ agent: opt.agent, task, cwd, variant, plugin, model: opt.model });
     const regression = ws.regression(cwd);
@@ -85,18 +87,43 @@ function evaluate(opt) {
   }
 }
 
+const pluginVersion = () => JSON.parse(fs.readFileSync(path.join(ws.ROOT, '.claude-plugin', 'plugin.json'), 'utf8')).version;
+
 function archive(opt, runs) {
-  const version = JSON.parse(fs.readFileSync(path.join(ws.ROOT, '.claude-plugin', 'plugin.json'), 'utf8')).version;
   const date = new Date().toISOString();
-  const result = { meta: { pluginVersion: version, model: opt.model || null, runs: opt.runs, date, agent: opt.agent ? 'custom' : 'claude' }, runs };
-  fs.mkdirSync(opt.out, { recursive: true });
-  const base = path.join(opt.out, `${version}-${date.slice(0, 16).replace(/[-:T]/g, '')}`);
+  return write(opt.out, { meta: { pluginVersion: pluginVersion(), model: opt.model || null, runs: opt.runs, date, agent: opt.agent ? 'custom' : 'claude', weight: weigh() }, runs });
+}
+
+function write(out, result) {
+  fs.mkdirSync(out, { recursive: true });
+  const base = path.join(out, `${result.meta.pluginVersion}-${result.meta.date.slice(0, 16).replace(/[-:T]/g, '')}`);
   fs.writeFileSync(`${base}.json`, JSON.stringify(result, null, 2) + '\n');
   fs.writeFileSync(`${base}.md`, render(result));
   return base;
 }
 
+// A long evaluation can run as several commands, one per task: each one keeps
+// its result if another stops halfway. This joins them into one archive, and
+// refuses parts that measured different things.
+function merge(argv) {
+  const at = argv.indexOf('--out');
+  const out = at < 0 ? path.join(ws.EVAL, 'results') : path.resolve(argv[at + 1]);
+  const files = at < 0 ? argv : argv.slice(0, at);
+  if (files.length < 2) throw new Error('merge needs at least two result files');
+  const parts = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
+  const what = (p) => JSON.stringify([p.meta.pluginVersion, p.meta.model, p.meta.runs, p.meta.agent, p.meta.weight]);
+  if (new Set(parts.map(what)).size > 1) throw new Error('the results differ in plugin, model or runs; they cannot be merged');
+  const runs = parts.flatMap((p) => p.runs);
+  const keys = runs.map((r) => [r.task, r.variant, r.run].join('|'));
+  if (new Set(keys).size !== keys.length) throw new Error('the same run appears in two results');
+  return write(out, { meta: { ...parts[0].meta, date: new Date().toISOString() }, runs });
+}
+
 function main(argv) {
+  if (argv[0] === 'merge') {
+    process.stdout.write(`${merge(argv.slice(1))}.md\n`);
+    return 0;
+  }
   if (argv[0] === 'report') {
     const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
     process.stdout.write(render(read(argv[1]), argv[2] ? read(argv[2]) : null));

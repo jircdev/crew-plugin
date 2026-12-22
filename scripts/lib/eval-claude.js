@@ -25,16 +25,24 @@ if ((req.model && !SAFE_MODEL.test(req.model)) || (req.resume && !SAFE_SESSION.t
 }
 // The prompt goes on stdin: on Windows `claude` is a .cmd shim that needs a
 // shell, and a free-text argument through cmd.exe cannot be quoted safely.
-const args = ['-p', '--output-format', 'json', '--setting-sources', 'project', '--dangerously-skip-permissions'];
+// --strict-mcp-config keeps the connectors of the person's account (mail,
+// calendar, factory) out: with permissions skipped, the agent could act on them.
+const args = ['-p', '--output-format', 'json', '--setting-sources', 'project', '--strict-mcp-config', '--dangerously-skip-permissions'];
 if (req.variant === 'crew') args.push('--plugin-dir', req.plugin);
 if (req.model) args.push('--model', req.model);
 if (req.resume) args.push('--resume', req.resume);
+
+// Launched from inside another Claude session, the CLAUDE* variables describe
+// that session (its effort, its tools) and would change what is measured.
+const env = { ...process.env };
+if (env.CLAUDECODE) for (const name of Object.keys(env)) if (/^CLAUDE/.test(name) && name !== 'CLAUDE_CONFIG_DIR') delete env[name];
+Object.assign(env, { CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' });
 
 const shell = process.platform === 'win32';
 const quoted = shell ? args.map((a) => (/[\s"]/.test(a) ? `"${a.replace(/"/g, '')}"` : a)) : args;
 const run = spawnSync(process.env.CREW_EVAL_CLAUDE || 'claude', quoted, {
   cwd: req.cwd, input: req.prompt, encoding: 'utf8',
-  env: { ...process.env, CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1', CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' }, windowsHide: true, timeout: 30 * 60 * 1000, maxBuffer: 64 * 1024 * 1024,
+  env, windowsHide: true, timeout: 30 * 60 * 1000, maxBuffer: 64 * 1024 * 1024,
   shell,
 });
 const out = (run.stdout || '').trim();
