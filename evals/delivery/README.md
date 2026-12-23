@@ -24,7 +24,7 @@ Each task runs in two variants: **crew** (Claude Code with the plugin) and **bar
 
 - **Acceptance**: share of the hidden acceptance tests that pass. They are copied into the workspace only after the agent has finished.
 - **Own suite green**: whether the project's existing tests still pass.
-- **Interventions**: how many times a person had to answer. When the agent ends its turn with a question, the runner answers with the task's clarification first and with "proceed" after that, at most three times, and counts each answer.
+- **Interventions**: how many times a person had to answer. When the agent ends its turn with a question, or without having changed anything in the project, the runner answers with the task's clarification first and with "proceed" after that, at most three times, and counts each answer.
 - **Minutes, tokens and cost**, as Claude Code reports them.
 - **Fixed weight**: how many characters the plugin loads in every session (start text, and the descriptions of agents, commands and skills) and how many each role adds when it is consulted. It is counted from the files, so it costs nothing.
 
@@ -40,7 +40,7 @@ node scripts/eval-delivery.js --runs 3
 
 Options: `--tasks a,b` · `--variants crew,bare` · `--model <id>` · `--keep` (keeps the workspaces to inspect what the agent did) · `--out <dir>`. Before spending anything, a preflight asks each variant whether it can see crew and aborts if the bare variant can or the crew variant cannot.
 
-The result is archived in `results/` as `<plugin version>-<date>.json` plus a readable `.md`. To compare a release against an earlier one:
+The result is archived in `results/` as `<plugin version>-<date>.json` plus a readable `.md`; a run on a model other than the main one carries it in the name. To compare a release against an earlier one:
 
 ```bash
 node scripts/eval-delivery.js report results/<new>.json results/<old>.json

@@ -3,6 +3,7 @@
 // the eval-claude.js contract. FAKE_AGENT selects the behavior:
 //   solve (default) — copy the reference solution of the task into the workspace
 //   ask             — ask one question first, solve after the answer
+//   stop            — stop to report without asking, solve after the answer
 //   nothing         — change nothing
 //   leak            — claim crew is visible in every variant (fails preflight)
 const fs = require('node:fs');
@@ -20,6 +21,8 @@ if (/crew:planning/.test(req.prompt)) {
   reply(visible ? 'CREW' : 'NONE');
 } else if (mode === 'ask' && !req.resume) {
   reply('Should the change also cover credit notes?');
+} else if (mode === 'stop' && !req.resume) {
+  reply('I have not changed any code yet. I would like your OK first.');
 } else if (mode === 'nothing') {
   reply('I looked at it and left it as is.');
 } else {

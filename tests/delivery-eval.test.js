@@ -50,6 +50,13 @@ test('a question the agent asks counts as one intervention, and the task clarifi
   assert.equal(r.usage.turns, 2);
 });
 
+test('an agent that stops without a question and without changes is waiting too', t => {
+  const { result } = evaluate(t, ['--tasks', 'feature-discount', '--variants', 'crew', '--runs', '1', '--no-preflight'], { FAKE_AGENT: 'stop' });
+  const [r] = result.runs;
+  assert.equal(r.interventions, 1);
+  assert.equal(r.acceptance.passed, r.acceptance.total);
+});
+
 test('preflight aborts when the bare variant can see crew', t => {
   const { run, result } = evaluate(t, ['--runs', '1'], { FAKE_AGENT: 'leak' });
   assert.equal(run.status, 2);

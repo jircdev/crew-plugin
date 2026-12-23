@@ -25,6 +25,13 @@ function asks(text) {
   return /\?\s*\**\s*$/.test(last);
 }
 
+// Every task asks for something to be written, so a turn that leaves the
+// project exactly as it was is also waiting for a person, however it is worded.
+function untouched(cwd) {
+  const git = (...args) => (spawnSync('git', args, { cwd, encoding: 'utf8', windowsHide: true }).stdout || '').trim();
+  return git('status', '--porcelain') === '' && git('rev-list', '--count', 'HEAD') === '1';
+}
+
 function addUsage(total, r) {
   const u = r.usage || {};
   total.input += u.input_tokens || 0;
@@ -44,7 +51,7 @@ function converse({ agent, task, cwd, variant, plugin, model }) {
   let r = call(agent, { prompt: task.prompt, cwd, variant, plugin, model, task: task.id });
   addUsage(usage, r);
   let interventions = 0;
-  while (!r.is_error && asks(r.result) && interventions < MAX_ROUNDS) {
+  while (!r.is_error && (asks(r.result) || untouched(cwd)) && interventions < MAX_ROUNDS) {
     const reply = interventions === 0 && task.clarification ? task.clarification : PROCEED;
     interventions += 1;
     r = call(agent, { prompt: reply, cwd, variant, plugin, model, task: task.id, resume: r.session_id });
