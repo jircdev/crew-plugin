@@ -1,6 +1,6 @@
 ---
 name: execution
-description: "How a code change is made and proven: classify it, scale the procedure to its risk, finish with evidence. Load before the first edit of a feature, fix, refactor or migration."
+description: "Step-by-step procedure for a code change. Only when the person asks for it by name."
 ---
 
 # Execution — the change craft
@@ -19,9 +19,7 @@ A change is done when the behavior it promised is proven, the behavior it did no
 2. **Load the context.** The work item's acceptance criteria, the stack specification declared for the area, the testing commands, the project's own rules.
 3. **Size the risk.** The procedure has two weights:
    - **Standard** — the default.
-   - **Elevated** — the change touches a security trigger of the session baseline (authentication, authorization, untrusted input, personal data, external calls, secrets), money or any calculation people rely on, the shape of persisted data, a contract other code consumes, or deletes anything. Elevated adds four things: apply the security checks below when a security trigger is involved; write the tests for the rejections and abuse cases before the implementation; review the diff against every criterion before declaring done; state how the change is undone.
-
-   **Security checks.** The server decides who can do what, on every route that reads or writes the data. A query filters by the tenant or owner of the session, never by an identifier the client sent alone. Input is validated at the boundary and reaches queries, paths and commands as a parameter. Responses, logs and errors carry only the personal data the screen needs, and no secret. Each check that applies gets a test that proves the refusal. Name in the report the checks you applied.
+   - **Elevated** — the change touches a security trigger of the session baseline (authentication, authorization, untrusted input, personal data, external calls, secrets), money or any calculation people rely on, the shape of persisted data, a contract other code consumes, or deletes anything. Elevated adds four things: apply the security checks of the session baseline, and name them in the report, when a security trigger is involved; write the tests for the rejections and abuse cases before the implementation; review the diff against every criterion before declaring done; state how the change is undone.
 4. **Map the reach.** Read who calls the code you are about to change and what it calls in turn. List every screen, caller and rule that shares the component, function or endpoint. What the project's rules or the request already settle, do, and name it in the report. When the reach asks for a decision nobody made (another module changes behavior, a rule is relaxed, a contract breaks), stop before editing and tell the user in one line: "you asked for X; it implies Y in Z; I recommend A". That part starts after the answer.
 5. **Run the suite once before changing anything.** Whatever is red before you started is reported as such, and never blamed on the change or hidden by it.
 

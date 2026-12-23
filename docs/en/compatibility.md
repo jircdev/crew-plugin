@@ -155,7 +155,7 @@ trust changed hooks again. Do not edit files inside an installed version.
 | Agent configuration security scan | `scripts/sec-scan.js`, doctor, SessionStart notice | Same script; Codex config files are not yet among the scanned targets |
 | Catalog usage (opt-in per person) | PostToolUse on Agent/Skill, UserPromptSubmit | UserPromptSubmit and PostToolUse fire; whether Codex's own delegation reaches PostToolUse is unverified |
 | Work log | Stop | Same script: Git and cwd, no transcript parsing |
-| Execution craft before code edits | Session baseline loads the skill | Same baseline; the adapter points at `skills/execution/SKILL.md` |
+| Execution craft on request | The person types `/crew:execution` or asks for it | The person asks for it; the adapter points at `skills/execution/SKILL.md` |
 | Plan execution (`COORD: execute`) | Ready items of a batch run in parallel, each in its own worktree | Batch items run one after another in the same checkout: no worktree isolation for subagents |
 | Activity capture (factory mode) | SessionStart, UserPromptSubmit, Stop, SessionEnd, PostToolUse Edit/Write/MultiEdit | Same events as far as the host emits them; the task comes from apply_patch file headers on PostToolUse |
 | Size at commit | Optional scaffolded Git hook | Same hook; `node /path/crew/scripts/check-staged.js --all` checks tracked files |

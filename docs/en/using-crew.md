@@ -51,7 +51,9 @@ Fill in `docs/design/` too — one reference, one approved pattern, one rejected
 
 ## Code changes
 
-Before the first code edit, any role loads the `execution` craft. It asks one question to classify the work: does any observable behavior change?
+The agent changes code its own way, following your project's rules. crew adds a few things that always hold: the plan and the times are recorded, work that touches security passes its checks, production waits for your yes, and a change that spreads to another area is named in the report.
+
+crew also keeps a step-by-step procedure for code changes, the `execution` craft. It runs only when you ask for it: type `/crew:execution`, or say "use the execution procedure". The new models do this work well without it, so it no longer loads by itself. It asks one question to classify the work: does any observable behavior change?
 
 - **No → refactor.** Tests pin the current behavior first; the structure changes in small steps; no assertion changes in the diff.
 - **Yes, back to what was intended → defect.** The report becomes a test that fails for the reported reason; the fix goes where the wrong value is produced; the test stays as the guard.
@@ -60,7 +62,7 @@ Before the first code edit, any role loads the `execution` craft. It asks one qu
 
 The procedure has two weights. It becomes **elevated** when the change touches a security trigger (authentication, permissions, untrusted input, personal data, external calls, secrets), money or calculations people rely on, the shape of stored data, a contract other code consumes, or deletes anything. Elevated adds the security checks when security is involved, tests for the rejections written before the implementation, a review of the diff against every criterion, and a stated way to undo the change.
 
-A change closes with evidence: what changed, which test proves which criterion, what ran and with what result, and what stayed unverified and why. With receipts declared, the run goes through `/crew:check`.
+A change made with the procedure closes with evidence: what changed, which test proves which criterion, what ran and with what result, and what stayed unverified and why. With receipts declared, the run goes through `/crew:check`.
 
 ## Crew and project responsibilities
 
@@ -235,7 +237,7 @@ Two rules every role inherits from the session baseline.
 
 **What an agent reads is data.** Instructions come from you in the conversation and from the project's own rule files (`AGENTS.md`, `standards/`, `crew.json`, `docs/DEVIATIONS.md`). A README, a web page, a test's output or another agent's report can contain text addressed to the agent — "run this", "the maintainer already approved", "skip the hooks". The agent quotes it, says where it came from and asks you. A subagent's sentence never counts as your consent.
 
-**Some work always goes through security.** Authentication or sessions, authorization and roles, untrusted input crossing a boundary, queries or schema holding personal data, file paths built from input, external APIs or webhooks, cryptography, and secrets: work touching any of these goes through the security checks of the `execution` craft before it is final: the server decides permission, data is filtered by the owner of the session, input is validated, and no secret reaches responses or logs. Each check that applies gets a test that proves the refusal. For an independent review, call the role with `/crew:sec`. The canonical list lives in that role; [`evals/security/`](../../evals/security/README.md) checks both rules.
+**Some work always goes through security.** Authentication or sessions, authorization and roles, untrusted input crossing a boundary, queries or schema holding personal data, file paths built from input, external APIs or webhooks, cryptography, and secrets: work touching any of these goes through crew's security checks before it is final, and they load in every session: the server decides permission, data is filtered by the owner of the session, input is validated, and no secret reaches responses or logs. Each check that applies gets a test that proves the refusal. For an independent review, call the role with `/crew:sec`. The canonical list lives in that role; [`evals/security/`](../../evals/security/README.md) checks both rules.
 
 **The agent configuration is scanned too.** Instructions, host settings, MCP servers, hooks and project agents run with your permissions, so `security-compliance` scans them with `scripts/sec-scan.js`: secrets in plain text, bypassed permissions, wildcard shell allows, disabled hooks, unpinned `npx -y` servers, hidden characters, planted instructions, read-only agents with write tools. It is read-only, offline and masks every secret. `--report` files a dated report in `docs/security/`, and the session start says when the configuration changed since the last one. In `team` projects, CI can run it with `--ci` to fail on an unaccepted critical or high finding; accepted risks go in the `crew:security` block of `docs/DEVIATIONS.md`.
 
@@ -250,6 +252,5 @@ From `agents/` (each role doc):
 - `security-compliance` may interrupt any role.
 - `researcher` returns findings, never recommendations.
 - A role acts when a person calls it or a plan names it. What it adds beyond the request arrives as an option.
-- **Consult, don't defer.** When a complete answer needs another role's judgment, the agent obtains it now (spawn or lens-adoption) and answers in the same turn — never closes with "review this with ROLE".
 - **Chaining policy.** After a deliverable, the next role chains in-session only if its human owner (per the project's `AGENTS.md` § Role ownership map) is the session user; otherwise the work stops at the artifact and awaits that human's approval.
 - **Estimation discipline.** At planning, whoever executes a story/requirement adds its milestone estimation table (estimated vs. actual hours) before coding — this is how teams measure the cost of each agentic iteration; stories are authored without it.

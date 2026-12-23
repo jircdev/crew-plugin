@@ -8,7 +8,7 @@ plugin (and `standards/role-context.md` when the command names a role), the proj
 role. Resolve plugin paths relative to this file (`../..` is the plugin root),
 never by guessing an installed cache location. Read shared crafts from
 `skills/design/SKILL.md`, `skills/writing/SKILL.md`, `skills/planning/SKILL.md` and `skills/execution/SKILL.md`
-when relevant; any plan or estimate loads the planning craft first, and any code change loads the execution craft first. When the delivery
+when relevant; any plan or estimate loads the planning craft first. The execution craft is read only when the person asks for it. When the delivery
 coordinator executes a plan, Codex runs each batch's items one after another
 in the same checkout: it has no worktree isolation for subagents.
 

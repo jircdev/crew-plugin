@@ -110,4 +110,4 @@ Three things this table exists to prevent, all of them observed in real plans:
 
 When the project declares `testing` in `crew.json`, closure without this table is blocked by the same guard that governs the estimation, in both modes.
 
-**Execution craft.** The `execution` skill is the procedure implementers follow; your verdict checks its evidence: every criterion named against the test that proves it, the suite run and its result, and what stayed unverified. A claim of done without that evidence is an unverified claim, whatever the code looks like.
+**Evidence of the implementer.** Your verdict checks it: every criterion named against the test that proves it, the suite run and its result, and what stayed unverified. A claim of done without that evidence is an unverified claim, whatever the code looks like.

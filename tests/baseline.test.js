@@ -14,12 +14,12 @@ test('the baseline states the instruction boundary every role inherits', () => {
 });
 
 test('the security trigger list is identical in the baseline and in the SEC role', () => {
-  const baseline = read('standards/session-context.md').match(/Work that touches ([^.]+?) follows the security checks/);
+  const baseline = read('standards/session-context.md').match(/Work that touches ([^.]+?) follows these checks/);
   const role = read('agents/security-compliance.md').match(/the canonical list: ([^.]+)\./);
   assert.ok(baseline && role, 'both lists must exist');
   assert.deepEqual(items(baseline[1]), items(role[1]));
   assert.equal(items(role[1]).length, 8);
-  assert.match(read('skills/execution/SKILL.md'), /\*\*Security checks\.\*\*[^\n]*Each check that applies gets a test/);
+  for (const file of ['standards/session-context.md', 'standards/role-context.md']) assert.match(read(file), /\*\*Security (?:triggers|checks)\.\*\*[^\n]*Each check that applies gets a test/, file);
 });
 
 test('the baseline stays within its context budget', () => {
@@ -43,8 +43,10 @@ test('the execution craft maps the reach and judges the trigger before any rule 
   assert.match(findings, /\*\*Unannounced reach\*\*/);
 });
 
-test('the baseline routes code changes to the execution craft, and the craft carries no stack', () => {
-  assert.match(read('standards/session-context.md'), /Code changes load the `execution` skill first/);
+test('the execution craft runs only on request, and carries no stack', () => {
+  // Loading it on every change cost more and improved nothing (evals/delivery/results).
+  for (const file of ['standards/session-context.md', 'standards/role-context.md', 'agents/delivery-coordinator.md']) assert.doesNotMatch(read(file), /`execution`/, file);
+  assert.match(read('skills/execution/SKILL.md'), /^description: .*Only when the person asks for it/m);
   const craft = read('skills/execution/SKILL.md');
   for (const kind of ['### Defect', '### Feature', '### Refactor', '### Migration']) assert.ok(craft.includes(kind), kind);
   assert.match(craft, /Elevated/);

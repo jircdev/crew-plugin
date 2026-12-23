@@ -4,25 +4,27 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
-### Added
+## [1.11.0] — 2026-12-23
 
-- **Crew for Antigravity** ([`integrations/antigravity/`](integrations/antigravity/README.md)): `scripts/package-antigravity.js` builds a plugin with the crafts, the roles, the baseline and the capture of AI and person time, for Google's models. `scripts/lib/eval-antigravity.js` runs the delivery evaluation there.
-- **The delivery evaluation measures a plan and a long feature** ([`evals/delivery/`](evals/delivery/README.md)). `plan-reminders` asks for a plan in everyday words and judges it against the project's own template, its totals and its principles. `feature-payments` crosses five modules and leaves rules unsaid that the project's glossary answers.
-- **The result reports the fixed weight of the plugin** ([`scripts/lib/eval-weight.js`](scripts/lib/eval-weight.js)): the characters every session loads and the ones each role adds.
-- **`eval-delivery.js merge`** joins results run one task at a time, so a run that stops halfway keeps what it finished.
-
-### Fixed
-
-- **The evaluated agent no longer sees the connectors of the person's Claude account** ([`scripts/lib/eval-claude.js`](scripts/lib/eval-claude.js)). It runs with permissions skipped, and mail, calendar and drive were within its reach. It also stops inheriting the settings of the session that launched it, which changed the effort being measured.
+We have been testing crew with the new models, and with them its structure gets simpler.
 
 ### Changed
 
-- **Roles answer when a person or a plan calls them.** The agent no longer consults security, UX or any other role on its own: it works with the crafts. In 21 test sessions crew delivered the same as the agent alone and cost 81% more, and automatic consultations were the most expensive part ([baseline](docs/requirements/crew-lighter/README.md)). The security triggers stay, resolved with a short list of checks in the `execution` craft.
-- **Roles carry only what is theirs**: from 290,000 to 126,000 characters. What they share is written once in [`standards/role-context.md`](standards/role-context.md), which a `SubagentStart` hook adds to each role. No role pins a model any more.
-- **Every session loads about a third of the text it used to**: the session baseline is down from 9,000 to 2,900 characters, descriptions are one line, and commands are listed for the person only.
-- **A plan states AI time and person time as two figures from the first line of the baseline**, each with its source: a capture for the first, the person for the second.
-- **The reach notice asks only for decisions nobody made.** What the project's rules or the request already settle is done and named in the report.
-- **The agent searches for an existing activity before it creates one at closing** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md), step 3; the commit notice in [`hooks/nudge-closure.js`](hooks/nudge-closure.js); the session-start line in [`hooks/session-start.js`](hooks/session-start.js); the [factory guide](docs/en/factory.md) in both languages). A review of the owner's activities from 2026-12-01 to 2026-12-21 found 60 tasks without a requirement code; of the 48 read, 35 had no parent, and the nine closed ones read in full went from created to done in under a minute. Cloud billing alone took six separate tasks next to its three requirements. The closing step said "no task for the work? propose one to create" and never asked for a search; the session-start line said "find or create". Now a session that reaches the closing commit with nothing declared calls `work_candidates` with the title of the work as hint, looks at the project's stories and requirements, and shows the person the activities of the same module or screen. An open one receives the time; a closed one is reopened and closed again. A new task is created only when the search finds none or the person says the work is something else. When the parent has no cost center, the agent proposes the sub-center of its module. The owner asked for this on 2026-12-22.
+- **Each session loads less text**, and each role carries only what is its own. What the roles share is written once in [`standards/role-context.md`](standards/role-context.md). Roles run on the model of the conversation.
+- **Roles answer when a person or a plan calls them.** The agent does the rest of the work itself.
+- **The procedure for code changes runs when the person asks for it** (`/crew:execution`). Its security checks now load in every session.
+- **AI time and person time are two figures from the start of the session**, each with its source: a capture for the first, the person for the second.
+- **The notice about a change that reaches another area** asks the person only for decisions nobody made; the rest is named in the report.
+- **Before creating an activity at closing, the agent searches for the one that already exists** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md), step 3; the [factory guide](docs/en/factory.md)). It shows the person the candidates and offers to reopen a closed one.
+
+### Added
+
+- **Crew for Antigravity** ([`integrations/antigravity/`](integrations/antigravity/README.md)): `scripts/package-antigravity.js` builds the plugin for Google's models.
+- **The delivery evaluation has more and harder tasks** ([`evals/delivery/`](evals/delivery/README.md)), reports the fixed weight of the plugin, and joins partial results with `eval-delivery.js merge`.
+
+### Fixed
+
+- **The evaluated agent no longer sees the connectors of the person's Claude account** ([`scripts/lib/eval-claude.js`](scripts/lib/eval-claude.js)), nor the settings of the session that launched it.
 
 ### Removed
 

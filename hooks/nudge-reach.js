@@ -1,5 +1,5 @@
 // PreToolUse hook on Edit/Write: the change must not grow past the request in
-// silence (execution craft, "Map the reach").
+// silence.
 //
 // - The first code file a session edits sets its area (`packages/<name>`,
 //   `apps/<name>`, ... or the top folder). An edit in another area gets one
@@ -67,7 +67,7 @@ try {
   emit({ additionalContext:
     `Crew reach notice: this edit moves from ${first} into ${area}. Name it in ` +
     `your report. When it asks for a decision nobody made (another module behaves differently, a rule is relaxed, ` +
-    `a contract breaks), stop and ask the person in one line first (execution craft, "Map the reach").` });
+    `a contract breaks), stop and ask the person in one line first.` });
 } catch {
   // Fail open: a guard bug must never block legitimate work.
 }

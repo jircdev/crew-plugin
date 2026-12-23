@@ -50,7 +50,7 @@ Crew 1.2 suma lo que la tabla de arriba no muestra:
 
 - **Las horas de agente se estiman** en cada hito, junto a la cifra sin IA y a las horas de persona del modelo agéntico, y `/crew:metrics` informa el desvío de cada una.
 - **Los recibos respaldan el código sobre el que corrieron**: un recibo tomado antes de que cambiara el código ya no cierra un work item, y `testing.criteria` pide una fila de verificación por cada criterio de aceptación.
-- **Un procedimiento por tipo de cambio** (oficio `execution`): defecto, funcionalidad, refactor y migración, escalados al riesgo.
+- **Un procedimiento por tipo de cambio** (oficio `execution`, a pedido): defecto, funcionalidad, refactor y migración, escalados al riesgo.
 - **Ejecución de planes**: el coordinador de entrega corre en paralelo los items listos de un plan, en worktrees, y los integra detrás de una puerta en verde.
 - **Aprendizaje verificado**: las fallas repetidas se convierten en propuestas, y un cambio a crew se acepta solo con una corrida A/B de la evaluación de entrega. ECC promueve instintos de forma automática; crew conserva la decisión humana y le suma la medición.
 - **Evaluación de entrega**: tareas reales corridas con y sin crew, puntuadas con tests de aceptación ocultos. La primera línea base (1.1.0) da aceptación igual y costo mayor para crew en tareas que el modelo actual ya resuelve; [resultados](../../evals/delivery/results/).

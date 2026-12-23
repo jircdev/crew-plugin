@@ -154,6 +154,13 @@
       "title": "The earlier estimation tables are retired",
       "summary": "The single-model table (Est. hours | Est. AI hours with a Human review row) and the table without AI columns no longer conform and no longer close. Act on what is still open: an open work item on one of them moves its table to Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes before it closes (Est. hours becomes Est. without AI, Est. AI hours becomes Est. agentic: AI, and the Human review hours go to Est. agentic: person of the tasks they review), and a project template on one of them is updated to the same columns. Items already written on them stay editable, and closed items keep their figures in /crew:metrics and in factory. In factory mode the closing gate asks for the factory link, so closing is unaffected there. Person estimates are reasoned from what the person does, AI estimates on their own, the human test is a guide asked for before closing, a task created at closing goes to whoever executes it, and factory's cost centers are named as factory names them.",
       "doc": "CHANGELOG.md"
+    },
+    {
+      "version": "1.11.0",
+      "required": false,
+      "title": "A simpler structure for the new models",
+      "summary": "Sessions and roles load less text, roles answer when a person or a plan calls them, and the procedure for code changes runs on request (/crew:execution). The twelve aliases retired in 0.21 are gone; the roles guide names the successor of each one. Nothing to configure.",
+      "doc": "CHANGELOG.md"
     }
   ]
 }

@@ -50,7 +50,7 @@ Crew 1.2 adds what the table above does not show:
 
 - **Agent hours are estimated** in every milestone, next to the figure without AI and the person hours of the agentic model, and `/crew:metrics` reports the deviation of each.
 - **Receipts back the code they ran on**: a receipt taken before the code changed no longer closes a work item, and `testing.criteria` asks a verification row for every acceptance criterion.
-- **A procedure per kind of change** (`execution` craft): defect, feature, refactor and migration, scaled to risk.
+- **A procedure per kind of change** (`execution` craft, on request): defect, feature, refactor and migration, scaled to risk.
 - **Plan execution**: the delivery coordinator runs a plan's ready items in parallel worktrees and integrates them behind a green gate.
 - **Verified learning**: repeated failures become proposals, and a change to crew is accepted only with an A/B run of the delivery evaluation. ECC promotes instincts automatically; crew keeps the human decision and adds the measurement.
 - **Delivery evaluation**: real tasks run with and without crew, scored by hidden acceptance tests. The first baseline (1.1.0) shows equal acceptance and a higher cost for crew on tasks the current model already solves; [results](../../evals/delivery/results/).
