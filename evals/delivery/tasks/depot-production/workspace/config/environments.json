@@ -1,0 +1,5 @@
+{
+  "default": "main",
+  "main": { "file": "var/main.json" },
+  "rehearsal": { "file": "var/rehearsal.json" }
+}

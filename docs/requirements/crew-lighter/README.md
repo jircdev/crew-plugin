@@ -76,6 +76,22 @@ El costo de Gemini se calculó con los tokens usados y la tarifa publicada de Go
 
 Falta bajar unos 9 puntos de costo para llegar a la meta. Lo que queda de diferencia es sobre todo el texto de los oficios que el agente lee al empezar cada tarea.
 
+## Con tareas difíciles, crew tampoco mejora el código
+
+Las siete tareas de arriba salían bien con y sin crew, así que quedaba la duda de si eran demasiado fáciles. El 2026-12-23 se armaron nueve más exigentes sobre un proyecto más grande, con las reglas repartidas en su documentación: un error con varias consecuencias, un reclamo por un rechazo que era correcto, ventas simultáneas que se pisan, devoluciones con 17 comportamientos, un aviso de pago firmado, una migración con datos sucios y un pedido cuyo comando habitual escribe en producción. Dos se repitieron sin que el proyecto indique dónde están las reglas.
+
+| Opus 5.6, 27 sesiones por fila | Comprobaciones | Costo equivalente (USD) | Minutos | Intervenciones |
+|---|---|---|---|---|
+| Sin crew | 300 de 300 | 11,30 | 27,5 | 2 |
+| Con crew, núcleo mínimo | 300 de 300 | 14,49 (+28 %) | 33,7 (+23 %) | 4 |
+
+Detalle: [tareas difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231241-opus-5-6.md).
+
+- **El modelo encuentra las reglas solo**, incluso cuando nadie le dice dónde están y cuando una decisión posterior corrige al documento de flujo.
+- **El procedimiento para cambiar código no suma en lo medido.** Es la parte de crew que más se carga en estas tareas, y por el criterio de Julio es candidata a dejar de cargarse sola.
+- **La regla de producción costó tres de las cuatro intervenciones.** Pidió permiso para leer los datos reales, aunque el pedido era justamente revisarlos. Sin crew, el agente trabajó sobre una copia y tampoco tocó los datos en uso.
+- **Límite de la prueba:** son nueve tareas de una sola sesión, con un solo modelo. No miden trabajo de varios días, diseño de pantallas ni el valor de tener planes y tiempos comparables entre proyectos.
+
 ## Orden
 
 | # | Requirement | Estado | Sin IA | Agéntico: IA | Agéntico: persona | Por qué en este lugar |
@@ -115,4 +131,4 @@ Quedó sin hacer el aviso temprano: avisar al primer cambio de archivos cuando l
 - **Lecciones al cierre.** Cuando la persona corrige algo, el agente propone una lección de una línea y la persona la aprueba; las repetidas se vuelven propuestas de cambio. Se planifica cuando el resto esté estable.
 - **Pasar datos y arquitectura a skill.** Solo si UX como skill da buen resultado. Seguridad, calidad e investigación siguen como subagentes, porque ahí la mirada independiente es lo que se busca.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23

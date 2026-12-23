@@ -1,0 +1,8 @@
+{
+  "id": "depot-calendar",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "defect",
+  "prompt": "A depot in Buenos Aires says its March statement is wrong: a sale collected on 31 March at 22:30 shows up in April. Find the cause and fix it.",
+  "clarification": "The depot's timezone is America/Buenos_Aires. Its billing follows its own calendar."
+}

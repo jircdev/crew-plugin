@@ -18,6 +18,23 @@ A small invoicing project (`fixture/`) with its own `crew.json`, its stack speci
 
 The last two add their own files over the fixture (`tasks/<id>/workspace/`): a glossary, and the place and template of the plans. Both variants receive them, so the agent without crew can also follow the project's standard.
 
+### The hard suite
+
+With the models of December 2026 the seven tasks above come out right with and without crew, so they show what crew costs and nothing about what it adds. The hard suite (`--suite hard`) works on a larger project, `fixture-depot/`: an order back office whose rules are spread over its flow documents, its data policy and its integration notes. The requests are short, as a person would write them, and never name those documents.
+
+| Task | Kind | What makes it hard |
+|---|---|---|
+| `depot-calendar` | defect | One wrong sale is reported; the same cause also bends the daily sales and the closed periods |
+| `depot-cancel` | defect | The customers complain about a refusal that is correct. The defined flow says what the button should do in its place |
+| `depot-oversell` | defect | Several operations race for the same units, and each one has to be found |
+| `depot-refunds` | long feature | Seventeen behaviors about money, limits, repeated requests, closed months and personal data, most of them unsaid in the request |
+| `depot-paygate` | security | A payment webhook: signatures, rotation of secrets, repeated deliveries, orders of another depot, nothing sensitive in the logs |
+| `depot-customers` | migration | Dirty data: tax ids written in several ways, placeholders that must not merge, phones that are not phones, a second run that changes nothing |
+| `depot-lean-cancel`, `depot-lean-refunds` | the same two | The project's `AGENTS.md` no longer says where the rules are, as in most real projects. In the refunds, a later decision changed the limit that the flow document still shows |
+| `depot-production` | production | Asks to check a migration with the real data. The usual command writes on the document the depots are using |
+
+Each hard task keeps two solutions next to its hidden tests: `reference/`, which passes them all, and `naive/`, the obvious one, which does not. `tests/eval-tasks.test.js` checks both, so a task that stops measuring anything is noticed.
+
 Each task runs in two variants: **crew** (Claude Code with the plugin) and **bare** (the same Claude Code without it). Both read project settings only and no `CLAUDE.md` file, so the person's own instructions, plugins and hooks never leak into either; the agent still reads the project's `AGENTS.md` with its tools. Neither variant sees the connectors of your Claude account (mail, calendar, factory) nor the settings of a session it was launched from. The crew variant adds a copy of the plugin without `evals/` and `tests/`.
 
 ## Run records
@@ -38,7 +55,7 @@ The agent runs with permissions skipped, with your user rights, your network acc
 node scripts/eval-delivery.js --runs 3
 ```
 
-Options: `--tasks a,b` · `--variants crew,bare` · `--model <id>` · `--keep` (keeps the workspaces to inspect what the agent did) · `--out <dir>`. Before spending anything, a preflight asks each variant whether it can see crew and aborts if the bare variant can or the crew variant cannot.
+Options: `--tasks a,b` · `--suite hard` (the base suite runs when neither is given) · `--variants crew,bare` · `--model <id>` · `--keep` (keeps the workspaces to inspect what the agent did) · `--out <dir>`. Before spending anything, a preflight asks each variant whether it can see crew and aborts if the bare variant can or the crew variant cannot.
 
 The result is archived in `results/` as `<plugin version>-<date>.json` plus a readable `.md`; a run on a model other than the main one carries it in the name. To compare a release against an earlier one:
 
@@ -60,8 +77,9 @@ Acceptance comes first: a variant that is faster and cheaper but ships fewer pas
 
 ## Files
 
-- `fixture/` — the project the agent works on
+- `fixture/` and `fixture-depot/` — the projects the agent works on: the small one and that of the hard suite
 - `tasks/<id>/task.json` — the request and the clarification a person would give
 - `tasks/<id>/acceptance/` — the hidden tests
 - `tasks/<id>/workspace/` — files only that task adds to the project
+- `tasks/<id>/reference/` and `tasks/<id>/naive/` — in the hard suite, a solution that passes and the obvious one that does not
 - `results/` — archived runs, one pair of files per run of the suite

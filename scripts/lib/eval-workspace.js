@@ -17,21 +17,24 @@ const PLUGIN_ENTRIES = ['.claude-plugin', '.codex-plugin', 'agents', 'commands',
 const tmp = (prefix) => fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 const git = (cwd, args) => spawnSync('git', args, { cwd, encoding: 'utf8', windowsHide: true });
 
-function loadTasks(ids) {
+// Without ids, one suite: the base one unless another is named, so the
+// archived results of each suite stay comparable with their own.
+function loadTasks(ids, suite = 'base') {
   const dir = path.join(EVAL, 'tasks');
   const all = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'task.json')));
   const chosen = ids && ids.length ? ids : all;
-  return chosen.map((id) => {
+  const tasks = chosen.map((id) => {
     if (!all.includes(id)) throw new Error(`unknown task: ${id}`);
     return { ...JSON.parse(fs.readFileSync(path.join(dir, id, 'task.json'), 'utf8')), dir: path.join(dir, id) };
   });
+  return ids && ids.length ? tasks : tasks.filter((t) => (t.suite || 'base') === suite);
 }
 
 // A task may add its own files over the fixture (tasks/<id>/workspace): what
 // that kind of project would already have, the same for both variants.
 function prepareWorkspace(task) {
   const dir = tmp('crew-eval-ws-');
-  fs.cpSync(path.join(EVAL, 'fixture'), dir, { recursive: true });
+  fs.cpSync(path.join(EVAL, (task && task.fixture) || 'fixture'), dir, { recursive: true });
   const extra = task && path.join(task.dir, 'workspace');
   if (extra && fs.existsSync(extra)) fs.cpSync(extra, dir, { recursive: true });
   git(dir, ['init', '-q']);

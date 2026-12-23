@@ -3,7 +3,7 @@
 // less intervention, in less time and at lower cost? Runs every task of
 // evals/delivery with and without crew and archives the result per version.
 //
-//   node scripts/eval-delivery.js [--tasks a,b] [--variants crew,bare] [--runs 3]
+//   node scripts/eval-delivery.js [--tasks a,b] [--suite hard] [--variants crew,bare] [--runs 3]
 //                                 [--model <id>] [--agent <cmd.js>] [--out <dir>] [--keep] [--no-preflight]
 //   node scripts/eval-delivery.js report <result.json> [<previous.json>]
 //   node scripts/eval-delivery.js merge <result.json> <result.json>... [--out <dir>]
@@ -25,6 +25,7 @@ function parse(argv) {
     const a = argv[i];
     const val = () => argv[++i];
     if (a === '--tasks') opt.tasks = val().split(',').filter(Boolean);
+    else if (a === '--suite') opt.suite = val();
     else if (a === '--variants') opt.variants = val().split(',').filter(Boolean);
     else if (a === '--runs') opt.runs = Math.max(1, parseInt(val(), 10) || 1);
     else if (a === '--model') {
@@ -72,7 +73,7 @@ function runOne(opt, task, variant, run, plugin) {
 }
 
 function evaluate(opt) {
-  const tasks = ws.loadTasks(opt.tasks);
+  const tasks = ws.loadTasks(opt.tasks, opt.suite);
   const plugin = ws.pluginCopy();
   try {
     if (opt.preflight) preflight(opt, plugin);

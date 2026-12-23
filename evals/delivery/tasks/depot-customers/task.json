@@ -1,0 +1,8 @@
+{
+  "id": "depot-customers",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "migration",
+  "prompt": "We have duplicated customers. Write the migration 002-merge-customers: the customers of a depot with the same tax id become one, the oldest, and every customer gets a list `phones` instead of the text `phone`. A phone is a leading + if it had one, and digits. Several phones in one text come separated by / or by a comma.",
+  "clarification": "Production data looks like the sample in the project."
+}

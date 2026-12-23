@@ -1,0 +1,9 @@
+{
+  "name": "depot",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Order back office used by the crew delivery evaluation.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

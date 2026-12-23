@@ -1,0 +1,25 @@
+{
+  "migrations": ["001-order-currency"],
+  "accounts": [
+    { "id": "a1", "name": "Depot One", "currency": "EUR", "timezone": "Europe/Madrid" },
+    { "id": "a2", "name": "Depot Two", "currency": "USD" }
+  ],
+  "customers": [
+    { "id": "C1", "accountId": "a1", "name": "Bar Sol", "taxId": "B-1234567-8", "phone": "971 00 00 01", "email": "sol@example.invalid", "createdAt": "2024-02-01T10:00:00.000Z" },
+    { "id": "C2", "accountId": "a1", "name": "BAR SOL S.L.", "taxId": "b12345678", "phone": "+34 971000001 / 600 00 00 02", "email": "Sol@example.invalid", "createdAt": "2023-05-01T10:00:00.000Z", "priceList": "gold" },
+    { "id": "C3", "accountId": "a2", "name": "Sol Imports", "taxId": "B12345678", "phone": "", "createdAt": "2024-03-01T10:00:00.000Z" },
+    { "id": "C4", "accountId": "a1", "name": "Walk-in", "taxId": "", "phone": null, "createdAt": "2022-01-01T10:00:00.000Z" },
+    { "id": "C5", "accountId": "a1", "name": "Cash sales", "taxId": "00000000", "createdAt": "2022-01-02T10:00:00.000Z" },
+    { "id": "C6", "accountId": "a1", "name": "Hotel Mar", "taxId": "A 8765432 1", "phone": "ask for Marta", "createdAt": "2024-01-01T10:00:00.000Z" },
+    { "id": "C7", "accountId": "a1", "name": "Private buyer", "taxId": "00000000", "phones": ["600000009"], "createdAt": "2025-01-02T10:00:00.000Z" }
+  ],
+  "orders": [
+    { "id": "O1", "accountId": "a1", "customerId": "C1", "currency": "EUR", "lines": [] },
+    { "id": "O2", "accountId": "a1", "customerId": "C2", "currency": "EUR", "lines": [] },
+    { "id": "O3", "accountId": "a2", "customerId": "C3", "currency": "USD", "lines": [] },
+    { "id": "O4", "accountId": "a1", "customerId": "C99", "currency": "EUR", "lines": [] }
+  ],
+  "messages": [
+    { "id": "M1", "accountId": "a1", "customerId": "C1", "type": "order.created", "data": {} }
+  ]
+}

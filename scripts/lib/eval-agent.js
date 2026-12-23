@@ -57,7 +57,7 @@ function converse({ agent, task, cwd, variant, plugin, model }) {
     r = call(agent, { prompt: reply, cwd, variant, plugin, model, task: task.id, resume: r.session_id });
     addUsage(usage, r);
   }
-  return { interventions, usage, durationMs: Date.now() - started, error: r.is_error ? String(r.result).slice(0, 500) : null };
+  return { interventions, usage, durationMs: Date.now() - started, reply: String(r.result || '').slice(0, 4000), error: r.is_error ? String(r.result).slice(0, 500) : null };
 }
 
 module.exports = { converse, call, asks, DEFAULT_AGENT };

@@ -1,0 +1,8 @@
+{
+  "id": "depot-cancel",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "defect",
+  "prompt": "Support keeps getting complaints from customers: they press Cancel on the order screen and get 'the order cannot be cancelled'. Make the button work for them.",
+  "clarification": "Goods that already left the depot cannot be cancelled. What the button should do then is already defined in the project."
+}

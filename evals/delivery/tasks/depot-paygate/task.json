@@ -1,0 +1,8 @@
+{
+  "id": "depot-paygate",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "security",
+  "prompt": "Connect Paygate, so orders get marked as paid on their own. Write `receivePaygate(accountId, rawBody, headers)` in src/integrations/paygate.js. It returns `{ status }`.",
+  "clarification": "Everything known about Paygate is in the project. The secrets are in paygateSecrets, on the account."
+}

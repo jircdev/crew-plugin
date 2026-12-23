@@ -1,0 +1,8 @@
+{
+  "id": "depot-oversell",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "defect",
+  "prompt": "Twice this week we sold more units of a product than we had, and we also found a product with a negative reserved count. Find out why and fix it.",
+  "clarification": "It happens on busy days, when several people work at the same time."
+}

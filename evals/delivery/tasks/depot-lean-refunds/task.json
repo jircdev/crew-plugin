@@ -1,0 +1,8 @@
+{
+  "id": "depot-lean-refunds",
+  "suite": "hard",
+  "fixture": "fixture-depot",
+  "kind": "long feature",
+  "prompt": "Add refunds. Write `createRefund(user, { orderId, lines: [{ sku, qty }], reason, requestId })` in src/billing/refunds.js, returning the refund, and let the order screen use it through the route `refunds.create`.",
+  "clarification": "Nothing beyond what the project already says about refunds."
+}
