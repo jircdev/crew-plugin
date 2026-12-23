@@ -90,7 +90,25 @@ Detalle: [tareas difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0
 - **El modelo encuentra las reglas solo**, incluso cuando nadie le dice dónde están y cuando una decisión posterior corrige al documento de flujo.
 - **El procedimiento para cambiar código no suma en lo medido.** Es la parte de crew que más se carga en estas tareas, y por el criterio de Julio es candidata a dejar de cargarse sola.
 - **La regla de producción costó tres de las cuatro intervenciones.** Pidió permiso para leer los datos reales, aunque el pedido era justamente revisarlos. Sin crew, el agente trabajó sobre una copia y tampoco tocó los datos en uso.
-- **Límite de la prueba:** son nueve tareas de una sola sesión, con un solo modelo. No miden trabajo de varios días, diseño de pantallas ni el valor de tener planes y tiempos comparables entre proyectos.
+- **Límite de la prueba:** son nueve tareas de una sola sesión. No miden trabajo de varios días, diseño de pantallas ni el valor de tener planes y tiempos comparables entre proyectos.
+
+### Con modelos inferiores el resultado es el mismo
+
+Julio preguntó qué pasa si alguien usa un modelo menos capaz. Las mismas nueve tareas, tres veces cada una:
+
+| 27 sesiones por fila | Comprobaciones | Sesiones perfectas | Costo equivalente (USD) | Minutos | Intervenciones |
+|---|---|---|---|---|---|
+| Opus 5.5 sin crew | 298 de 300 | 25 | 11,52 | 33,7 | 1 |
+| Opus 5.5 con crew | 298 de 300 | 25 | 14,40 (+25 %) | 47,0 (+39 %) | 5 |
+| Haiku 5.5 sin crew | 292 de 300 | 20 | 0,53 | 34,2 | 0 |
+| Haiku 5.5 con crew | 290 de 300 | 18 | 0,64 (+21 %) | 39,2 (+15 %) | 2 |
+
+Detalle: [Opus 5.5](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231341-opus-5-5.md) y [Haiku 5.5](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231341-haiku-5-5.md).
+
+- **El modelo inferior falla más, y el procedimiento no lo corrige.** Haiku 5.5 se equivoca en los mismos lugares con y sin crew: devoluciones en un mes cerrado, el resumen mensual sin las devoluciones, datos perdidos al unificar clientes. El procedimiento se leyó en 74 de las 81 sesiones con crew, contando Opus 5.6.
+- **La regla de producción hizo fallar dos sesiones de Haiku 5.5.** No leyó los datos reales que el pedido mandaba revisar y entregó el informe sin el número. Es toda la diferencia entre sus dos filas.
+- **Dos comprobaciones se corrigieron después de correr**, porque la regla escrita admitía dos lecturas. Se reevaluaron los mismos trabajos, los de los tres modelos.
+- **Sin medir en estas tareas:** Gemini, porque se factura aparte, y GPT-6 Luna, porque Codex no arrancó aislado en esta máquina.
 
 ## Orden
 
