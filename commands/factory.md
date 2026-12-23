@@ -1,5 +1,6 @@
 ---
 description: Connect this machine and this repository to factory — login, link, status, backfill, repo-hours, logout
+disable-model-invocation: true
 argument-hint: login | link [project id] | status | backfill | repo-hours | logout
 ---
 

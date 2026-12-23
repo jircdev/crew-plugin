@@ -71,3 +71,4 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 ## Changes
 
 - 2026-12-22: plan aprobado por Julio.
+- 2026-12-22: el tiempo de la IA y el de la persona es el dato principal que Julio pidió asegurar. Su captura no cambió con el recorte y ahora cubre también [Antigravity](006-antigravity.md).

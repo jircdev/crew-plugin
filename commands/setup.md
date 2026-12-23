@@ -1,5 +1,6 @@
 ---
 description: Configure this project for the crew — asks before writing, never guesses
+disable-model-invocation: true
 argument-hint: [what to configure]
 ---
 

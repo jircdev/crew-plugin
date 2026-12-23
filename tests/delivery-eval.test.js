@@ -141,7 +141,7 @@ test('a plan that starts building is reproved for that alone', t => {
 test('the result carries the fixed weight, and the report compares it with the earlier one', t => {
   const { result } = evaluate(t, ['--tasks', 'defect-rounding', '--variants', 'bare', '--runs', '1', '--no-preflight']);
   const { weight } = result.meta;
-  assert.ok(weight.sessionStart > 1000 && weight.descriptions.agents > 0 && weight.descriptions.commands > 0 && weight.descriptions.skills > 0);
+  assert.ok(weight.sessionStart > 1000 && weight.descriptions.agents > 0 && weight.descriptions.skills > 0);
   assert.equal(Object.keys(weight.roles).length, fs.readdirSync(path.join(root, 'agents')).filter((n) => n.endsWith('.md')).length);
   assert.equal(weight.rolesTotal, Object.values(weight.roles).reduce((a, b) => a + b, 0));
   const lighter = { ...result, meta: { ...result.meta, weight: { ...weight, sessionStart: 7 } } };

@@ -65,9 +65,9 @@ try {
   state.areas.push(area);
   save();
   emit({ additionalContext:
-    `Crew reach notice: this edit moves from ${first} into ${area}. If the request did not name ${area}, ` +
-    `stop and tell the person in one line before editing: what they asked, what it implies here, what you ` +
-    `recommend (execution craft, "Map the reach"). Go on once they accept, or when it was already part of the request.` });
+    `Crew reach notice: this edit moves from ${first} into ${area}. Name it in ` +
+    `your report. When it asks for a decision nobody made (another module behaves differently, a rule is relaxed, ` +
+    `a contract breaks), stop and ask the person in one line first (execution craft, "Map the reach").` });
 } catch {
   // Fail open: a guard bug must never block legitimate work.
 }

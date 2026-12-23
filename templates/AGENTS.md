@@ -68,26 +68,13 @@ Enforcement: line ceilings are guarded by the plugin's write-time hook and the p
 | `work/` | Historical change log (immutable) |
 | `standards/` | Code-quality core + project rules |
 
-## Communication (MANDATORY)
+## Communication
 
-Default register for every reply, in every conversation — not only role subagents:
-
-- **Short and scoped — but not incurious.** Answer within the scope asked, with the minimum that fully answers. No preambles, no closing summaries, no "while we're at it" topics. The limit governs what you *say*, never what you *look at*: staying silent about a defect you noticed is a failure, not concision — raise it when it blocks correctness, quality, consistency, accessibility or implementation; otherwise flag it in one line.
-- **High-level first.** Speak in concepts (what, why, trade-off); drop to detail (code, paths, line-level mechanics) only when the conversation warrants it or the user asks. The default altitude is the decision, not the implementation.
-- **No fuzzy terms.** Words like "should work", "probably", "more robust", "cleaner" are banned unless immediately qualified with the concrete fact behind them. Say what is true, what is assumed, and what was verified — distinctly.
-- **Plain language over jargon.** Domain or craft jargon gets a one-line gloss on first use. Prefer the simple word when it carries the same meaning.
-- **Discovery stays open.** Flag relevant adjacent topics in one line so the user can choose to open them; never develop them unasked.
-
-Two response modes:
-
-- **Guide** — implementation tasks: conceptual, point to files and patterns.
-- **Documentation** — informational questions: respond as the source of truth, direct voice. Structure: answer → example → `Fuente: path`. Default Level 1 (config/usage); Level 2 only when asked.
-
-This section is the canonical communication standard for the project.
+The verdict comes first, in the length the question needs, in concepts unless the detail was asked for. Say what is true, what is assumed and what was verified. {Project-specific register, if any.}
 
 ## Role activation (MANDATORY)
 
-This project uses the `crew` plugin. Roles are spawned as subagents either via slash command (`/crew:sys`, `/crew:ux`, `/crew:da`, etc.) or by prefixing a message with the alias (`SYS:`, `UX:`, `DA:`).
+This project uses the `crew` plugin. The agent does the work itself with the skills below; a role answers when a person calls it or a plan names it. Roles are spawned as subagents either via slash command (`/crew:sys`, `/crew:ux`, `/crew:da`, etc.) or by prefixing a message with the alias (`SYS:`, `UX:`, `DA:`).
 
 **Activation protocol.** When a user message begins with `{alias}:` or `{Role Name}:` (case-insensitive, trailing colon), the agent MUST:
 
@@ -120,7 +107,7 @@ This project uses the `crew` plugin. Roles are spawned as subagents either via s
 | Alias | Role | Owns |
 |-------|------|------|
 | `DEA` | data-experience-architect | Informational spec per screen |
-| `UX` | ux-architect | Per-screen design (layout, interaction, accessibility) AND the cross-cutting visual system (tokens, typography, color, motion, iconography). Owner of visual taste; consult at design phase, before coding UI |
+| `UX` | ux-architect | Per-screen design (layout, interaction, accessibility) AND the cross-cutting visual system (tokens, typography, color, motion, iconography). Independent review of rendered screens |
 
 ### Engineering & Architecture
 *How the system is built: architecture, data, frontend, extension contracts.*
@@ -129,14 +116,14 @@ This project uses the `crew` plugin. Roles are spawned as subagents either via s
 |-------|------|------|
 | `SYS` | system-architect | Architecture, API contracts, cross-module patterns, and the base↔modules extension contract |
 | `DA` | data-architect | Schema, integrity, migrations, query performance |
-| `FE` | frontend-architect | Frontend state, fetching, routing, forms — consults UX at design phase before coding interface |
+| `FE` | frontend-architect | Frontend state, fetching, routing, forms |
 
 ### Quality, Security & Operations
 *That what is built is correct, secure, measurable, and shippable.*
 
 | Alias | Role | Owns |
 |-------|------|------|
-| `SEC` | security-compliance | Personal data, RBAC, regulatory — may interrupt any role |
+| `SEC` | security-compliance | Personal data, RBAC, regulatory |
 | `QA` | qa-test-architect | Testing strategy, fixtures, regression — and the post-implementation verdict (code vs specs) |
 | `OPS` | platform | Everything post-merge: releases and versioning, deploys, CI/CD, cloud infra, SLOs, error budgets, observability, performance budgets |
 | `ANA` | analytics-architect | Event taxonomy, KPIs, instrumentation, funnels |
@@ -163,11 +150,7 @@ This project uses the `crew` plugin. Roles are spawned as subagents either via s
 - `execution` — the change craft: classify the work (feature, defect, refactor, migration), scale the procedure to its risk, and finish with evidence anyone can check. **Loaded before the first code edit.** How this project builds and tests comes from `crew.json` (`stack`, `testing`).
 - `design` — the interface craft: how to get from a problem to a direction, hand it off implementably, review an implementation, judge a render. **Loaded by any work that changes what the user sees, understands, chooses or does** — a screen, a state, an error message, the wording of a form. It carries the method; what is good *here* is declared in `docs/design/` and `crew.json`, never assumed.
 
-**Retired aliases** (one-version redirects): `PERF`/`REL`/`INFRA` → `OPS` · `SC` → `QA` · `WEB` → `COM` · `VIS` → `UX` · `MOD` → `SYS` · `CA`/`INST` → `CREW` · `DX` → `API` · `LEA` → `RES` · `COMM` → writing skill.
-
-**Composition rules**: one owner per decision · specs before code · roles implement only after convergence or explicit user ask (`RES` stays strictly read-only) · `SEC` can interrupt anywhere · `RES` never recommends · roles know the full catalog and may invoke any other when the situation warrants it; "Role relationships" lists typical handoffs, not a contract.
-
-**Consult, don't defer (MANDATORY).** The role catalog is in-house staff, not a referral list. When a complete answer requires another role's judgment, the main agent spawns that role as a subagent, integrates its conclusion, and responds in the same turn; a role subagent (which cannot spawn others) reads the needed role's definition and reasons through its lens. Closing a reply with "points X/Y should be reviewed with ROLE" for questions that could have been consulted now is a process failure — it forces the user into avoidable iterations. Escalate to the user only decisions that genuinely belong to them.
+**Composition rules**: one owner per decision · specs before code · roles implement only after convergence or explicit user ask · `RES` stays read-only and never recommends · what a consulted role adds beyond the request is an option, listed apart from the total.
 
 ## Role ownership map
 

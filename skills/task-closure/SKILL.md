@@ -1,6 +1,6 @@
 ---
 name: task-closure
-description: "The closing circuit of a task in a repository connected to factory: the agent closes the task, proposes the person hours, loads what the person confirms, and on later adjustments reopens the task and updates the record of that day and topic. Load WHEN a task or requirement you worked on is finished, BEFORE reporting it as done, and WHEN the person asks for changes on work already closed; triggers on 'done', 'finished', 'delivered', 'close this', 'archive', 'archivar', 'cerramos', 'one more change', 'adjust this', 'terminé', 'listo', 'cerrá la tarea', 'cargá las horas', 'falta un ajuste', 'cambiá esto'. The hours steps need the factory MCP; the closure check before reporting closed or archiving runs in every repository."
+description: "How a task closes: closure check, human test, AI and person hours, reopening for later adjustments. Load before reporting work as finished, before archiving a session, and when the person asks to change work already closed (cerramos, listo, falta un ajuste)."
 ---
 
 # Task closure — closing a task and its hours

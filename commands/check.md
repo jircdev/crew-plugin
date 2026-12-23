@@ -1,5 +1,6 @@
 ---
 description: "Readiness check — run the project's declared test commands and leave receipts"
+disable-model-invocation: true
 argument-hint: "[kind]"
 ---
 

@@ -256,7 +256,7 @@ Hook: [`../../hooks/nudge-reach.js`](../../hooks/nudge-reach.js) (PreToolUse on 
 
 ## Reply shape
 
-No hook. Reply shape lives in the session baseline ([`standards/session-context.md`](../../standards/session-context.md), "Reply shape"): verdict first, one line per question, structure only for a requested report, plan or document, and the minimum necessary to answer. Any check of a reply runs after the person has read it, so a hook can only add a second copy of the same answer; the plugin removed the Stop hook that did that (`guard-reply.js`). The evaluation set [`evals/conversation`](../../evals/conversation/README.md) measures whether the baseline lands.
+No hook. Reply shape lives in the session baseline ([`standards/session-context.md`](../../standards/session-context.md), "Replies"): verdict first, in the length the question needs. Any check of a reply runs after the person has read it, so a hook can only add a second copy of the same answer; the plugin removed the Stop hook that did that (`guard-reply.js`). The evaluation set [`evals/conversation`](../../evals/conversation/README.md) measures whether the baseline lands.
 
 ## Factory mode
 

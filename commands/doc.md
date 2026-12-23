@@ -1,5 +1,6 @@
 ---
 description: Activate documentation-steward role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

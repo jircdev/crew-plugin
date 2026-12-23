@@ -5,7 +5,7 @@ Crew tiene una sola base: `agents/` contiene los 17 roles,
 y `standards/` y `templates/` las convenciones. `hooks/lib/config.js` interpreta
 el mismo `crew.json` en ambos hosts. No se necesita una configuración paralela.
 
-Las 34 skills de alias se generan como enlaces a esa base, una por cada comando
+Las 23 skills de alias se generan como enlaces a esa base, una por cada comando
 de `commands/`. Claude conserva `/crew:<alias>` y los subagentes; si una skill
 prevalece sobre el comando homónimo, su entrada remite al procedimiento original.
 Codex usa esas skills y el adaptador `integrations/codex/README.md`. Codex no

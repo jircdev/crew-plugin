@@ -1,5 +1,6 @@
 ---
 description: "Diagnose this project's crew install — repair or uninstall only what crew wrote"
+disable-model-invocation: true
 argument-hint: "[standard [path] | security [--user] | repair | uninstall] [--dry-run]"
 ---
 

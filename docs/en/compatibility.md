@@ -5,7 +5,7 @@ procedures, `skills/design`, `skills/writing`, `skills/planning` and `skills/exe
 and `templates/` the conventions. `hooks/lib/config.js` interprets the same
 `crew.json` in both hosts. No parallel project configuration is needed.
 
-The 34 alias skills are generated links to that base, one per command in
+The 23 alias skills are generated links to that base, one per command in
 `commands/`. Claude retains `/crew:<alias>` and subagents; when a skill takes
 precedence over its same-name command, it points back to the original procedure.
 Codex uses those skills and `integrations/codex/README.md`. Codex does not

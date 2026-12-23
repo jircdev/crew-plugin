@@ -1,5 +1,6 @@
 ---
 description: Activate data-architect role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

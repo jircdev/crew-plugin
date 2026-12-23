@@ -1,5 +1,6 @@
 ---
 description: Activate functional-analyst role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

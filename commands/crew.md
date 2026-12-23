@@ -1,5 +1,6 @@
 ---
 description: Activate crew meta-role — govern the role catalog or install/activate the crew
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

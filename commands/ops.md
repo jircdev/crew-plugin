@@ -1,5 +1,6 @@
 ---
 description: "Activate platform role (OPS) — releases, deploys, infra, SLOs: everything post-merge"
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

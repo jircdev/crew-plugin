@@ -1,5 +1,6 @@
 ---
 description: Activate dx-architect role (API, extended profile) — public API/SDK developer experience
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

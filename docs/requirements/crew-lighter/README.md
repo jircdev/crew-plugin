@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-22
 - **Author role:** CREW, con ANA (métricas), SYS (contrato con factory) y DA (dato en factory)
-- **Status del plan:** Ready — aprobado por Julio el 2026-12-22.
+- **Status del plan:** In progress — aprobado por Julio el 2026-12-22; el criterio cambió ese mismo día a núcleo mínimo.
 
 ## Contexto
 
@@ -43,18 +43,36 @@ Detalle: [Opus 5.6](../../../evals/delivery/results/1.10.0-202612230005.md) y [O
 - **El agente sin crew también escribió planes que cumplen el estándar**, porque el proyecto de prueba tiene la plantilla de crew en su carpeta de requerimientos. El estándar vive en el proyecto y alcanza con leerlo.
 - **Límite de la prueba:** todo sale al 100 %, así que muestra si un cambio abarata crew o rompe algo grande. Una pérdida leve de criterio no se ve. Además, ninguna tarea consultó a UX, arquitectura o datos.
 
+## Queda un núcleo mínimo, y lo demás vuelve si demuestra que suma
+
+Julio lo definió el 2026-12-22, al ver que con y sin crew el resultado era el mismo: lo que no suma valor se quita.
+
+| Parte de crew | Qué pasa |
+|---|---|
+| Registro del tiempo de la IA y del tiempo de la persona | Queda, y es lo principal. Se extiende a Antigravity |
+| Estándar de planes y estimación | Queda |
+| Conexión con factory y cierre de tareas | Queda |
+| Permiso antes de tocar producción y reglas de seguridad | Queda, en versión corta |
+| Consultas automáticas a otros roles | Se quitan. Un rol responde cuando lo llama una persona o lo nombra un plan |
+| Los 17 roles | Quedan con lo propio de cada uno: de 290.490 a 126.214 caracteres |
+| Texto que carga cada sesión | Baja de unos 21.900 a 6.874 caracteres |
+| 12 alias viejos | Se eliminan |
+
+La meta es que crew cueste como mucho un 15 % más que el agente solo, con la misma aceptación.
+
 ## Orden
 
 | # | Requirement | Estado | Sin IA | Agéntico: IA | Agéntico: persona | Por qué en este lugar |
 |---|---|---|---|---|---|---|
 | 001 | [Punto de partida en laboratorio](001-lab-baseline.md) | Delivered | 12 | 3,3 | 0,25 | Sin la foto de antes no se puede saber si los cambios sirvieron |
-| 002 | [Roles sin texto repetido](002-lighter-roles.md) | Ready | 20,5 | 3,7 | 0,5 | Es el cambio que más peso quita |
-| 003 | [Retiro de los alias viejos](003-retire-old-aliases.md) | Ready | 3 | 0,35 | 0 | Cambio corto, sin efecto en el comportamiento |
-| 004 | [UX como skill](004-ux-as-skill.md) | Ready | 15 | 2,6 | 0,5 | Cambia cómo se trabaja; va solo, para poder atribuirle el resultado |
+| 002 | [Roles sin texto repetido](002-lighter-roles.md) | In progress | 20,5 | 3,7 | 0,5 | Es el cambio que más peso quita |
+| 003 | [Retiro de los alias viejos](003-retire-old-aliases.md) | Delivered | 3 | 0,35 | 0 | Cambio corto, sin efecto en el comportamiento |
+| 004 | [UX como skill](004-ux-as-skill.md) | In progress | 15 | 2,6 | 0,5 | Cambia cómo se trabaja; va solo, para poder atribuirle el resultado |
 | 005 | [Dato de crew al cerrar una actividad](005-crew-data-at-close.md) | Ready | 16 | 2,05 | 0,5 | La medición en factory empieza con el crew ya corregido |
-| | **Total del lado de crew** | | **66,5** | **12** | **1,75** | |
+| 006 | [Crew en Antigravity](006-antigravity.md) | In progress | 14 | 2,2 | 0,35 | Lleva el estándar y el registro de los dos tiempos a los modelos de Google |
+| | **Total del lado de crew** | | **80,5** | **14,2** | **2,1** | |
 
-La parte de factory está en `C:\w\bg\factory\docs\requirements\crew-measurement\README.md` («Medición de crew») y suma 15 horas sin IA; 2,05 de IA y 0,75 de persona. **El plan completo: sin IA, 81,5 horas; agéntico, 14,05 horas de IA y 2,5 de persona.** Termina con todo funcionando y probado en local. Publicar cada versión del plugin y desplegar factory son tareas aparte.
+La parte de factory está en `C:\w\bg\factory\docs\requirements\crew-measurement\README.md` («Medición de crew») y suma 15 horas sin IA; 2,05 de IA y 0,75 de persona. **El plan completo: sin IA, 95,5 horas; agéntico, 16,25 horas de IA y 2,85 de persona.** Termina con todo funcionando y probado en local. Publicar cada versión del plugin y desplegar factory son tareas aparte.
 
 La medición sola bajó de 64 a 31 horas sin IA con las decisiones de Julio. Las otras 50,5 son la simplificación, que la primera versión del plan dejaba afuera.
 
@@ -78,7 +96,6 @@ Quedó sin hacer el aviso temprano: avisar al primer cambio de archivos cuando l
 ## Fuera del total, como opciones
 
 - **Aviso temprano de sesión sin actividad.** Hoy la búsqueda ocurre al cerrar. Con este aviso ocurriría al empezar a cambiar archivos, y el tiempo iría desde el principio a la actividad correcta. Conviene ver primero cuánto resuelve la búsqueda al cierre.
-- **Adaptador para Gemini.** Crew no se instala hoy en ninguna herramienta de Google. La documentación de Gemini CLI avisa que Antigravity CLI la reemplazó en junio de 2026, así que primero hay que saber con qué programa usa Gemini el equipo.
 - **Lecciones al cierre.** Cuando la persona corrige algo, el agente propone una lección de una línea y la persona la aprueba; las repetidas se vuelven propuestas de cambio. Se planifica cuando el resto esté estable.
 - **Pasar datos y arquitectura a skill.** Solo si UX como skill da buen resultado. Seguridad, calidad e investigación siguen como subagentes, porque ahí la mirada independiente es lo que se busca.
 

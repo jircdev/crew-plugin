@@ -1,5 +1,6 @@
 ---
 description: Activate product-strategist role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

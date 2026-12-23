@@ -1,5 +1,6 @@
 ---
 description: Activate security-compliance role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

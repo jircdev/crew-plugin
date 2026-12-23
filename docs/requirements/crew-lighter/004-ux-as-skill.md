@@ -1,6 +1,6 @@
 # 004 — UX como skill, con el subagente para revisar
 
-- **Status:** Ready
+- **Status:** In progress
 - **Plan:** crew-lighter ([README](README.md))
 - **Date:** 2026-12-22
 - **Author role:** CREW, con UX (qué criterio se conserva) y QA (comparación)
@@ -41,8 +41,8 @@ UX es el candidato para empezar: es el rol más usado junto con seguridad en las
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
 | Criterio de UX dentro de la skill de diseño | 6 | 0,7 | 0 | | | | | 1 skill y 2 o 3 archivos de referencia. Integra unos 24.000 caracteres del rol con 15.000 de la skill, sin repetir |
-| Subagente de UX reducido a revisor | 3 | 0,35 | 0 | | | | | 1 rol. Define cuándo se lo llama y qué devuelve |
-| Disparadores, comando, adaptador y guías | 3 | 0,35 | 0 | | | | | Texto de inicio de sesión, 1 comando, 1 adaptador, 2 guías y changelog |
+| Subagente de UX reducido a revisor | 3 | 0,35 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 1 rol. Define cuándo se lo llama y qué devuelve |
+| Disparadores, comando, adaptador y guías | 3 | 0,35 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | Texto de inicio de sesión, 1 comando, 1 adaptador, 2 guías y changelog |
 | Comparación antes y después | 3 | 1,2 | 0,5 | | | | | Los 9 casos de `evals/design/` con la forma actual y con la nueva, más 4 pantallas de prueba. La persona mira las 4 pantallas de a pares, sin saber cuál es cuál, y elige la mejor de cada par, 30 minutos |
 | **Total** | **15** | **2,6** | **0,5** | — | — | | | |
 
@@ -70,3 +70,4 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 ## Changes
 
 - 2026-12-22: plan aprobado por Julio.
+- 2026-12-22: por el criterio de núcleo mínimo, el agente ya diseña con la skill y el rol de UX queda para revisar y para el sistema visual. La skill no creció: suma criterio del rol solo si la comparación de pantallas muestra que hace falta. Esa comparación sigue pendiente.

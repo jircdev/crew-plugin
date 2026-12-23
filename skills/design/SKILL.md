@@ -1,6 +1,6 @@
 ---
 name: design
-description: "The design craft, loadable by ANY role whose work changes what a user sees, understands, chooses or does — a screen, a flow, a state, an empty view, an error message, the wording of a form, a chart, an exported document. Owns the METHOD (how to arrive at a composition, how to hand it off, how to review an implementation, how to judge a render), never what is beautiful in this product — that belongs to the project's declared design memory. Load BEFORE proposing, specifying or coding any visible surface; triggers on 'new screen', 'redesign', 'this looks off', 'review this UI', 'design the flow', 'diseñar la pantalla', 'revisar la interfaz'."
+description: "How an interface is designed, handed off and reviewed. Load before proposing or coding anything the user sees: a screen, a flow, a state, a message, a form, a chart."
 ---
 
 # Design — the interface craft

@@ -2,6 +2,14 @@
 
 16 roles core más 1 perfil extendido, invocados como `/crew:<alias>` (o el prefijo `ALIAS:` donde esté activado). Léelos de dos formas: por **área** (cómo están organizados) y por **etapa de entrega** (cuándo actúa cada uno) — ambas abajo. Tabla de propiedad completa: [`templates/AGENTS.md`](../../templates/AGENTS.md).
 
+## Cuándo actúa un rol
+
+El agente hace el trabajo él mismo, con los oficios de crew (las skills de abajo). Un rol responde cuando lo llama una persona, con `/crew:<alias>` o con el prefijo `ALIAS:`, o cuando un plan lo nombra. Lo que un rol agrega y nadie pidió llega como opción, con sus horas fuera del total.
+
+Todos los roles trabajan con el modelo de la conversación que los llama. Lo que comparten está escrito una sola vez, en [`standards/role-context.md`](../../standards/role-context.md), y un hook se lo agrega a cada rol cuando empieza.
+
+La razón es una medición del 2026-12-22: con crew y sin crew, las 21 sesiones de prueba entregaron lo mismo, y con crew costaron un 81 % más. Consultar roles de forma automática era lo más caro ([resultados](../requirements/crew-lighter/README.md#qué-mostró-el-punto-de-partida)).
+
 ## Por área
 
 Cada rol pertenece a exactamente una de seis áreas, que siguen el proceso de punta a punta: descubrimiento, producto, diseño, ingeniería, calidad y gobernanza.
@@ -33,13 +41,13 @@ Cada rol pertenece a exactamente una de seis áreas, que siguen el proceso de pu
 |-------|-----|----------|
 | `SYS` | system-architect | Arquitectura, contratos de API, patrones entre módulos y el contrato de extensión plataforma-base ↔ módulos/productos. |
 | `DA` | data-architect | Esquema, integridad, migraciones, rendimiento de consultas. |
-| `FE` | frontend-architect | Estado de frontend, fetching de datos, routing, formularios — consulta a `UX` en fase de diseño antes de codificar cualquier interfaz. |
+| `FE` | frontend-architect | Estado de frontend, fetching de datos, routing, formularios. |
 
 **5. Calidad, Seguridad y Operaciones** — que lo construido sea correcto, seguro, medible y entregable: testing, seguridad, operaciones, analítica.
 
 | Alias | Rol | Qué hace |
 |-------|-----|----------|
-| `SEC` | security-compliance | Datos personales, RBAC, regulatorio — puede interrumpir a cualquier rol. |
+| `SEC` | security-compliance | Datos personales, RBAC, regulatorio. |
 | `QA` | qa-test-architect | Estrategia de testing, fixtures, cobertura de regresión; en modo veredicto, el veredicto post-implementación de código vs. las especificaciones escritas. |
 | `OPS` | platform | Todo lo posterior al merge: releases, versionado, orden de publicación, changelog, deploys, CI/CD, infra cloud, SLOs, error budgets, observabilidad en runtime, presupuestos de rendimiento. |
 | `ANA` | analytics-architect | Taxonomía de eventos, KPIs, instrumentación, funnels. |
@@ -85,7 +93,7 @@ El diseño técnico (etapa 3) **no** es un gate obligatorio antes de cada story:
 
 ## Aliases retirados
 
-El catálogo se consolidó en la 0.21 y cada alias retirado tiene un sucesor. Los slash commands antiguos todavía existen: avisan cuál es el sucesor y siguen con la tarea en ese rol. Para migrar un proyecto existente: [migration-0.21.md](migration-0.21.md).
+El catálogo se consolidó en la 0.21 y cada alias retirado tiene un sucesor. Los comandos antiguos ya no existen: usa el sucesor de la tabla. Para migrar un proyecto existente: [migration-0.21.md](migration-0.21.md).
 
 | Alias antiguo | Sucesor | Por qué |
 |---------------|---------|---------|

@@ -1,5 +1,6 @@
 ---
 description: Activate data-experience-architect role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

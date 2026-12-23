@@ -125,12 +125,8 @@ test('off-repo plan nudge: notice for an hours table, silent when it links its w
   assert.match(call('Artifact', { file_path: page }).additionalContext, /planning/);
 });
 
-test('every role carries the same standards rule; the baseline routes plans to the planning craft', () => {
-  const rule = /## Standards over dictated formats\n\n([^\n]+)/;
-  const bodies = fs.readdirSync(path.join(root, 'agents')).map(f => fs.readFileSync(path.join(root, 'agents', f), 'utf8').replace(/\r\n/g, '\n'));
-  const found = bodies.map(b => (b.match(rule) || [])[1]);
-  assert.ok(found.every(Boolean), 'a role lacks the rule');
-  assert.equal(new Set(found).size, 1, 'the rule diverges between roles');
+test('the shared role rules and the baseline route plans to the planning craft', () => {
+  assert.match(fs.readFileSync(path.join(root, 'standards/role-context.md'), 'utf8'), /Load the `planning` skill before a plan[^.]*effective standard over any other format/);
   const baseline = fs.readFileSync(path.join(root, 'standards/session-context.md'), 'utf8');
   assert.match(baseline, /load the `planning` skill first and live in the repo/);
   assert.ok(fs.existsSync(path.join(root, 'skills/planning/SKILL.md')));

@@ -1,6 +1,6 @@
 # 003 — Retiro de los alias viejos
 
-- **Status:** Ready
+- **Status:** Delivered
 - **Plan:** crew-lighter ([README](README.md))
 - **Date:** 2026-12-22
 - **Author role:** CREW
@@ -34,9 +34,9 @@ Cada alias existe dos veces: como comando y como skill generada para Codex. En t
 
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
-| Alias borrados y generador ajustado | 1,5 | 0,2 | 0 | | | | | 12 comandos, 12 skills, 1 script y los tests que los nombran. Lo cubren los tests |
-| Tabla de reemplazos, migración y changelog | 1,5 | 0,15 | 0 | | | | | 2 guías, 2 notas de migración, `migrations.json` y changelog |
-| **Total** | **3** | **0,35** | **0** | — | — | | | |
+| Alias borrados y generador ajustado | 1,5 | 0,2 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 12 comandos, 12 skills, 1 script y los tests que los nombran. Lo cubren los tests |
+| Tabla de reemplazos, migración y changelog | 1,5 | 0,15 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 2 guías, 2 notas de migración, `migrations.json` y changelog |
+| **Total** | **3** | **0,35** | **0** | — | — | — | — | |
 
 Sin contraste con horas reales de tareas parecidas: este repositorio no está conectado a factory.
 
@@ -44,10 +44,11 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 
 | Scenario | Level | Harness | Artifact | Status |
 |----------|-------|---------|----------|--------|
-| Ningún comando ni skill lleva un alias retirado | unit | node:test | tests/catalog.test.js | planned |
-| Las skills de Codex coinciden con los comandos | integration | `sync-codex.js --check` | scripts/sync-codex.js | planned |
-| La guía de roles dice qué rol reemplaza a cada alias retirado | unit | node:test | tests/catalog.test.js | planned |
+| Ningún comando ni skill lleva un alias retirado | unit | node:test | tests/catalog.test.js | passing |
+| Las skills de Codex coinciden con los comandos | integration | `sync-codex.js --check` | scripts/sync-codex.js | passing |
+| La guía de roles dice qué rol reemplaza a cada alias retirado | unit | node:test | tests/catalog.test.js | passing |
 
 ## Changes
 
 - 2026-12-22: plan aprobado por Julio.
+- 2026-12-22: entregado en local. Se quitó además la descripción de los 23 comandos del texto que carga cada sesión: la persona los sigue escribiendo igual. Sin nota en `migrations.json`, que se escribe al publicar la versión.

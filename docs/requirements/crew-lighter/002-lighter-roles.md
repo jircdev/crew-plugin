@@ -1,6 +1,6 @@
 # 002 — Roles sin texto repetido
 
-- **Status:** Ready
+- **Status:** In progress
 - **Plan:** crew-lighter ([README](README.md))
 - **Date:** 2026-12-22
 - **Author role:** CREW
@@ -47,12 +47,12 @@ Hay además dos datos equivocados. Catorce roles afirman que un subagente no pue
 
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
-| Lo común, escrito una sola vez | 8 | 1 | 0,25 | | | | | 17 archivos, 3 secciones en cada uno. Exige leer cada sección para separar lo general del criterio propio. La persona lee tres roles ya reducidos (arquitectura, UX y seguridad) y confirma que conservan su criterio, 15 minutos |
-| Lo que queda, reescrito para los modelos actuales | 5 | 0,6 | 0 | | | | | 17 archivos y el texto de inicio de sesión. Afirmativo, sin topes de oraciones |
-| Consulta entre roles sin el dato vencido | 1 | 0,15 | 0 | | | | | 14 roles y la plantilla `AGENTS.md` |
-| Modelo heredado de la sesión | 0,5 | 0,05 | 0 | | | | | 17 cabeceras |
-| Lo que agrega un rol consultado va como opción | 1 | 0,15 | 0 | | | | | Texto de inicio de sesión y skill de planificación. Nombra las reglas que siguen obligando |
-| Test de repetición y de peso máximo | 2 | 0,25 | 0 | | | | | 1 archivo de test: ningún párrafo repetido en tres roles o más, y tope de caracteres |
+| Lo común, escrito una sola vez | 8 | 1 | 0,25 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 17 archivos, 3 secciones en cada uno. Exige leer cada sección para separar lo general del criterio propio. La persona lee tres roles ya reducidos (arquitectura, UX y seguridad) y confirma que conservan su criterio, 15 minutos |
+| Lo que queda, reescrito para los modelos actuales | 5 | 0,6 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 17 archivos y el texto de inicio de sesión. Afirmativo, sin topes de oraciones |
+| Consulta entre roles sin el dato vencido | 1 | 0,15 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 14 roles y la plantilla `AGENTS.md` |
+| Modelo heredado de la sesión | 0,5 | 0,05 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 17 cabeceras |
+| Lo que agrega un rol consultado va como opción | 1 | 0,15 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | Texto de inicio de sesión y skill de planificación. Nombra las reglas que siguen obligando |
+| Test de repetición y de peso máximo | 2 | 0,25 | 0 | 2026-12-22T23:23:19-03:00 | 2026-12-22T23:31:19-03:00 | — | — | 1 archivo de test: ningún párrafo repetido en tres roles o más, y tope de caracteres |
 | Comparación de laboratorio, guías y changelog | 3 | 1,5 | 0,25 | | | | | 42 sesiones automáticas solo con crew (21 por modelo), 2 guías y changelog. La persona lee la comparación y decide si el cambio queda, 15 minutos |
 | **Total** | **20,5** | **3,7** | **0,5** | — | — | | | |
 
@@ -62,10 +62,10 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 
 | Scenario | Level | Harness | Artifact | Status |
 |----------|-------|---------|----------|--------|
-| Ningún párrafo se repite en tres roles o más | unit | node:test | tests/catalog.test.js | planned |
-| Los roles suman 160.000 caracteres o menos | unit | node:test | tests/catalog.test.js | planned |
-| Ningún rol fija modelo ni afirma qué subagentes puede lanzar | unit | node:test | tests/catalog.test.js | planned |
-| Cada rol conserva propósito, autoridad, alcance y entregable | unit | node:test | tests/catalog.test.js | planned |
+| Ningún párrafo se repite en tres roles o más | unit | node:test | tests/catalog.test.js | passing |
+| Los roles suman 135.000 caracteres o menos | unit | node:test | tests/catalog.test.js | passing |
+| Ningún rol fija modelo ni afirma qué subagentes puede lanzar | unit | node:test | tests/catalog.test.js | passing |
+| Cada rol conserva propósito, autoridad, alcance y entregable | unit | node:test | tests/catalog.test.js | passing |
 | Ninguna tarea baja su aceptación y el consumo baja o se mantiene | integration | evals/delivery | evals/delivery/results/ | planned |
 | Los roles reducidos conservan su criterio | manual | none | Ver Human test | planned |
 
@@ -82,3 +82,5 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 ## Changes
 
 - 2026-12-22: plan aprobado por Julio.
+- 2026-12-22: criterio nuevo, aprobado por Julio: queda un núcleo mínimo y lo demás vuelve solo si demuestra que mejora el resultado. Se quitan las consultas automáticas a otros roles. El tope de los roles baja de 160.000 a 135.000 caracteres (quedaron en 126.214), y lo que carga cada sesión tiene un tope de 8.000.
+- 2026-12-22: los seis primeros hitos se hicieron juntos y comparten hora de inicio y de fin. Las horas de IA quedan en «—» porque nada las midió por hito.

@@ -1,5 +1,6 @@
 ---
 description: Activate researcher role — read-only exploration, findings never recommendations
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

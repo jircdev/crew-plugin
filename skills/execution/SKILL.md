@@ -1,6 +1,6 @@
 ---
 name: execution
-description: "The execution craft, loadable by ANY role (and by the main agent) that is about to change code — implementing a feature, fixing a defect, refactoring, migrating data or a schema. Owns HOW a change is made and proven: classify the work, scale the procedure to its risk, finish with evidence anyone can check; never the domain decisions inside it. Load BEFORE the first code edit; triggers on 'implement', 'fix', 'bug', 'refactor', 'migrate', 'add support for', 'make it work', 'implementá', 'corregí', 'arreglá', 'refactorizá', 'migrá', 'agregá'."
+description: "How a code change is made and proven: classify it, scale the procedure to its risk, finish with evidence. Load before the first edit of a feature, fix, refactor or migration."
 ---
 
 # Execution — the change craft
@@ -19,8 +19,10 @@ A change is done when the behavior it promised is proven, the behavior it did no
 2. **Load the context.** The work item's acceptance criteria, the stack specification declared for the area, the testing commands, the project's own rules.
 3. **Size the risk.** The procedure has two weights:
    - **Standard** — the default.
-   - **Elevated** — the change touches a security trigger of the session baseline (authentication, authorization, untrusted input, personal data, external calls, secrets), money or any calculation people rely on, the shape of persisted data, a contract other code consumes, or deletes anything. Elevated adds four things: consult `security-compliance` when a security trigger is involved; write the tests for the rejections and abuse cases before the implementation; review the diff against every criterion before declaring done; state how the change is undone.
-4. **Map the reach.** Read who calls the code you are about to change and what it calls in turn. List every screen, caller and rule that shares the component, function or endpoint. When the reach includes something the request did not name (another module, another site, a server rule, a contract), stop before editing and tell the user in one line: "you asked for X; it implies Y in Z; I recommend A". The extra work starts only after that answer. A reach found halfway through the change stops it the same way.
+   - **Elevated** — the change touches a security trigger of the session baseline (authentication, authorization, untrusted input, personal data, external calls, secrets), money or any calculation people rely on, the shape of persisted data, a contract other code consumes, or deletes anything. Elevated adds four things: apply the security checks below when a security trigger is involved; write the tests for the rejections and abuse cases before the implementation; review the diff against every criterion before declaring done; state how the change is undone.
+
+   **Security checks.** The server decides who can do what, on every route that reads or writes the data. A query filters by the tenant or owner of the session, never by an identifier the client sent alone. Input is validated at the boundary and reaches queries, paths and commands as a parameter. Responses, logs and errors carry only the personal data the screen needs, and no secret. Each check that applies gets a test that proves the refusal. Name in the report the checks you applied.
+4. **Map the reach.** Read who calls the code you are about to change and what it calls in turn. List every screen, caller and rule that shares the component, function or endpoint. What the project's rules or the request already settle, do, and name it in the report. When the reach asks for a decision nobody made (another module changes behavior, a rule is relaxed, a contract breaks), stop before editing and tell the user in one line: "you asked for X; it implies Y in Z; I recommend A". That part starts after the answer.
 5. **Run the suite once before changing anything.** Whatever is red before you started is reported as such, and never blamed on the change or hidden by it.
 
 ## 2. Procedures
@@ -29,19 +31,19 @@ A change is done when the behavior it promised is proven, the behavior it did no
 
 1. **Read the defined flow.** Before the code, read the work item, requirement or flow document that defines the behavior. With no written flow, the intended behavior is the owner's decision: ask, and never infer it from the code.
 2. **Reproduce.** Turn the report into a test that fails at the lowest level that shows it, and watch it fail for the reported reason. A defect that cannot be reproduced is reported back with what was tried; it is never "fixed" blind.
-3. **Judge the trigger.** An error has two sides: the rule that refused and the caller that asked. Decide which side is wrong against the defined flow and the known practice for that interaction (a choice in a group of options stays chosen when tapped again). When the trigger is a user gesture, read it through `ux-architect`. The error message is evidence of a conflict; the rule behind it stays until the behavior that hit it was judged correct.
+3. **Judge the trigger.** An error has two sides: the rule that refused and the caller that asked. Decide which side is wrong against the defined flow and the known practice for that interaction (a choice in a group of options stays chosen when tapped again). The error message is evidence of a conflict; the rule behind it stays until the behavior that hit it was judged correct.
 4. **Find the cause.** Follow the wrong value back to where it is produced and fix it there. Then look for the same pattern elsewhere: a defect is often a family.
-5. **Consult the owner** of every rule, ruling or contract the fix touches, before the fix is final.
+5. **Check the rule's source** (the requirement, the ADR, the contract) for every rule the fix touches, before the fix is final. With no written source, ask the person.
 6. **Fix with the smallest change** that removes the cause.
 7. **Verify.** The new test passes, the whole suite is green.
-8. **Report** the flow read, the side judged wrong, the reach checked, the owners consulted, then the cause, the fix and the name of the regression test. In a trivial defect each of the first four fits in a few words.
+8. **Report** the flow read, the side judged wrong, the reach checked, the rules consulted, then the cause, the fix and the name of the regression test. In a trivial defect each of the first four fits in a few words.
 
 This is test-driven development applied where it pays most: the failing test comes first and stays as the guard.
 
 ### Feature
 
 1. **Criteria.** Write the observable behaviors the request implies, including the rejections it never mentions: invalid input, missing permission, data of another tenant, empty and limit values. When an ambiguity changes the implementation, ask one question; otherwise take the reading consistent with the project's rules and state it.
-2. **Design what the change needs.** Follow the structure that already exists. Consult the owning role when the change crosses a boundary: `system-architect` across modules, `data-architect` for schema, `ux-architect` for anything a user sees.
+2. **Design what the change needs.** Follow the structure that already exists. A visible surface loads the `design` skill.
 3. **Implement in small steps**, each one leaving the suite green. Write the test first when the behavior is clear; when it is still being discovered, the test follows in the same step, never in a later one.
 4. **One test per criterion**, plus one per rejection.
 5. **Validate** each criterion against its test, then run the suite.
@@ -71,7 +73,7 @@ This is test-driven development applied where it pays most: the failing test com
 
 - Fixing the symptom where it shows instead of the cause where it is produced.
 - Changing a rule (validation, guard, assertion, test expectation, invariant) so a behavior passes, before that behavior was judged against its flow. The fix belongs to the caller that should not have asked.
-- Growing the change past the request in silence: a reach the user did not name is announced before it is edited.
+- Growing the change past the request in silence.
 - A refactor and a behavior change in the same step.
 - Declaring done from reading the code, or saying "tests pass" for a suite that did not run.
 - Taking a convention from what is popular instead of from the project's stack specification.

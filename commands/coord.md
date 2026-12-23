@@ -1,5 +1,6 @@
 ---
 description: Activate delivery-coordinator role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

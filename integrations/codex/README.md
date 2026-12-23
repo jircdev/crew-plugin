@@ -4,7 +4,7 @@ This file is the Codex transport adapter. Role authority, procedures, project
 configuration and standards remain in the canonical files at the plugin root.
 
 Before applying a Crew command, read `standards/session-context.md` from this
-plugin, the project's `AGENTS.md` and `crew.json`, then the linked command and
+plugin (and `standards/role-context.md` when the command names a role), the project's `AGENTS.md` and `crew.json`, then the linked command and
 role. Resolve plugin paths relative to this file (`../..` is the plugin root),
 never by guessing an installed cache location. Read shared crafts from
 `skills/design/SKILL.md`, `skills/writing/SKILL.md`, `skills/planning/SKILL.md` and `skills/execution/SKILL.md`
@@ -21,9 +21,9 @@ Interpret canonical Claude transport syntax in Codex as follows:
   check accepts an optional test kind passed as `--kind <kind>`; doctor accepts
   `repair` or `uninstall` plus `--dry-run`, and runs those two only on request.
 - `Spawn <role> subagent` means use the host's delegation facility when it is
-  available and allowed. Supply the canonical `agents/<role>.md` body and this
-  adapter to the child. Codex has no native subagent type registered for a skill.
-  Ignore Claude frontmatter `model: opus`; preserve the user's model settings.
+  available and allowed. Supply the canonical `agents/<role>.md` body, `standards/role-context.md` and
+  this adapter to the child. Codex has no native subagent type registered for a skill.
+  Preserve the user's model settings.
   If delegation is unavailable or prohibited, apply the role in the current
   task and disclose that no independent consultation occurred. Do not claim
   independent QA for a self-review.

@@ -2,6 +2,14 @@
 
 16 core roles plus 1 extended profile, invoked as `/crew:<alias>` (or the `ALIAS:` prefix where activated). Read them two ways: by **area** (how they're organized) and by **delivery stage** (when each acts) — both below. Full ownership table: [`templates/AGENTS.md`](../../templates/AGENTS.md).
 
+## When a role acts
+
+The agent does the work itself, with crew's crafts (the skills below). A role answers when a person calls it, with `/crew:<alias>` or the `ALIAS:` prefix, or when a plan names it. What a role adds and nobody asked for arrives as an option, with its hours outside the total.
+
+Every role runs on the model of the conversation that calls it. What they share is written once, in [`standards/role-context.md`](../../standards/role-context.md), and a hook adds it to each role when it starts.
+
+The reason is a measurement of 2026-12-22: with and without crew, the 21 test sessions delivered the same, and with crew they cost 81% more. Consulting roles automatically was the most expensive part ([results, in Spanish](../requirements/crew-lighter/README.md#qué-mostró-el-punto-de-partida)).
+
 ## By area
 
 Each role belongs to exactly one of six areas, which follow the process end to end: discovery, product, design, engineering, quality and governance.
@@ -33,13 +41,13 @@ Each role belongs to exactly one of six areas, which follow the process end to e
 |-------|------|--------------|
 | `SYS` | system-architect | Architecture, API contracts, cross-module patterns, and the base-platform ↔ modules/products extension contract. |
 | `DA` | data-architect | Schema, integrity, migrations, query performance. |
-| `FE` | frontend-architect | Frontend state, data fetching, routing, forms — consults `UX` at design phase before coding any interface. |
+| `FE` | frontend-architect | Frontend state, data fetching, routing, forms. |
 
 **5. Quality, Security & Operations** — that what is built is correct, secure, measurable, and shippable: testing, security, operations, analytics.
 
 | Alias | Role | What it does |
 |-------|------|--------------|
-| `SEC` | security-compliance | Personal data, RBAC, regulatory — may interrupt any role. |
+| `SEC` | security-compliance | Personal data, RBAC, regulatory. |
 | `QA` | qa-test-architect | Testing strategy, fixtures, regression coverage; in verdict mode, the post-implementation verdict of code vs. the written specs. |
 | `OPS` | platform | Everything post-merge: releases, versioning, publish order, changelog, deploys, CI/CD, cloud infra, SLOs, error budgets, runtime observability, performance budgets. |
 | `ANA` | analytics-architect | Event taxonomy, KPIs, instrumentation, funnels. |
@@ -85,7 +93,7 @@ Technical design (stage 3) is **not** a mandatory gate before every story — de
 
 ## Retired aliases
 
-The catalog was consolidated in 0.21 and each retired alias has a successor. The old slash commands still exist: they name the successor and carry on with the task in that role. Migrating an existing project: [migration-0.21.md](migration-0.21.md).
+The catalog was consolidated in 0.21 and each retired alias has a successor. The old slash commands are gone: use the successor in the table. Migrating an existing project: [migration-0.21.md](migration-0.21.md).
 
 | Old alias | Successor | Why |
 |-----------|-----------|-----|

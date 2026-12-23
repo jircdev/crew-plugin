@@ -1,5 +1,6 @@
 ---
 description: Activate qa-test-architect role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

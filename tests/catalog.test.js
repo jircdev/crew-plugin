@@ -25,7 +25,7 @@ function unsafeScalar(value) {
 
 const roles = list('agents').map(f => f.replace(/\.md$/, ''));
 const commands = list('commands').filter(f => f.endsWith('.md'));
-const active = commands.filter(f => !/Retired alias/.test(frontmatter(read(`commands/${f}`)).description || ''));
+const active = commands;
 
 test('registration completeness: every role has a command, an alias row, EN/ES catalog entries and a Codex skill', () => {
   const agentsTable = read('templates/AGENTS.md');
@@ -42,12 +42,37 @@ test('registration completeness: every role has a command, an alias row, EN/ES c
   }
 });
 
-test('retired aliases redirect to a role or craft that exists', () => {
-  for (const f of commands.filter(f => !active.includes(f))) {
-    const target = read(`commands/${f}`).match(/use \/crew:([a-z]+)/);
-    if (target) assert.ok(commands.includes(`${target[1]}.md`), `${f}: redirects to missing /crew:${target[1]}`);
-    else assert.match(read(`commands/${f}`), /skill/, `${f}: redirect names neither a command nor a skill`);
+const RETIRED = { ca: 'CREW', comm: 'writing', dx: 'API', infra: 'OPS', inst: 'CREW', lea: 'RES', mod: 'SYS', perf: 'OPS', rel: 'OPS', sc: 'QA', vis: 'UX', web: 'COM' };
+
+test('retired aliases are gone, and the roles guide names the successor of each one', () => {
+  const guides = ['docs/en/roles.md', 'docs/es/roles.md'].map(read);
+  for (const [alias, successor] of Object.entries(RETIRED)) {
+    assert.ok(!commands.includes(`${alias}.md`), `${alias}: command still present`);
+    assert.ok(!fs.existsSync(path.join(root, 'skills', alias)), `${alias}: skill still present`);
+    for (const g of guides) assert.match(g, new RegExp(`\\| \`${alias.toUpperCase()}\` \\|[^\\n]*${successor}`), `${alias}: no successor in the guide`);
   }
+});
+
+test('roles stay light: nothing repeated across them, a total ceiling, their own sections', () => {
+  const seen = {};
+  let total = 0;
+  for (const role of roles) {
+    const text = read(`agents/${role}.md`);
+    total += text.length;
+    for (const s of ['## Purpose', role === 'researcher' ? '## Response format' : '## Deliverable format']) assert.ok(text.includes(s), `${role}: no ${s}`);
+    assert.match(text, /authority/i, `${role}: no authority`);
+    for (const p of new Set(text.split(/\n\n+/).map(x => x.trim()).filter(x => x.length > 60))) (seen[p] ??= []).push(role);
+  }
+  assert.deepEqual(Object.entries(seen).filter(([, who]) => who.length >= 3), [], 'write it once in standards/role-context.md');
+  assert.ok(total <= 135000, `the roles add up to ${total} characters`);
+});
+
+test('what every session loads stays small, and only skills are offered to the model', () => {
+  const { weigh } = require('../scripts/lib/eval-weight');
+  const w = weigh();
+  assert.equal(w.descriptions.commands, 0, 'a command lacks disable-model-invocation');
+  const loaded = w.sessionStart + w.descriptions.agents + w.descriptions.skills;
+  assert.ok(loaded <= 8000, `every session loads ${loaded} characters`);
 });
 
 test('frontmatter: agents, commands and skills carry valid, YAML-safe metadata', () => {
@@ -55,7 +80,7 @@ test('frontmatter: agents, commands and skills carry valid, YAML-safe metadata',
     const fm = frontmatter(read(`agents/${role}.md`));
     assert.ok(fm, `${role}: no frontmatter`);
     assert.equal(fm.name, role, `${role}: name does not match the file`);
-    assert.ok(['opus', 'sonnet', 'haiku'].includes(fm.model), `${role}: model must be opus, sonnet or haiku`);
+    assert.equal(fm.model, undefined, `${role}: a role runs on the session's model`);
     for (const [k, v] of Object.entries(fm)) assert.ok(!unsafeScalar(v), `${role}: unquoted ${k} contains ": "`);
   }
   for (const f of commands) {
@@ -69,14 +94,6 @@ test('frontmatter: agents, commands and skills carry valid, YAML-safe metadata',
     assert.equal(fm.name, dir, `skills/${dir}: name does not match the directory`);
     assert.ok(fm.description && !unsafeScalar(fm.description), `skills/${dir}: missing or unsafe description`);
   }
-});
-
-test('model assignment follows the written rule in the CREW role', () => {
-  const rule = read('agents/crew.md').match(/the `sonnet` roles are exactly ([^.]+)\./);
-  assert.ok(rule, 'agents/crew.md must name the sonnet roles');
-  const sonnet = [...rule[1].matchAll(/`([a-z-]+)`/g)].map(m => m[1]).sort();
-  const actual = roles.filter(r => frontmatter(read(`agents/${r}.md`)).model === 'sonnet').sort();
-  assert.deepEqual(actual, sonnet);
 });
 
 test('every manifest carries the same version, and the changelog documents it', () => {
@@ -112,7 +129,7 @@ test('the hygiene scan catches bidi controls and personal paths, and spares docu
 const STACK_TERMS = /\b(react|vue|angular|svelte|solid\.?js|next\.?js|nuxt|django|flask|fastapi|laravel|nestjs|tailwind|bootstrap|prisma|sequelize|typeorm|drizzle|zod|redux|zustand|mobx|playwright|cypress|jest|vitest|mocha|storybook|postgres(ql)?|mysql|mongodb|redis|kubernetes|terraform|docker)\b/i;
 
 function stackScope() {
-  const files = [...roles.map(r => `agents/${r}.md`), 'standards/session-context.md'];
+  const files = [...roles.map(r => `agents/${r}.md`), 'standards/session-context.md', 'standards/role-context.md'];
   const crafts = list('skills').filter(s => !commands.includes(`${s}.md`));
   files.push(...crafts.map(c => `skills/${c}/SKILL.md`));
   const walk = rel => fs.statSync(path.join(root, rel)).isDirectory()

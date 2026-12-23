@@ -10,9 +10,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8').replace(/\r\n/g, '\n');
 const files = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.md')).sort();
 
-// What the harness lists for each entry: its name and its description.
+// What the harness lists for each entry: its name and its description. An
+// entry only the person can call (disable-model-invocation) is not listed.
 function listed(name, text) {
   const front = (text.match(/^---\n([\s\S]*?)\n---/) || [])[1] || '';
+  if (/^disable-model-invocation:\s*true/m.test(front)) return 0;
   const description = (front.match(/^description:[ \t]*(.*)$/m) || [])[1] || '';
   return name.length + description.replace(/^["']|["']$/g, '').length;
 }

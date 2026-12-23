@@ -1,5 +1,6 @@
 ---
 description: "Adopt crew in an existing codebase — extract what the system does today, per capability"
+disable-model-invocation: true
 argument-hint: "[capability or area]"
 ---
 

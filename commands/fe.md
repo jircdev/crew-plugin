@@ -1,5 +1,6 @@
 ---
 description: Activate frontend-architect role
+disable-model-invocation: true
 argument-hint: <task>
 ---
 

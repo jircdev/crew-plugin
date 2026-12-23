@@ -256,7 +256,7 @@ Hook: [`../../hooks/nudge-reach.js`](../../hooks/nudge-reach.js) (PreToolUse sob
 
 ## Forma de la respuesta
 
-Sin hook. La forma de la respuesta vive en el baseline de la sesión ([`standards/session-context.md`](../../standards/session-context.md), "Reply shape"): el veredicto primero, una línea por pregunta, estructura solo para un informe, plan o documento pedido, y lo mínimo necesario para responder. Cualquier control sobre una respuesta corre cuando la persona ya la leyó, así que un hook solo puede sumar una segunda copia de la misma respuesta; por eso el plugin quitó el Stop hook que lo hacía (`guard-reply.js`). El set de evaluación [`evals/conversation`](../../evals/conversation/README.md) mide si el baseline se cumple.
+Sin hook. La forma de la respuesta vive en el baseline de la sesión ([`standards/session-context.md`](../../standards/session-context.md), "Replies"): el veredicto primero, con el largo que la pregunta necesita. Cualquier control sobre una respuesta corre cuando la persona ya la leyó, así que un hook solo puede sumar una segunda copia de la misma respuesta; por eso el plugin quitó el Stop hook que lo hacía (`guard-reply.js`). El set de evaluación [`evals/conversation`](../../evals/conversation/README.md) mide si el baseline se cumple.
 
 ## Modo factory
 

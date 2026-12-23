@@ -1,5 +1,6 @@
 ---
 description: Estimation metrics — lead time, execution time, estimate deviation; catalog usage; verified learning
+disable-model-invocation: true
 argument-hint: [YYYY-MM | catalog | learning record|retro|compare]
 ---
 
