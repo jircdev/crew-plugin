@@ -31,6 +31,9 @@ Hay además dos datos equivocados. Catorce roles afirman que un subagente no pue
 - **Dónde vive lo común.** El inicio de sesión llega al agente principal; hay que comprobar qué recibe un subagente. Opciones: una skill corta que cada rol precarga, o un párrafo mínimo por rol. Se elige la que funcione también en Codex.
 - **Qué de «Chat replies» es propio de un rol.** Algunas secciones mezclan reglas generales con criterio del oficio, como «hablar en el plano que sobrevive a un cambio de tecnología» en arquitectura. Ese criterio se conserva dentro del rol.
 - **Esfuerzo por rol.** Claude Code permite fijarlo. Se deja el de la sesión, salvo que el laboratorio muestre una ventaja.
+- **Cuánto puede bajar lo que se carga siempre.** El [punto de partida](README.md#qué-mostró-el-punto-de-partida) mostró que cada sesión paga unos 7.200 tokens de crew antes de empezar: 8.996 caracteres del texto de inicio y 12.907 de descripciones. Como lo pagan todas las tareas, recortarlo rinde más que recortar un rol que se consulta a veces. Se propone una meta con números antes de reescribir.
+- **Cuándo se consulta a un rol.** Es lo que más encarece una tarea. Se revisa si los disparadores de seguridad y de calidad piden una consulta en cambios donde alcanza con la regla escrita del proyecto.
+- **La orden de frenar cuando el cambio alcanza otros archivos.** La skill de ejecución la pide, y con Opus 5.5 una sesión frenó a pedir permiso para cambios que las reglas del proyecto ya exigían. Se acota a lo que el proyecto no resuelve.
 - **La auditoría anterior.** `proposals/opus-5.5-cleanup/` propuso recortes en octubre. Se revisa qué se aplicó y qué sigue pendiente, para no repetir el análisis.
 
 ## Expected deliverable

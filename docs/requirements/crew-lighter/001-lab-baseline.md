@@ -1,6 +1,6 @@
 # 001 — Punto de partida en laboratorio
 
-- **Status:** In progress
+- **Status:** Delivered
 - **Plan:** crew-lighter ([README](README.md))
 - **Date:** 2026-12-22
 - **Author role:** CREW, con QA en el diseño de las tareas
@@ -38,10 +38,10 @@ La prueba usa el programa `claude` de terminal. Quedó instalado en la máquina 
 
 | Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |
 |-----------|-----------------|------------------|----------------------|---------|----------|--------------|-----------------|-------|
-| Tarea de planificar con el estándar | 4 | 0,5 | 0 | | | | | 1 pedido, 1 aclaración, 1 archivo de tests ocultos que reutiliza `conformance.js` |
-| Tarea de funcionalidad larga y ambigua | 5 | 0,6 | 0 | | | | | 1 pedido, 1 aclaración, 1 archivo de tests ocultos y 2 o 3 archivos nuevos en el proyecto de prueba |
-| Peso fijo en el resultado | 2 | 0,2 | 0 | | | | | 1 función que suma el inicio de sesión, las descripciones y cada rol; 1 test |
-| Corrida de partida con Opus 5.6 | 1 | 2 | 0,25 | | | | | 42 sesiones automáticas de unos 3 minutos. La persona inicia sesión en el programa de terminal, 5 minutos, y lee la tabla de resultados, 10 minutos |
+| Tarea de planificar con el estándar | 4 | 0,5 | 0 | — | 2026-12-22 20:33 -03:00 | 0 | — | 1 pedido, 1 aclaración, 1 archivo de tests ocultos que reutiliza `conformance.js` |
+| Tarea de funcionalidad larga y ambigua | 5 | 0,6 | 0 | — | 2026-12-22 20:33 -03:00 | 0 | — | 1 pedido, 1 aclaración, 1 archivo de tests ocultos y 2 o 3 archivos nuevos en el proyecto de prueba |
+| Peso fijo en el resultado | 2 | 0,2 | 0 | — | 2026-12-22 20:33 -03:00 | 0 | — | 1 función que suma el inicio de sesión, las descripciones y cada rol; 1 test |
+| Corrida de partida con Opus 5.6 | 1 | 2 | 0,25 | 2026-12-22 20:34 -03:00 | 2026-12-22 21:05 -03:00 | | — | 42 sesiones automáticas de unos 3 minutos. La persona inicia sesión en el programa de terminal, 5 minutos, y lee la tabla de resultados, 10 minutos |
 | **Total** | **12** | **3,3** | **0,25** | — | — | | | |
 
 Sin contraste con horas reales de tareas parecidas: este repositorio no está conectado a factory.
@@ -50,9 +50,9 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 
 | Scenario | Level | Harness | Artifact | Status |
 |----------|-------|---------|----------|--------|
-| Los tests ocultos de cada tarea nueva fallan sobre el proyecto sin tocar y pasan con una solución de referencia | integration | node:test | tests/delivery-eval.test.js | planned |
-| Un plan con totales que no suman reprueba la tarea de planificar | integration | node:test | tests/delivery-eval.test.js | planned |
-| El resultado informa el peso fijo de la sesión y de cada rol | unit | node:test | tests/delivery-eval.test.js | planned |
+| Los tests ocultos de cada tarea nueva fallan sobre el proyecto sin tocar y pasan con una solución de referencia | integration | node:test | tests/delivery-eval.test.js | passing |
+| Un plan con totales que no suman reprueba la tarea de planificar | integration | node:test | tests/delivery-eval.test.js | passing |
+| El resultado informa el peso fijo de la sesión y de cada rol | unit | node:test | tests/delivery-eval.test.js | passing |
 | La corrida de partida queda archivada y se lee | manual | none | Ver Human test | planned |
 
 ## Human test
@@ -69,4 +69,6 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 
 - 2026-12-22: plan aprobado por Julio.
 - 2026-12-22: se suman dos cosas al alcance. La prueba deja de ver los conectores de la cuenta de Claude (correo, calendario, archivos), que estaban al alcance de un agente que trabaja sin pedir permisos. Y las corridas se pueden hacer por tarea y unir después, para no perder lo hecho si una se corta.
+- 2026-12-22: se agrega la misma corrida con Opus 5.5, solo con crew, porque los requerimientos siguientes comparan también contra el modelo mínimo.
+- 2026-12-22: la tarea larga se corrigió y se repitió en los dos modelos después de ver los primeros resultados. Con Opus 5.5 había fallado en las tres corridas. En dos, solo los administradores podían anular un pago, y el proyecto no decía quién podía: ahora lo dice su glosario. En la tercera, el agente frenó a pedir permiso con un mensaje que no terminaba en pregunta, y la prueba no le contestó: ahora una sesión que no cambió nada también espera respuesta y cuenta como intervención.
 - 2026-12-22: los tres primeros hitos se hicieron de corrido y su hora de inicio no se anotó.
