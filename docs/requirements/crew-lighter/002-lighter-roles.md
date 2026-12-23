@@ -66,7 +66,7 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 | Los roles suman 135.000 caracteres o menos | unit | node:test | tests/catalog.test.js | passing |
 | Ningún rol fija modelo ni afirma qué subagentes puede lanzar | unit | node:test | tests/catalog.test.js | passing |
 | Cada rol conserva propósito, autoridad, alcance y entregable | unit | node:test | tests/catalog.test.js | passing |
-| Ninguna tarea baja su aceptación y el consumo baja o se mantiene | integration | evals/delivery | evals/delivery/results/ | planned |
+| Ninguna tarea baja su aceptación y el consumo baja o se mantiene | integration | evals/delivery | evals/delivery/results/ | passing |
 | Los roles reducidos conservan su criterio | manual | none | Ver Human test | planned |
 
 ## Human test
@@ -83,4 +83,5 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 
 - 2026-12-22: plan aprobado por Julio.
 - 2026-12-22: criterio nuevo, aprobado por Julio: queda un núcleo mínimo y lo demás vuelve solo si demuestra que mejora el resultado. Se quitan las consultas automáticas a otros roles. El tope de los roles baja de 160.000 a 135.000 caracteres (quedaron en 126.214), y lo que carga cada sesión tiene un tope de 8.000.
+- 2026-12-22: comparación corrida con Opus 5.6 y Opus 5.5, 42 sesiones: ninguna tarea bajó su aceptación. El costo bajó 32 % y 35 %, y el tiempo 21 % y 24 %.
 - 2026-12-22: los seis primeros hitos se hicieron juntos y comparten hora de inicio y de fin. Las horas de IA quedan en «—» porque nada las midió por hito.

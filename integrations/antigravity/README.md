@@ -14,6 +14,16 @@ agy plugin install <new-folder>
 
 Repeat the three steps to update.
 
+### Sign in with a Google Cloud project
+
+`agy login` offers the personal plans of the account. To charge the use to a Google Cloud project instead, sign in with Application Default Credentials in a folder of their own, so the ones other projects use stay as they are:
+
+1. Set `CLOUDSDK_CONFIG` to a new folder and run `gcloud auth application-default login --project=<project>`.
+2. Start `agy` with `AGY_ADC_AUTH=true`, `GOOGLE_CLOUD_QUOTA_PROJECT=<project>`, `GOOGLE_CLOUD_LOCATION=global` and `GOOGLE_APPLICATION_CREDENTIALS` pointing at the file that step left.
+3. `agy login --status` names the account and the project.
+
+The project needs the Vertex AI API enabled and pays for each session.
+
 ## What works there
 
 - **Plans, estimates, code changes, design and closure**: the five crafts load as skills, and the baseline is an always-on rule.

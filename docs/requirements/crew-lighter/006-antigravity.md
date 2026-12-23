@@ -23,7 +23,7 @@ El proyecto de Google Cloud para esto ya existe: «Antigravity equipo» (`bg-ant
 
 ## Areas to investigate
 
-- **Qué manda Antigravity en cada gancho.** El adaptador se escribió con la documentación oficial. Hay que mirar una sesión real para confirmar los nombres de las herramientas de factory.
+- **El nombre de las herramientas de factory en Antigravity.** Lo demás que manda cada gancho ya se vio en una sesión real. Falta una con factory conectado, para confirmar que declarar una actividad mueve el tiempo a ella.
 - **El registro de la conversación.** Su formato no está documentado. Sin él, un silencio dentro de un turno cuenta como tiempo de la IA y falta sumar el tiempo de lectura.
 
 ## Expected deliverable
@@ -52,6 +52,7 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 | Un turno interrumpido no suma las horas hasta el siguiente | unit | node:test | tests/antigravity.test.js | passing |
 | El plugin generado pasa el validador de Antigravity | integration | `agy plugin validate` | scripts/package-antigravity.js | passing |
 | Los modelos de Google completan las tareas con y sin crew | integration | evals/delivery | evals/delivery/results/ | planned |
+| Una sesión real de dos turnos deja los dos tiempos en la cola de envío, asociados al requerimiento editado | integration | `agy` con una carpeta de crew de prueba | hooks/antigravity.js | passing |
 | Una sesión real registra los dos tiempos en factory | manual | none | Ver Human test | planned |
 
 ## Human test
@@ -67,3 +68,4 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 ## Changes
 
 - 2026-12-22: pedido por Julio al aprobar el núcleo mínimo.
+- 2026-12-22: comprobado en vivo con Gemini 4 Neon: 36 segundos de IA, 28 de la persona y 10 de IA en dos turnos. La sesión real mostró tres diferencias con lo escrito desde la documentación, ya corregidas: el nombre del dato con la ruta del archivo, los tokens de caché informados aparte y los totales acumulados al retomar una conversación.

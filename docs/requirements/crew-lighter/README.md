@@ -60,6 +60,18 @@ Julio lo definió el 2026-12-22, al ver que con y sin crew el resultado era el m
 
 La meta es que crew cueste como mucho un 15 % más que el agente solo, con la misma aceptación.
 
+**Medido el 2026-12-22 sobre las mismas 7 tareas, tres veces cada una:**
+
+| | Aceptación | Costo equivalente (USD) | Minutos |
+|---|---|---|---|
+| Opus 5.6 sin crew | 100 % | 4,88 | 13,0 |
+| Opus 5.6 con crew, antes | 100 % | 8,83 (+81 %) | 19,1 (+47 %) |
+| Opus 5.6 con crew, núcleo mínimo | 100 % | 6,03 (+24 %) | 15,0 (+15 %) |
+| Opus 5.5 con crew, antes | 100 % | 11,43 | 28,6 |
+| Opus 5.5 con crew, núcleo mínimo | 100 % | 7,43 | 21,8 |
+
+Falta bajar unos 9 puntos de costo para llegar a la meta. Lo que queda de diferencia es sobre todo el texto de los oficios que el agente lee al empezar cada tarea.
+
 ## Orden
 
 | # | Requirement | Estado | Sin IA | Agéntico: IA | Agéntico: persona | Por qué en este lugar |

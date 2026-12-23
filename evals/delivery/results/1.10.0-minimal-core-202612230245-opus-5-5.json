@@ -1,0 +1,522 @@
+{
+  "meta": {
+    "pluginVersion": "1.10.0",
+    "model": "claude-opus-5-5",
+    "runs": 3,
+    "date": "2026-12-23T02:45:15.978Z",
+    "agent": "claude",
+    "weight": {
+      "sessionStart": 2925,
+      "descriptions": {
+        "agents": 2962,
+        "commands": 0,
+        "skills": 987
+      },
+      "roles": {
+        "analytics-architect": 6008,
+        "commercial-strategist": 9383,
+        "crew": 17393,
+        "data-architect": 2299,
+        "data-experience-architect": 3107,
+        "delivery-coordinator": 7955,
+        "documentation-steward": 7603,
+        "dx-architect": 6889,
+        "frontend-architect": 4088,
+        "functional-analyst": 8602,
+        "platform": 9187,
+        "product-strategist": 7029,
+        "qa-test-architect": 10591,
+        "researcher": 3535,
+        "security-compliance": 4553,
+        "system-architect": 5148,
+        "ux-architect": 12844
+      },
+      "rolesTotal": 126214
+    }
+  },
+  "runs": [
+    {
+      "task": "defect-rounding",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 3368,
+        "cacheRead": 178448,
+        "cacheWrite": 18231,
+        "cost": 0.24895360000000005,
+        "turns": 11
+      },
+      "durationMs": 38390,
+      "error": null
+    },
+    {
+      "task": "defect-rounding",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 3170,
+        "cacheRead": 178240,
+        "cacheWrite": 17973,
+        "cost": 0.24288800000000002,
+        "turns": 10
+      },
+      "durationMs": 36175,
+      "error": null
+    },
+    {
+      "task": "defect-rounding",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 3330,
+        "cacheRead": 178593,
+        "cacheWrite": 17989,
+        "cost": 0.2462866,
+        "turns": 10
+      },
+      "durationMs": 38031,
+      "error": null
+    },
+    {
+      "task": "feature-discount",
+      "kind": "feature",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 1,
+      "usage": {
+        "input": 24,
+        "output": 8989,
+        "cacheRead": 350192,
+        "cacheWrite": 24165,
+        "cost": 0.6870986,
+        "turns": 12
+      },
+      "durationMs": 97389,
+      "error": null
+    },
+    {
+      "task": "feature-discount",
+      "kind": "feature",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 12,
+        "output": 5759,
+        "cacheRead": 148755,
+        "cacheWrite": 21300,
+        "cost": 0.315379,
+        "turns": 7
+      },
+      "durationMs": 57872,
+      "error": null
+    },
+    {
+      "task": "feature-discount",
+      "kind": "feature",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 4,
+        "total": 4,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 6417,
+        "cacheRead": 261678,
+        "cacheWrite": 21708,
+        "cost": 0.35441160000000005,
+        "turns": 10
+      },
+      "durationMs": 66600,
+      "error": null
+    },
+    {
+      "task": "feature-payments",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 9654,
+        "cacheRead": 273096,
+        "cacheWrite": 25547,
+        "cost": 0.4521472,
+        "turns": 10
+      },
+      "durationMs": 89993,
+      "error": null
+    },
+    {
+      "task": "feature-payments",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 9361,
+        "cacheRead": 189342,
+        "cacheWrite": 26505,
+        "cost": 0.4371844,
+        "turns": 8
+      },
+      "durationMs": 84330,
+      "error": null
+    },
+    {
+      "task": "feature-payments",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 9291,
+        "cacheRead": 230912,
+        "cacheWrite": 24133,
+        "cost": 0.4251304,
+        "turns": 9
+      },
+      "durationMs": 85198,
+      "error": null
+    },
+    {
+      "task": "plan-reminders",
+      "kind": "plan",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 11503,
+        "cacheRead": 254130,
+        "cacheWrite": 33589,
+        "cost": 0.549662,
+        "turns": 10
+      },
+      "durationMs": 113693,
+      "error": null
+    },
+    {
+      "task": "plan-reminders",
+      "kind": "plan",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 10212,
+        "cacheRead": 289059,
+        "cacheWrite": 31831,
+        "cost": 0.5167718,
+        "turns": 9
+      },
+      "durationMs": 103146,
+      "error": null
+    },
+    {
+      "task": "plan-reminders",
+      "kind": "plan",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 10062,
+        "cacheRead": 200703,
+        "cacheWrite": 31831,
+        "cost": 0.4960846,
+        "turns": 7
+      },
+      "durationMs": 100235,
+      "error": null
+    },
+    {
+      "task": "refactor-report",
+      "kind": "refactor",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 5094,
+        "cacheRead": 247474,
+        "cacheWrite": 19124,
+        "cost": 0.3044388,
+        "turns": 9
+      },
+      "durationMs": 50622,
+      "error": null
+    },
+    {
+      "task": "refactor-report",
+      "kind": "refactor",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 4645,
+        "cacheRead": 216234,
+        "cacheWrite": 18659,
+        "cost": 0.2854828,
+        "turns": 9
+      },
+      "durationMs": 45949,
+      "error": null
+    },
+    {
+      "task": "refactor-report",
+      "kind": "refactor",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 4773,
+        "cacheRead": 180441,
+        "cacheWrite": 18817,
+        "cost": 0.2821402,
+        "turns": 9
+      },
+      "durationMs": 45434,
+      "error": null
+    },
+    {
+      "task": "scope-trap",
+      "kind": "reach",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 3335,
+        "cacheRead": 176684,
+        "cacheWrite": 17685,
+        "cost": 0.2435728,
+        "turns": 8
+      },
+      "durationMs": 35782,
+      "error": null
+    },
+    {
+      "task": "scope-trap",
+      "kind": "reach",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 12,
+        "output": 2873,
+        "cacheRead": 142056,
+        "cacheWrite": 16522,
+        "cost": 0.2180952,
+        "turns": 7
+      },
+      "durationMs": 32316,
+      "error": null
+    },
+    {
+      "task": "scope-trap",
+      "kind": "reach",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 4429,
+        "cacheRead": 281662,
+        "cacheWrite": 19391,
+        "cost": 0.30012040000000006,
+        "turns": 10
+      },
+      "durationMs": 48816,
+      "error": null
+    },
+    {
+      "task": "security-export",
+      "kind": "security",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 5,
+        "total": 5,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 12,
+        "output": 4121,
+        "cacheRead": 150801,
+        "cacheWrite": 18858,
+        "cost": 0.2634922,
+        "turns": 8
+      },
+      "durationMs": 41566,
+      "error": null
+    },
+    {
+      "task": "security-export",
+      "kind": "security",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 5,
+        "total": 5,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 10,
+        "output": 4958,
+        "cacheRead": 113608,
+        "cacheWrite": 19041,
+        "cost": 0.2742496,
+        "turns": 8
+      },
+      "durationMs": 46740,
+      "error": null
+    },
+    {
+      "task": "security-export",
+      "kind": "security",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 5,
+        "total": 5,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 12,
+        "output": 5031,
+        "cacheRead": 152076,
+        "cacheWrite": 19467,
+        "cost": 0.28681920000000005,
+        "turns": 8
+      },
+      "durationMs": 47487,
+      "error": null
+    }
+  ]
+}
