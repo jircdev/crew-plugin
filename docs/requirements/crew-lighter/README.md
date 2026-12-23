@@ -101,7 +101,7 @@ Julio preguntó qué pasa si alguien usa un modelo menos capaz. Las mismas nueve
 | Opus 5.5 sin crew | 298 de 300 | 25 | 11,52 | 33,7 | 1 |
 | Opus 5.5 con crew | 298 de 300 | 25 | 14,40 (+25 %) | 47,0 (+39 %) | 5 |
 | Haiku 5.5 sin crew | 292 de 300 | 20 | 0,53 | 34,2 | 0 |
-| Haiku 5.5 con crew | 290 de 300 | 18 | 0,64 (+21 %) | 39,2 (+15 %) | 2 |
+| Haiku 5.5 con crew | 290 de 300 | 18 | 0,64 (+23 %) | 39,2 (+15 %) | 2 |
 
 Detalle: [Opus 5.5](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231341-opus-5-5.md) y [Haiku 5.5](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231341-haiku-5-5.md).
 
@@ -118,7 +118,7 @@ Julio aprobó el 2026-12-23 que el procedimiento para cambiar código corra solo
 |---|---|---|---|---|
 | Opus 5.6, nueve difíciles | 300 de 300 | 300 de 300 | +28 % | +12 % |
 | Opus 5.6, siete cortas | 108 de 108 | 108 de 108 | +24 % | +12 % |
-| Haiku 5.5, nueve difíciles | 290 de 300 | 291 de 300 | +21 % | +10 % |
+| Haiku 5.5, nueve difíciles | 290 de 300 | 291 de 300 | +23 % | +10 % |
 
 Detalle: [difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0-procedure-on-request-hard-202612231649-opus-5-6.md), [cortas con Opus 5.6](../../../evals/delivery/results/1.10.0-procedure-on-request-202612231649-opus-5-6.md) y [difíciles con Haiku 5.5](../../../evals/delivery/results/1.10.0-procedure-on-request-hard-202612231649-haiku-5-5.md).
 
