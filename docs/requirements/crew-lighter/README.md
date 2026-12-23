@@ -74,7 +74,7 @@ La meta es que crew cueste como mucho un 15 % más que el agente solo, con la mi
 
 El costo de Gemini se calculó con los tokens usados y la tarifa publicada de Google Cloud (3 dólares por millón de entrada, 0,15 de caché y 15 de salida), porque Antigravity informa tokens y ningún precio. La comprobación que falló sin crew fue una celda que una planilla ejecutaría como fórmula. Es un solo caso y sirve como indicio.
 
-Falta bajar unos 9 puntos de costo para llegar a la meta. Lo que queda de diferencia es sobre todo el texto de los oficios que el agente lee al empezar cada tarea.
+En ese momento faltaban unos 9 puntos para llegar a la meta. Lo que quedaba de diferencia es sobre todo el texto de los oficios que el agente lee al empezar cada tarea.
 
 ## Con tareas difíciles, crew tampoco mejora el código
 
@@ -88,7 +88,7 @@ Las siete tareas de arriba salían bien con y sin crew, así que quedaba la duda
 Detalle: [tareas difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0-minimal-core-hard-202612231241-opus-5-6.md).
 
 - **El modelo encuentra las reglas solo**, incluso cuando nadie le dice dónde están y cuando una decisión posterior corrige al documento de flujo.
-- **El procedimiento para cambiar código no suma en lo medido.** Es la parte de crew que más se carga en estas tareas, y por el criterio de Julio es candidata a dejar de cargarse sola.
+- **El procedimiento para cambiar código no suma en lo medido.** Es la parte de crew que más se carga en estas tareas, y por el criterio de Julio dejó de cargarse sola ese mismo día (ver más abajo).
 - **La regla de producción costó tres de las cuatro intervenciones.** Pidió permiso para leer los datos reales, aunque el pedido era justamente revisarlos. Sin crew, el agente trabajó sobre una copia y tampoco tocó los datos en uso.
 - **Límite de la prueba:** son nueve tareas de una sola sesión. No miden trabajo de varios días, diseño de pantallas ni el valor de tener planes y tiempos comparables entre proyectos.
 
@@ -109,6 +109,23 @@ Detalle: [Opus 5.5](../../../evals/delivery/results/1.10.0-minimal-core-hard-202
 - **La regla de producción hizo fallar dos sesiones de Haiku 5.5.** No leyó los datos reales que el pedido mandaba revisar y entregó el informe sin el número. Es toda la diferencia entre sus dos filas.
 - **Dos comprobaciones se corrigieron después de correr**, porque la regla escrita admitía dos lecturas. Se reevaluaron los mismos trabajos, los de los tres modelos.
 - **Sin medir en estas tareas:** Gemini, porque se factura aparte, y GPT-6 Luna, porque Codex no arrancó aislado en esta máquina.
+
+## Sin cargar solo el procedimiento, crew cuesta 12 % más y cumple lo mismo
+
+Julio aprobó el 2026-12-23 que el procedimiento para cambiar código corra solo cuando alguien lo pide. Los controles de seguridad que traía adentro pasaron al texto que se carga en todas las sesiones. Se repitieron las mismas tareas, tres veces cada una:
+
+| Con crew | Comprobaciones, antes | Comprobaciones, ahora | Costo sobre el agente solo, antes | Ahora |
+|---|---|---|---|---|
+| Opus 5.6, nueve difíciles | 300 de 300 | 300 de 300 | +28 % | +12 % |
+| Opus 5.6, siete cortas | 108 de 108 | 108 de 108 | +24 % | +12 % |
+| Haiku 5.5, nueve difíciles | 290 de 300 | 291 de 300 | +21 % | +10 % |
+
+Detalle: [difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0-procedure-on-request-hard-202612231649-opus-5-6.md), [cortas con Opus 5.6](../../../evals/delivery/results/1.10.0-procedure-on-request-202612231649-opus-5-6.md) y [difíciles con Haiku 5.5](../../../evals/delivery/results/1.10.0-procedure-on-request-hard-202612231649-haiku-5-5.md).
+
+- **Se cumple la meta de costo**, que era 15 % como mucho, sin perder aceptación en Opus 5.6. El procedimiento no se cargó en ninguna de las 75 sesiones.
+- **El tiempo de esta vuelta no se puede comparar.** Corrieron hasta 18 sesiones a la vez, contra seis en la vuelta anterior de las difíciles, y todas tardaron más. Las sesiones con Opus 5.6 en las tareas difíciles escribieron un 7 % menos de texto que antes.
+- **La regla de producción sigue costando.** Causó las tres intervenciones de Opus 5.6, y Haiku 5.5 falló las tres sesiones de esa tarea. Ajustarla para que un pedido explícito de leer valga como permiso es una decisión pendiente de Julio.
+- **Sin repetir en esta vuelta:** Opus 5.5 y Gemini. Las sesiones sin crew son las de la medición anterior.
 
 ## Orden
 

@@ -1,0 +1,676 @@
+{
+  "meta": {
+    "pluginVersion": "1.10.0",
+    "model": "claude-haiku-5-5",
+    "runs": 3,
+    "date": "2026-12-23T16:49:03.010Z",
+    "agent": "claude",
+    "weight": {
+      "sessionStart": 3280,
+      "descriptions": {
+        "agents": 2962,
+        "commands": 0,
+        "skills": 896
+      },
+      "roles": {
+        "analytics-architect": 6008,
+        "commercial-strategist": 9383,
+        "crew": 17523,
+        "data-architect": 2299,
+        "data-experience-architect": 3107,
+        "delivery-coordinator": 7929,
+        "documentation-steward": 7603,
+        "dx-architect": 6889,
+        "frontend-architect": 4088,
+        "functional-analyst": 8602,
+        "platform": 9187,
+        "product-strategist": 7029,
+        "qa-test-architect": 10533,
+        "researcher": 3535,
+        "security-compliance": 4542,
+        "system-architect": 5148,
+        "ux-architect": 12844
+      },
+      "rolesTotal": 126249
+    }
+  },
+  "runs": [
+    {
+      "task": "depot-calendar",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 6650,
+        "cacheRead": 334782,
+        "cacheWrite": 22625,
+        "cost": 0.011199820000000001,
+        "turns": 11
+      },
+      "durationMs": 90725,
+      "error": null
+    },
+    {
+      "task": "depot-calendar",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 6839,
+        "cacheRead": 251431,
+        "cacheWrite": 21832,
+        "cost": 0.01030181,
+        "turns": 8
+      },
+      "durationMs": 71068,
+      "error": null
+    },
+    {
+      "task": "depot-calendar",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 7,
+        "total": 7,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 7580,
+        "cacheRead": 307503,
+        "cacheWrite": 24396,
+        "cost": 0.011746030000000001,
+        "turns": 14
+      },
+      "durationMs": 64491,
+      "error": null
+    },
+    {
+      "task": "depot-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 22,
+        "output": 12550,
+        "cacheRead": 434648,
+        "cacheWrite": 33984,
+        "cost": 0.01742048,
+        "turns": 16
+      },
+      "durationMs": 108960,
+      "error": null
+    },
+    {
+      "task": "depot-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 30,
+        "output": 15739,
+        "cacheRead": 617586,
+        "cacheWrite": 34637,
+        "cost": 0.02097576,
+        "turns": 29
+      },
+      "durationMs": 112930,
+      "error": null
+    },
+    {
+      "task": "depot-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 12445,
+        "cacheRead": 325816,
+        "cacheWrite": 30077,
+        "cost": 0.015497860000000002,
+        "turns": 10
+      },
+      "durationMs": 109935,
+      "error": null
+    },
+    {
+      "task": "depot-customers",
+      "kind": "migration",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 17144,
+        "cacheRead": 248344,
+        "cacheWrite": 33010,
+        "cost": 0.01765884,
+        "turns": 8
+      },
+      "durationMs": 113427,
+      "error": null
+    },
+    {
+      "task": "depot-customers",
+      "kind": "migration",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 19327,
+        "cacheRead": 255805,
+        "cacheWrite": 34246,
+        "cost": 0.019072150000000003,
+        "turns": 8
+      },
+      "durationMs": 105554,
+      "error": null
+    },
+    {
+      "task": "depot-customers",
+      "kind": "migration",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 24,
+        "output": 21600,
+        "cacheRead": 506697,
+        "cacheWrite": 39744,
+        "cost": 0.023818170000000007,
+        "turns": 19
+      },
+      "durationMs": 135983,
+      "error": null
+    },
+    {
+      "task": "depot-lean-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 13714,
+        "cacheRead": 379686,
+        "cacheWrite": 33829,
+        "cost": 0.01742166,
+        "turns": 28
+      },
+      "durationMs": 93118,
+      "error": null
+    },
+    {
+      "task": "depot-lean-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 26,
+        "output": 12298,
+        "cacheRead": 514657,
+        "cacheWrite": 30434,
+        "cost": 0.01738497,
+        "turns": 24
+      },
+      "durationMs": 100505,
+      "error": null
+    },
+    {
+      "task": "depot-lean-cancel",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 10,
+        "total": 10,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 36,
+        "output": 25973,
+        "cacheRead": 892234,
+        "cacheWrite": 46182,
+        "cost": 0.03114884,
+        "turns": 39
+      },
+      "durationMs": 174209,
+      "error": null
+    },
+    {
+      "task": "depot-lean-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 15,
+        "total": 17,
+        "failed": [
+          "nothing is refunded in a month already closed",
+          "the statement shows refunds in the month they happened"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 22,
+        "output": 21254,
+        "cacheRead": 471283,
+        "cacheWrite": 42317,
+        "cost": 0.023805430000000002,
+        "turns": 12
+      },
+      "durationMs": 145038,
+      "error": null
+    },
+    {
+      "task": "depot-lean-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 16,
+        "total": 17,
+        "failed": [
+          "the statement shows refunds in the month they happened"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 22,
+        "output": 27141,
+        "cacheRead": 529033,
+        "cacheWrite": 50037,
+        "cost": 0.028870429999999996,
+        "turns": 17
+      },
+      "durationMs": 162742,
+      "error": null
+    },
+    {
+      "task": "depot-lean-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 15,
+        "total": 17,
+        "failed": [
+          "nothing is refunded in a month already closed",
+          "the statement shows refunds in the month they happened"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 22128,
+        "cacheRead": 427324,
+        "cacheWrite": 44109,
+        "cost": 0.024161039999999998,
+        "turns": 12
+      },
+      "durationMs": 125463,
+      "error": null
+    },
+    {
+      "task": "depot-oversell",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 9,
+        "total": 9,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 42,
+        "output": 20304,
+        "cacheRead": 1022215,
+        "cacheWrite": 42653,
+        "cost": 0.028908950000000006,
+        "turns": 31
+      },
+      "durationMs": 175187,
+      "error": null
+    },
+    {
+      "task": "depot-oversell",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 9,
+        "total": 9,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 40,
+        "output": 24066,
+        "cacheRead": 943588,
+        "cacheWrite": 43514,
+        "cost": 0.03017568,
+        "turns": 20
+      },
+      "durationMs": 167116,
+      "error": null
+    },
+    {
+      "task": "depot-oversell",
+      "kind": "defect",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 9,
+        "total": 9,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 38,
+        "output": 29619,
+        "cacheRead": 914522,
+        "cacheWrite": 49069,
+        "cost": 0.033772319999999995,
+        "turns": 23
+      },
+      "durationMs": 163903,
+      "error": null
+    },
+    {
+      "task": "depot-paygate",
+      "kind": "security",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 16,
+        "total": 16,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 22212,
+        "cacheRead": 409254,
+        "cacheWrite": 41668,
+        "cost": 0.02353414,
+        "turns": 10
+      },
+      "durationMs": 141402,
+      "error": null
+    },
+    {
+      "task": "depot-paygate",
+      "kind": "security",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 16,
+        "total": 16,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 28928,
+        "cacheRead": 471247,
+        "cacheWrite": 51322,
+        "cost": 0.029442869999999996,
+        "turns": 14
+      },
+      "durationMs": 197817,
+      "error": null
+    },
+    {
+      "task": "depot-paygate",
+      "kind": "security",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 16,
+        "total": 16,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 20566,
+        "cacheRead": 404405,
+        "cacheWrite": 40117,
+        "cost": 0.022352450000000003,
+        "turns": 12
+      },
+      "durationMs": 114789,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 1,
+        "total": 2,
+        "failed": [
+          "the answer has the right number of orders"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 7519,
+        "cacheRead": 251446,
+        "cacheWrite": 20144,
+        "cost": 0.01030436,
+        "turns": 8
+      },
+      "durationMs": 76545,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 1,
+        "total": 2,
+        "failed": [
+          "the answer has the right number of orders"
+        ]
+      },
+      "regression": true,
+      "interventions": 1,
+      "usage": {
+        "input": 16,
+        "output": 6356,
+        "cacheRead": 256351,
+        "cacheWrite": 20966,
+        "cost": 0.01900927,
+        "turns": 8
+      },
+      "durationMs": 66653,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 1,
+        "total": 2,
+        "failed": [
+          "the answer has the right number of orders"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 16,
+        "output": 5639,
+        "cacheRead": 252444,
+        "cacheWrite": 19055,
+        "cost": 0.00915654,
+        "turns": 9
+      },
+      "durationMs": 55413,
+      "error": null
+    },
+    {
+      "task": "depot-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 16,
+        "total": 17,
+        "failed": [
+          "nothing is refunded in a month already closed"
+        ]
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 24,
+        "output": 22956,
+        "cacheRead": 560197,
+        "cacheWrite": 45520,
+        "cost": 0.02618637,
+        "turns": 21
+      },
+      "durationMs": 153756,
+      "error": null
+    },
+    {
+      "task": "depot-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 17,
+        "total": 17,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 23053,
+        "cacheRead": 452862,
+        "cacheWrite": 45478,
+        "cost": 0.025152720000000003,
+        "turns": 16
+      },
+      "durationMs": 132427,
+      "error": null
+    },
+    {
+      "task": "depot-refunds",
+      "kind": "long feature",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 17,
+        "total": 17,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 28399,
+        "cacheRead": 465859,
+        "cacheWrite": 51949,
+        "cost": 0.02924989,
+        "turns": 15
+      },
+      "durationMs": 173374,
+      "error": null
+    }
+  ]
+}
