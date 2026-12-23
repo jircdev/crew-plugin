@@ -49,10 +49,17 @@ let r;
 try { r = JSON.parse((run.stdout || '').trim()); } catch {
   answer({ is_error: true, result: (run.stderr || run.stdout || String(run.error || '')).slice(0, 2000) });
 }
+// input_tokens leaves the cached ones out and output_tokens includes thinking.
+// A resumed conversation reports its running totals, so each call answers with
+// what it added since the previous one.
 const u = r.usage || {};
-const cached = u.cache_read_tokens || 0;
+const total = { input_tokens: u.input_tokens || 0, cache_read_input_tokens: u.cache_read_tokens || 0, output_tokens: u.output_tokens || 0 };
+const seen = path.join(os.tmpdir(), `crew-eval-agy-${r.conversation_id}.json`);
+let before = {};
+try { before = JSON.parse(fs.readFileSync(seen, 'utf8')); } catch { /* first call of the conversation */ }
+fs.writeFileSync(seen, JSON.stringify(total));
+const usage = Object.fromEntries(Object.entries(total).map(([k, v]) => [k, v - (before[k] || 0)]));
 answer({
   is_error: r.status !== 'SUCCESS', result: r.error || r.response || r.status, session_id: r.conversation_id,
-  num_turns: r.num_turns, total_cost_usd: 0,
-  usage: { input_tokens: Math.max(0, (u.input_tokens || 0) - cached), cache_read_input_tokens: cached, output_tokens: (u.output_tokens || 0) + (u.thinking_tokens || 0) },
+  num_turns: r.num_turns, total_cost_usd: 0, usage,
 });

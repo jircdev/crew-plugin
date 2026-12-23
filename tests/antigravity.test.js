@@ -64,3 +64,10 @@ test('the package carries the crafts, the roles with their shared rules, the bas
     input: JSON.stringify({ conversationId: 'c1', cwd: base }), encoding: 'utf8', windowsHide: true, env: { ...process.env, HOME: base, USERPROFILE: base } });
   assert.equal(run.stdout, '{}', run.stderr);
 });
+
+test('writing a file marks the work item being edited, and reading one does not', () => {
+  const call = (name) => translate('PostToolUse', { conversationId: 'c1', cwd: '/repo', toolCall: { name, args: { Path: '/repo/docs/requirements/a/001-x.md' } } }, {}, 0);
+  assert.equal(call('write_file').tool_input.file_path, '/repo/docs/requirements/a/001-x.md');
+  assert.equal(call('edit_file').tool_name, 'Edit');
+  assert.equal(call('read_file'), null);
+});

@@ -18,14 +18,15 @@ const { sessionStatePath, readStateFile } = require("./lib/capture-state");
 const { IDLE_MS } = require("./lib/activity-rules");
 
 const FACTORY = /factory.*?(declare_work|update_activity)$/i;
-const FILE_KEYS = ["TargetFile", "AbsolutePath", "target_file", "file_path", "path"];
+// Tools that write a file; read_file carries the same Path and is not an edit.
+const WRITES = /^(write_file|edit_file|multi_edit_file)$/;
 
 function toolEvent(call) {
   const args = (call && call.args) || {};
   const factory = String((call && call.name) || "").match(FACTORY);
   if (factory) return { tool_name: `mcp__factory__${factory[1].toLowerCase()}`, tool_input: args };
-  const key = FILE_KEYS.find((k) => typeof args[k] === "string" && args[k]);
-  return key ? { tool_name: "Edit", tool_input: { file_path: args[key] } } : null;
+  const edit = WRITES.test(String((call && call.name) || "")) && typeof args.Path === "string" && args.Path;
+  return edit ? { tool_name: "Edit", tool_input: { file_path: args.Path } } : null;
 }
 
 // The turn is open while the state carries promptAt. An open turn whose last
