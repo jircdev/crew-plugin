@@ -69,6 +69,10 @@ La meta es que crew cueste como mucho un 15 % más que el agente solo, con la mi
 | Opus 5.6 con crew, núcleo mínimo | 100 % | 6,03 (+24 %) | 15,0 (+15 %) |
 | Opus 5.5 con crew, antes | 100 % | 11,43 | 28,6 |
 | Opus 5.5 con crew, núcleo mínimo | 100 % | 7,43 | 21,8 |
+| Gemini 4 Neon sin crew | 107 de 108 comprobaciones | 9,07 | 69,2 |
+| Gemini 4 Neon con crew, núcleo mínimo | 100 % | 11,41 (+26 %) | 84,9 (+23 %) |
+
+El costo de Gemini se calculó con los tokens usados y la tarifa publicada de Google Cloud (3 dólares por millón de entrada, 0,15 de caché y 15 de salida), porque Antigravity informa tokens y ningún precio. La comprobación que falló sin crew fue una celda que una planilla ejecutaría como fórmula. Es un solo caso y sirve como indicio.
 
 Falta bajar unos 9 puntos de costo para llegar a la meta. Lo que queda de diferencia es sobre todo el texto de los oficios que el agente lee al empezar cada tarea.
 

@@ -51,7 +51,7 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 | El tiempo de la IA va del primer llamado al modelo al fin del turno, y el de la persona entre turnos | unit | node:test | tests/antigravity.test.js | passing |
 | Un turno interrumpido no suma las horas hasta el siguiente | unit | node:test | tests/antigravity.test.js | passing |
 | El plugin generado pasa el validador de Antigravity | integration | `agy plugin validate` | scripts/package-antigravity.js | passing |
-| Los modelos de Google completan las tareas con y sin crew | integration | evals/delivery | evals/delivery/results/ | planned |
+| Los modelos de Google completan las tareas con y sin crew | integration | evals/delivery | evals/delivery/results/ | passing |
 | Una sesión real de dos turnos deja los dos tiempos en la cola de envío, asociados al requerimiento editado | integration | `agy` con una carpeta de crew de prueba | hooks/antigravity.js | passing |
 | Una sesión real registra los dos tiempos en factory | manual | none | Ver Human test | planned |
 
@@ -68,4 +68,5 @@ Sin contraste con horas reales de tareas parecidas: este repositorio no está co
 ## Changes
 
 - 2026-12-22: pedido por Julio al aprobar el núcleo mínimo.
+- 2026-12-23: 42 sesiones con Gemini 4 Neon en nivel alto, archivadas en `evals/delivery/results/`. Con crew cumplió las 108 comprobaciones y sin crew 107.
 - 2026-12-22: comprobado en vivo con Gemini 4 Neon: 36 segundos de IA, 28 de la persona y 10 de IA en dos turnos. La sesión real mostró tres diferencias con lo escrito desde la documentación, ya corregidas: el nombre del dato con la ruta del archivo, los tokens de caché informados aparte y los totales acumulados al retomar una conversación.
