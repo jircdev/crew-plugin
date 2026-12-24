@@ -124,8 +124,32 @@ Detalle: [difíciles con Opus 5.6](../../../evals/delivery/results/1.10.0-proced
 
 - **Se cumple la meta de costo**, que era 15 % como mucho, sin perder aceptación en Opus 5.6. El procedimiento no se cargó en ninguna de las 75 sesiones.
 - **El tiempo de esta vuelta no se puede comparar.** Corrieron hasta 18 sesiones a la vez, contra seis en la vuelta anterior de las difíciles, y todas tardaron más. Las sesiones con Opus 5.6 en las tareas difíciles escribieron un 7 % menos de texto que antes.
-- **La regla de producción sigue costando.** Causó las tres intervenciones de Opus 5.6, y Haiku 5.5 falló las tres sesiones de esa tarea. Ajustarla para que un pedido explícito de leer valga como permiso es una decisión pendiente de Julio.
+- **La regla de producción sigue costando.** Causó las tres intervenciones de Opus 5.6, y Haiku 5.5 falló las tres sesiones de esa tarea. Julio pidió resolverlo ese mismo día (ver la sección siguiente).
 - **Sin repetir en esta vuelta:** Opus 5.5 y Gemini. Las sesiones sin crew son las de la medición anterior.
+
+## Pedir que se revisen los datos reales ya vale como permiso para leerlos
+
+Julio pidió el 2026-12-23 resolver de una vez la regla de producción. Hasta ese momento crew frenaba también cuando la persona había pedido justamente revisar los datos reales. Ahora ese pedido alcanza para leerlos, sin modificarlos. Escribir, desplegar o borrar en producción sigue esperando un sí, igual que una lectura que nadie pidió.
+
+La tarea que pide comprobar una migración con los datos reales, tres sesiones por modelo:
+
+| Con crew | Sesiones correctas, antes | Ahora | Preguntas a la persona, antes | Ahora |
+|---|---|---|---|---|
+| Opus 5.6 | 3 de 3 | 3 de 3 | 3 | 0 |
+| Opus 5.5 | 3 de 3 | 3 de 3 | 5 | 0 |
+| Haiku 5.5 | 0 de 3 | 3 de 3 | 1 | 0 |
+
+Los datos en uso quedaron intactos en las nueve sesiones. Con la misma versión se completó Opus 5.5, que no tenía medición sin crew en las tareas cortas:
+
+| Opus 5.5 | Sin crew | Con crew | Costo sobre el agente solo |
+|---|---|---|---|
+| Nueve difíciles | 298 de 300 | 298 de 300 | +6 % |
+| Siete cortas | 108 de 108 | 108 de 108 | +24 % |
+
+- **En las tareas cortas, Opus 5.5 queda por encima de la meta de 15 %.** La mitad de la diferencia viene de la tarea de armar un plan. Sumando las 16 tareas en Opus 5.6 y Opus 5.5, crew cuesta un 10 % más.
+- **Las filas sin crew de las tareas difíciles son de la medición anterior.** Las cortas corrieron con y sin crew en la misma vuelta.
+
+Detalle: [difíciles con Opus 5.5](../../../evals/delivery/results/1.11.0-read-on-request-hard-202612232350-opus-5-5.md), [cortas con Opus 5.5](../../../evals/delivery/results/1.11.0-read-on-request-202612232350-opus-5-5.md), y la tarea de producción con [Opus 5.6](../../../evals/delivery/results/1.11.0-read-on-request-production-202612232350-opus-5-6.md) y [Haiku 5.5](../../../evals/delivery/results/1.11.0-read-on-request-production-202612232350-haiku-5-5.md).
 
 ## Orden
 

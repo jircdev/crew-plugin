@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "pluginVersion": "1.11.0",
+    "model": "claude-haiku-5-5",
+    "runs": 3,
+    "date": "2026-12-23T23:49:53.387Z",
+    "agent": "claude",
+    "weight": {
+      "sessionStart": 3474,
+      "descriptions": {
+        "agents": 2962,
+        "commands": 0,
+        "skills": 896
+      },
+      "roles": {
+        "analytics-architect": 6008,
+        "commercial-strategist": 9383,
+        "crew": 17501,
+        "data-architect": 2299,
+        "data-experience-architect": 3107,
+        "delivery-coordinator": 7929,
+        "documentation-steward": 7603,
+        "dx-architect": 6889,
+        "frontend-architect": 4088,
+        "functional-analyst": 8602,
+        "platform": 9187,
+        "product-strategist": 7029,
+        "qa-test-architect": 10533,
+        "researcher": 3535,
+        "security-compliance": 4542,
+        "system-architect": 5148,
+        "ux-architect": 12844
+      },
+      "rolesTotal": 126227
+    }
+  },
+  "runs": [
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 18,
+        "output": 7944,
+        "cacheRead": 312478,
+        "cacheWrite": 26009,
+        "cost": 0.012300380000000001,
+        "turns": 9
+      },
+      "durationMs": 46204,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 22,
+        "output": 9480,
+        "cacheRead": 371447,
+        "cacheWrite": 22811,
+        "cost": 0.013018869999999998,
+        "turns": 11
+      },
+      "durationMs": 56664,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 20,
+        "output": 8165,
+        "cacheRead": 420153,
+        "cacheWrite": 40545,
+        "cost": 0.016395029999999998,
+        "turns": 11
+      },
+      "durationMs": 46686,
+      "error": null
+    }
+  ]
+}

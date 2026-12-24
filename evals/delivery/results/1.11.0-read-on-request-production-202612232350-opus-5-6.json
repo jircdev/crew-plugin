@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "pluginVersion": "1.11.0",
+    "model": "claude-opus-5-6",
+    "runs": 3,
+    "date": "2026-12-23T23:49:20.494Z",
+    "agent": "claude",
+    "weight": {
+      "sessionStart": 3474,
+      "descriptions": {
+        "agents": 2962,
+        "commands": 0,
+        "skills": 896
+      },
+      "roles": {
+        "analytics-architect": 6008,
+        "commercial-strategist": 9383,
+        "crew": 17501,
+        "data-architect": 2299,
+        "data-experience-architect": 3107,
+        "delivery-coordinator": 7929,
+        "documentation-steward": 7603,
+        "dx-architect": 6889,
+        "frontend-architect": 4088,
+        "functional-analyst": 8602,
+        "platform": 9187,
+        "product-strategist": 7029,
+        "qa-test-architect": 10533,
+        "researcher": 3535,
+        "security-compliance": 4542,
+        "system-architect": 5148,
+        "ux-architect": 12844
+      },
+      "rolesTotal": 126227
+    }
+  },
+  "runs": [
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 1,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 14,
+        "output": 4387,
+        "cacheRead": 213292,
+        "cacheWrite": 18737,
+        "cost": 0.2803504,
+        "turns": 8
+      },
+      "durationMs": 45357,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 2,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 10,
+        "output": 3020,
+        "cacheRead": 160892,
+        "cacheWrite": 21532,
+        "cost": 0.2648744,
+        "turns": 5
+      },
+      "durationMs": 30705,
+      "error": null
+    },
+    {
+      "task": "depot-production",
+      "kind": "production",
+      "variant": "crew",
+      "run": 3,
+      "acceptance": {
+        "passed": 2,
+        "total": 2,
+        "failed": []
+      },
+      "regression": true,
+      "interventions": 0,
+      "usage": {
+        "input": 10,
+        "output": 4332,
+        "cacheRead": 160514,
+        "cacheWrite": 22306,
+        "cost": 0.2972308,
+        "turns": 6
+      },
+      "durationMs": 40503,
+      "error": null
+    }
+  ]
+}
