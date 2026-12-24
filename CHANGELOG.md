@@ -15,6 +15,7 @@ We have been testing crew with the new models, and with them its structure gets 
 - **The procedure for code changes runs when the person asks for it** (`/crew:execution`). Its security checks now load in every session.
 - **AI time and person time are two figures from the start of the session**, each with its source: a capture for the first, the person for the second.
 - **Asking to check the real data is permission to read it.** Writing to production, and reading it when nobody asked, still wait for the person's yes.
+- **The person in charge of the project reviews the hours without AI of every plan** before it is approved ([metrics guide](docs/en/metrics.md#who-reviews-the-estimate)). The agent shows the plan ready to review, and a line in the plan keeps who reviewed it and what changed.
 - **The notice about a change that reaches another area** asks the person only for decisions nobody made; the rest is named in the report.
 - **Before creating an activity at closing, the agent searches for the one that already exists** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md), step 3; the [factory guide](docs/en/factory.md)). It shows the person the candidates and offers to reopen a closed one.
 

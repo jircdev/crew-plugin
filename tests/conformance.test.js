@@ -200,3 +200,24 @@ test('repeated ratio: --check notices an AI figure derived from the figure witho
   for (const rule of ['Estimate from the inventory', 'AI time is estimated on its own', 'Calibrate with what was recorded',
     'A critical review comes before delivery', 'The plan ends in local']) assert.match(skill, new RegExp(rule));
 });
+
+test('estimate review: --check notices an approved plan whose review was not written down, and never blocks', t => {
+  const dir = fixture(t);
+  const item = (status, change) => `# 001 — x\n\n- **Status:** ${status}\n\n## Context\n\nx\n\n## Estimation\n\n` +
+    '| Milestone | Est. without AI | Est. agentic: AI | Est. agentic: person | Started | Finished | Actual hours | Actual AI hours | Notes |\n' +
+    '|---|---|---|---|---|---|---|---|---|\n| A | 5 | 1 | 0 | | | | | 3 files; covered by the unit tests |\n| **Total** | 5 | 1 | 0 | — | — | | | |\n' +
+    `\n## Changes\n\n- ${change}\n`;
+  const check = (name, ...args) => spawnSync(process.execPath, [path.join(root, 'scripts/conformance.js'), '--check', put(dir, `docs/requirements/p/${name}.md`, item(...args))], { encoding: 'utf8' });
+  const NOTICE = /does not say who reviewed the estimate/;
+  const missing = check('001-x', 'Ready', '2026-12-24: created.');
+  assert.match(missing.stdout, NOTICE);
+  assert.match(check('002-x', 'In progress', '2026-12-24: scope reviewed.').stdout, NOTICE);
+  assert.doesNotMatch(check('003-x', 'Draft', '2026-12-24: created.').stdout, NOTICE);
+  const written = check('004-x', 'Ready', '2026-12-24: estimate reviewed by Ana: 8 h → 5 h without AI; reuses the screen.');
+  assert.doesNotMatch(written.stdout, NOTICE);
+  assert.doesNotMatch(check('005-x', 'Ready', '2026-12-24: estimación revisada por Ana: 5 h → 5 h sin IA.').stdout, NOTICE);
+  assert.equal(missing.status, written.status, 'the notice does not change the exit code');
+  const { validationRecorded } = require('../hooks/lib/work-status');
+  assert.equal(validationRecorded(item('Delivered', '2026-12-24: estimación validada por Ana: 5 h → 5 h.')), false, 'reviewing the plan does not validate the delivery');
+  assert.equal(validationRecorded(item('Delivered', '2026-12-24: validated by Ana in the browser.')), true);
+});

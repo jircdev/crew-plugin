@@ -97,7 +97,7 @@ Concrete, data-backed walkthroughs that exercise the behavior end to end — the
 
 ## Changes
 
-- (Only if criteria change after In progress: date, what, why.)
+- (The review of the estimate, once the executor adds it: date, who, hours without AI proposed → agreed, why. Later, only if criteria change after In progress: date, what, why.)
 
 ## Validation
 

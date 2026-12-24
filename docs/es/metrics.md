@@ -24,6 +24,21 @@ Todo ítem implementado cierra con una tabla `## Estimation` — la agrega en pl
 - **El plan termina en local.** Cierra con todo funcionando y probado en la máquina de desarrollo, incluida la prueba humana. Los despliegues, las publicaciones en tiendas y los pases a producción son tareas aparte, con su propio sí.
 - **Lo que prueba la persona queda como guía en el work item.** Cada comportamiento que prueba la persona es una fila `manual` de `## Verification`, con su entrada en una sección `## Human test` (`## Prueba humana` en un proyecto en español): la preparación (datos, cuentas de prueba, dispositivos), los pasos numerados y el resultado esperado. Cuando los agentes terminan, el agente le muestra esa guía a la persona y espera: el item se informa cerrado recién cuando la persona confirma la prueba o la marca como pendiente ([skill `task-closure`](../../skills/task-closure/SKILL.md)). `conformance.js --check` imprime un aviso, sin bloquear, para una fila manual sin su entrada.
 
+### Quién revisa la estimación
+
+**La persona a cargo del proyecto revisa las horas sin IA de cada plan antes de empezar el trabajo.** Es obligatorio: el agente propone, y el plan es una propuesta hasta que esa persona lo repasa.
+
+1. **El agente muestra el plan de forma que se pueda revisar.** Cada tarea aparece con lo que incluye, cuánto hay que cambiar y sus horas. El agente señala qué mirar primero: las cifras más grandes, las que tienen menos evidencia y lo que quedó afuera.
+2. **La persona confirma o corrige.** La pregunta que responde es "¿cuánto le llevaría esto a una persona, sin IA?". Cuando puede, piensa su propia cifra antes de leer la del agente, porque el primer número que se ve arrastra la respuesta.
+3. **La revisión queda escrita.** Una línea con fecha en `## Changes` dice quién revisó, la cifra propuesta, la cifra acordada y por qué cambió. Con el tiempo, esas correcciones muestran dónde el agente estima de más o de menos.
+4. **El plan se aprueba.** Su estado pasa a `Ready`; en un proyecto conectado a factory, el plan también deja de ser una propuesta ahí.
+
+**Para qué sirve cada cifra.** Las horas sin IA son una referencia para presupuestar y para estudio. El costo real sale de lo registrado: las horas que la persona confirma al cerrar una tarea, las horas que trabajaron los agentes y las reuniones del proyecto. La estimación queda como se acordó aunque las horas reales salgan distintas, porque esa diferencia es lo que se estudia. Se lee por tarea y por proyecto, y nunca califica a una persona.
+
+`conformance.js --check` imprime un aviso, sin bloquear, para un plan en `Ready` o `In progress` cuya revisión no quedó escrita.
+
+### Qué se registra durante el trabajo
+
 `Started`, `Finished`, `Actual hours` y `Actual AI hours` se registran durante la ejecución. `Actual hours` es el tiempo de la persona; `Actual AI hours` sale de una captura (factory, el registro de sesiones del harness); una cifra tipeada de memoria pierde su valor como evidencia, y `—` dice que nada lo midió. Cada real se contrasta con su estimación del modelo agéntico: `Actual hours` con `Est. agentic: person`, `Actual AI hours` con `Est. agentic: AI`. Los timestamps llevan offset de zona horaria obligatorio: `YYYY-MM-DD HH:mm ±TZ` (`Z` aceptado). El heading es literalmente `## Estimation` — incluso en proyectos en español.
 
 **Tablas anteriores.** La tabla con `Est. hours | Est. AI hours` y fila Human review (1.8 y anteriores) y la de seis columnas sin IA se retiraron en la 1.10.0. Un ítem nuevo con ellas se aparta del estándar y uno abierto cierra solo con las nueve columnas; un ítem ya escrito con ellas sigue editable, y `/crew:metrics` y la sincronización con factory siguen leyendo los ítems cerrados tal como están. Una plantilla de proyecto que todavía tenga una de ellas cede ante las columnas actuales, y `conformance.js` pide actualizarla. Para pasar una tabla: `Est. hours` pasa a `Est. without AI`, `Est. AI hours` pasa a `Est. agentic: AI`, y las horas de la fila Human review se reparten en `Est. agentic: person` de las tareas que revisan.

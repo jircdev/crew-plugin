@@ -24,6 +24,21 @@ Every implemented item closes with an `## Estimation` table — added at plannin
 - **The plan ends in local.** It closes with everything working and tested on the development machine, the human test included. Deploys, store submissions and moves to production are tasks of their own, with their own yes.
 - **What the person tries is a guide in the work item.** Each behavior the person tries is a `manual` row of `## Verification`, with its entry in a `## Human test` section: the setup (data, test accounts, devices), the numbered steps and the expected result. When the agents finish, the agent shows that guide to the person and waits: the item is reported closed only after the person confirms the test or marks it pending ([`task-closure` skill](../../skills/task-closure/SKILL.md)). `conformance.js --check` prints a notice, without blocking, for a manual row without its entry.
 
+### Who reviews the estimate
+
+**The person in charge of the project reviews the hours without AI of every plan before work starts.** It is mandatory: the agent proposes, and the plan is a proposal until that person goes over it.
+
+1. **The agent shows the plan so it can be reviewed.** Each task appears with what it includes, how much there is to change and its hours. The agent points out what to look at first: the largest figures, the ones with the least evidence and what was left out.
+2. **The person confirms or corrects.** The question they answer is "how long would this take a person, without AI?". When they can, they think of their own figure before reading the agent's, because the first number seen pulls the answer towards it.
+3. **The review is written down.** A dated line under `## Changes` says who reviewed, the figure proposed, the figure agreed and why it changed. Those corrections show, over time, where the agent estimates high or low.
+4. **The plan is approved.** Its status moves to `Ready`; in a project connected to factory, the plan stops being a proposal there too.
+
+**What each figure is for.** The hours without AI are a reference for budgeting and for study. The real cost comes from what was recorded: the hours the person confirms when a task closes, the hours the agents worked and the meetings of the project. The estimate stays as agreed when the real hours come out different, since that difference is what is being studied. It is read by task and by project, and it never rates a person.
+
+`conformance.js --check` prints a notice, without blocking, for a plan in `Ready` or `In progress` whose review was not written down.
+
+### What is recorded during the work
+
 `Started`, `Finished`, `Actual hours` and `Actual AI hours` are recorded during execution. `Actual hours` is the person's time; `Actual AI hours` comes from a capture (factory, the harness's session log); a figure typed from memory loses its value as evidence, and `—` says nothing measured it. Each actual is contrasted with its estimate in the agentic model: `Actual hours` with `Est. agentic: person`, `Actual AI hours` with `Est. agentic: AI`. Timestamps carry a mandatory timezone offset: `YYYY-MM-DD HH:mm ±TZ` (`Z` accepted).
 
 **Earlier tables.** The table on `Est. hours | Est. AI hours` with a Human review row (1.8 and earlier) and the one on the six columns without AI were retired in 1.10.0. A new work item on them deviates from the standard and an open one closes only on the nine columns; an item already written on them stays editable, and `/crew:metrics` and the factory sync still read closed items as they are. A project template still on one of them gives way to the current columns, and `conformance.js` asks for the template to be updated. To move a table over: `Est. hours` becomes `Est. without AI`, `Est. AI hours` becomes `Est. agentic: AI`, and the hours of the Human review row are spread into `Est. agentic: person` of the tasks they review.

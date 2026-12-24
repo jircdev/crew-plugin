@@ -21,6 +21,7 @@ function ratioNotice({ ratio, count, of }) {
     "on its own, from what the agent reads, writes and runs (planning skill, section 4). This does not block."
   );
 }
+const { statusOf, statusKind, estimateReviewRecorded } = require("../hooks/lib/work-status");
 const { missingGuides } = require("../hooks/lib/human-test");
 
 // The project's own planning principles: a section of its requirements README
@@ -133,6 +134,12 @@ function main(argv) {
     }
     for (const gap of missingGuides(text)) console.log(`  · notice: ${gap} (planning skill, section 4). This does not block.`);
     const rows = ratios(text);
+    if (rows.length && ["ready", "in-progress"].includes(statusKind(statusOf(text))) && !estimateReviewRecorded(text)) {
+      console.log(
+        "  · notice: ## Changes does not say who reviewed the estimate. The person in charge of the project reviews " +
+          "the hours without AI before Ready (planning skill, section 4). This does not block.",
+      );
+    }
     planRatios.push(...rows);
     checkedItems++;
     const same = repeatedRatio(rows);
