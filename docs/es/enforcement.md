@@ -207,7 +207,7 @@ Guard: [`../../hooks/guard-production.js`](../../hooks/guard-production.js) (Pre
 
 **Cómo resolverlo.** Confirmar solo cuando la intención es actuar sobre producción y se conocen el objetivo y el efecto exactos. Si la coincidencia es errónea (un host de staging que se llama `prod-like`), rechazar y renombrar el objetivo o correr el comando sin esa palabra.
 
-**Límites.** Un objetivo escondido en una variable (`psql $DATABASE_URL`) es invisible para el guard; lo cubre la base de sesión, que le pide al agente confirmar cada vez que el contexto apunta a producción. Ante un error interno el guard deja pasar la llamada y escribe una línea en stderr.
+**Límites.** Un objetivo escondido en una variable (`psql $DATABASE_URL`) es invisible para el guard; lo cubre la base de sesión: el agente pregunta antes de escribir en producción, y antes de leerla cuando nadie pidió esa lectura. Un pedido de revisar los datos reales ya vale como permiso para leerlos. El guard no ve la conversación, así que igual pide un clic cuando el comando nombra producción. Ante un error interno el guard deja pasar la llamada y escribe una línea en stderr.
 
 ## Relajación de políticas
 

@@ -25,6 +25,8 @@ test('the security trigger list is identical in the baseline and in the SEC role
 test('the baseline stays within its context budget', () => {
   // Injected into every session of every project: growth here is paid everywhere.
   assert.ok(read('standards/session-context.md').length <= 3500, 'session baseline above 3500 characters');
+  assert.match(read('standards/session-context.md'), /asks to read or check the real data is that yes, for reading/);
+  assert.match(read('standards/session-context.md'), /ask before any write, deploy or deletion, and before a read nobody requested/);
 });
 
 test('the baseline fixes the reply shape: verdict first, technical choices decided', () => {

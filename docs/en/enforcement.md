@@ -207,7 +207,7 @@ Guard: [`../../hooks/guard-production.js`](../../hooks/guard-production.js) (Pre
 
 **Fix.** Confirm only when you mean to act on production and know the exact target and effect. If the match is wrong (a staging host that happens to be called `prod-like`), refuse and rename the target or run the command without the word.
 
-**Limits.** A target hidden in a variable (`psql $DATABASE_URL`) is invisible to the guard; the session baseline covers that case by asking the agent to confirm whenever the context points at production. On an internal error the guard lets the call through and writes a line to stderr.
+**Limits.** A target hidden in a variable (`psql $DATABASE_URL`) is invisible to the guard; the session baseline covers that case: the agent asks before writing to production, and before reading it when nobody requested that read. A request to check the real data already counts as permission to read it. The guard cannot see the conversation, so it still asks for one click when the command names production. On an internal error the guard lets the call through and writes a line to stderr.
 
 ## Policy relaxations
 

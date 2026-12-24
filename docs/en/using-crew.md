@@ -51,7 +51,7 @@ Fill in `docs/design/` too — one reference, one approved pattern, one rejected
 
 ## Code changes
 
-The agent changes code its own way, following your project's rules. crew adds a few things that always hold: the plan and the times are recorded, work that touches security passes its checks, production waits for your yes, and a change that spreads to another area is named in the report.
+The agent changes code its own way, following your project's rules. crew adds a few things that always hold: the plan and the times are recorded, work that touches security passes its checks, nothing is written to production without your yes (asking to check the real data is enough for reading it), and a change that spreads to another area is named in the report.
 
 crew also keeps a step-by-step procedure for code changes, the `execution` craft. It runs only when you ask for it: type `/crew:execution`, or say "use the execution procedure". The new models do this work well without it, so it no longer loads by itself. It asks one question to classify the work: does any observable behavior change?
 

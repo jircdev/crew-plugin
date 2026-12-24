@@ -51,7 +51,7 @@ Completá también `docs/design/` — una referencia, un patrón aprobado y un p
 
 ## Cambios de código
 
-El agente cambia el código a su manera, siguiendo las reglas de tu proyecto. crew agrega algunas cosas que valen siempre: el plan y los tiempos quedan registrados, el trabajo que toca seguridad pasa por sus controles, producción espera tu sí, y un cambio que se extiende a otra área se nombra en el informe.
+El agente cambia el código a su manera, siguiendo las reglas de tu proyecto. crew agrega algunas cosas que valen siempre: el plan y los tiempos quedan registrados, el trabajo que toca seguridad pasa por sus controles, nada se escribe en producción sin tu sí (para leer los datos reales alcanza con pedir que los revise), y un cambio que se extiende a otra área se nombra en el informe.
 
 crew también tiene un procedimiento paso a paso para cambiar código, el oficio `execution`. Corre solo cuando lo pedís: escribí `/crew:execution` o decí "usá el procedimiento de ejecución". Los modelos nuevos hacen bien este trabajo sin él, así que ya no se carga solo. Clasifica el trabajo con una pregunta: ¿cambia algún comportamiento observable?
 
