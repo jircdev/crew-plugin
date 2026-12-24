@@ -4,7 +4,7 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
-## [1.11.0] — 2026-12-23
+## [1.11.0] — 2026-12-24
 
 We have been testing crew with the new models, and with them its structure gets simpler.
 
