@@ -74,8 +74,9 @@ Un oficio que necesitan todos los roles es una **skill**. Una skill se carga den
 
 - **`planning`** — la artesanía del work item, cargada siempre que se planifica o dimensiona trabajo. Resuelve el estándar efectivo del proyecto antes de escribir, mantiene los planes como work items en el repo (un doc publicado es una vista que los enlaza) y gobierna los dos niveles de estimación. Es dueña de la forma, nunca de las decisiones de dominio del plan.
 - **`writing`** — la artesanía de la comunicación, cargada cuando un rol redacta una pieza (brief, deck, one-pager, ensayo, doc técnico, discurso, guion). Posee idea-fuerza, arco narrativo, segmentación por público, principios de impacto — nunca el contenido de dominio.
-- **`execution`** — el oficio del cambio, cargado antes de la primera edición de código de una funcionalidad, un defecto, un refactor o una migración. Clasifica el trabajo con una pregunta (¿cambia algún comportamiento observable?), escala el procedimiento a su riesgo (los disparadores de seguridad, el dinero, los datos persistidos y los contratos compartidos lo elevan) y termina en evidencia: qué test prueba qué criterio y qué se corrió. Escribir la prueba primero es el procedimiento de defecto y el camino por defecto en funcionalidades cuyo comportamiento está claro; ningún porcentaje de cobertura reemplaza nombrar los comportamientos protegidos.
+- **`execution`** — el oficio del cambio, cargado solo cuando la persona lo pide (`/crew:execution`), para una funcionalidad, un defecto, un refactor o una migración. Clasifica el trabajo con una pregunta (¿cambia algún comportamiento observable?), escala el procedimiento a su riesgo (los disparadores de seguridad, el dinero, los datos persistidos y los contratos compartidos lo elevan) y termina en evidencia: qué test prueba qué criterio y qué se corrió. Escribir la prueba primero es el procedimiento de defecto y el camino por defecto en funcionalidades cuyo comportamiento está claro; ningún porcentaje de cobertura reemplaza nombrar los comportamientos protegidos.
 - **`design`** — la artesanía de la interfaz, cargada por todo trabajo que cambie lo que el usuario **ve, entiende, elige o hace**: una pantalla, un estado, una vista vacía, un mensaje de error, el texto de un formulario. Cuatro modos — `shape`, `handoff`, `implementation-review`, `visual-review` — cada uno con su fallback nombrado para lo que el proyecto no declaró. Lleva solo método: qué es bueno *en tu producto* vive en tu `docs/design/`, y qué *puede hacer* tu proyecto (dónde corre, su registro de componentes, cómo se capturan renders) se declara en `crew.json`. Ver [configuration.md](configuration.md#capacidades-de-diseño).
+- **`task-closure`** — el oficio del cierre, cargado antes de dar un trabajo por terminado. Revisa qué sigue abierto, pide la prueba humana, registra las horas de IA y las de la persona, y reabre una tarea cerrada cuando después llega un ajuste. En un repositorio conectado a factory también busca la actividad a la que pertenece el trabajo. Ver [factory.md](factory.md).
 
 ## Por etapa de entrega
 
@@ -93,7 +94,7 @@ El diseño técnico (etapa 3) **no** es un gate obligatorio antes de cada story:
 
 ## Aliases retirados
 
-El catálogo se consolidó en la 0.21 y cada alias retirado tiene un sucesor. Los comandos antiguos ya no existen: usa el sucesor de la tabla. Para migrar un proyecto existente: [migration-0.21.md](migration-0.21.md).
+El catálogo se consolidó en la 0.21 y cada alias retirado tiene un sucesor. Los comandos antiguos ya no existen: usa el sucesor de la tabla. Si el `AGENTS.md` de un proyecto todavía lista los anteriores, pedile a `/crew:crew` que actualice su tabla de alias.
 
 | Alias antiguo | Sucesor | Por qué |
 |---------------|---------|---------|

@@ -6,14 +6,14 @@
       "required": false,
       "title": "Operating modes per repo (crew.json)",
       "summary": "A repo without crew.json keeps behaving exactly as before; adopting modes, metrics and the quality gate is opt-in.",
-      "doc": "docs/en/migration-0.21.md"
+      "doc": "CHANGELOG.md"
     },
     {
       "version": "0.22.0",
       "required": false,
       "title": "Design capabilities, design memory and the configuration marker",
       "summary": "Additive: undeclared capabilities are simply unavailable and the roles say so. Running /crew:setup is optional and always asks before writing.",
-      "doc": "docs/en/migration-0.22.md"
+      "doc": "CHANGELOG.md"
     },
     {
       "version": "0.23.0",
@@ -34,48 +34,48 @@
       "required": false,
       "title": "Work-item standard at every write",
       "summary": "Additive: the shape guard denies only under team + quality enforce; everything else is a notice. Deviations from the crew template are declared in the crew:standard block of docs/DEVIATIONS.md.",
-      "doc": "docs/en/migration-0.26.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "0.27.0",
       "required": false,
       "title": "Security triggers, hook bypass and policy relaxations",
       "summary": "No action required. In projects with crew.json, agents can no longer run --no-verify or set core.hooksPath, and relaxing crew.json or host settings under team + enforce needs a crew:policy entry in docs/DEVIATIONS.md.",
-      "doc": "docs/en/migration-0.27.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "0.28.0",
       "required": false,
       "title": "Findings shape, receipts and sized ceremony",
       "summary": "Additive and opt-in. Note: /crew:metrics doubled estimated and actual hours since 0.23 by counting the Total row; regenerate any exported metrics.csv.",
-      "doc": "docs/en/migration-0.28.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "0.29.0",
       "required": false,
       "title": "Doctor, brownfield adoption and configuration security scan",
       "summary": "Additive. Projects scaffolded earlier have no install record; the doctor works without it. A one-line security notice appears at session start in crew projects until a scan is filed.",
-      "doc": "docs/en/migration-0.29.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "0.30.0",
       "required": false,
       "title": "Catalog usage per person, retro and LF shell scripts",
       "summary": "Additive. Usage recording is opt-in per person and never versioned; the doctor blocks if a personal crew log was committed.",
-      "doc": "docs/en/migration-0.30.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "0.31.0",
       "required": false,
       "title": "Factory mode",
       "summary": "Additive: only projects that declare a factory block change. Closing a story there requires the Factory activity header; time capture starts only after each person runs /crew:factory login.",
-      "doc": "docs/en/migration-0.31.md"
+      "doc": "docs/en/upgrade-1.0.md"
     },
     {
       "version": "1.0.0",
       "required": true,
       "title": "Crew 1.0: review this project once",
-      "summary": "Version 1.0 brings together 0.26 to 0.31. Work items are checked against their template at every write, hook bypass and policy relaxations are denied, and in Codex the guards run only after enabling plugin_hooks and trusting the hooks. Follow the upgrade guide, then run /crew:setup.",
+      "summary": "Version 1.0 brings together 0.26 to 0.31. Work items are checked against their template at every write, hook bypass and policy relaxations are denied, and in Codex the guards run only after trusting the hooks. Follow the upgrade guide, then run /crew:setup.",
       "doc": "docs/en/upgrade-1.0.md"
     },
     {

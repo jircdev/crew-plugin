@@ -34,7 +34,7 @@ Hay además dos datos equivocados. Catorce roles afirman que un subagente no pue
 - **Cuánto puede bajar lo que se carga siempre.** El [punto de partida](README.md#qué-mostró-el-punto-de-partida) mostró que cada sesión paga unos 7.200 tokens de crew antes de empezar: 8.996 caracteres del texto de inicio y 12.907 de descripciones. Como lo pagan todas las tareas, recortarlo rinde más que recortar un rol que se consulta a veces. Se propone una meta con números antes de reescribir.
 - **Cuándo se consulta a un rol.** Es lo que más encarece una tarea. Se revisa si los disparadores de seguridad y de calidad piden una consulta en cambios donde alcanza con la regla escrita del proyecto.
 - **La orden de frenar cuando el cambio alcanza otros archivos.** La skill de ejecución la pide, y con Opus 5.5 una sesión frenó a pedir permiso para cambios que las reglas del proyecto ya exigían. Se acota a lo que el proyecto no resuelve.
-- **La auditoría anterior.** `proposals/opus-5.5-cleanup/` propuso recortes en octubre. Se revisa qué se aplicó y qué sigue pendiente, para no repetir el análisis.
+- **La auditoría anterior.** La [limpieza para Opus 5.5](https://github.com/jircdev/crew-plugin/blob/v1.11.0/proposals/opus-5.5-cleanup/README.md) propuso recortes en octubre. Se revisa qué se aplicó y qué sigue pendiente, para no repetir el análisis. La propuesta salió del repositorio el 2026-12-24, reemplazada por este plan.
 
 ## Expected deliverable
 

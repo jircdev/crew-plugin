@@ -4,6 +4,18 @@ All notable changes to the crew plugin. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed
+
+- **The documentation describes crew as it is today.** Installing in Codex uses `codex plugin add` ([compatibility guide](docs/en/compatibility.md#install-in-codex)), factory projects work against factory's production environment ([factory guide](docs/en/factory.md#factory-instance)), and the roles, usage and contributing guides match the current catalog, crafts and hooks.
+
+### Removed
+
+- **Guides that had served their purpose**: the optional migration guides 0.21, 0.22 and 0.26 to 0.31, and the comparison with ECC. The [1.0 setup guide](docs/en/upgrade-1.0.md) covers an upgrade from any of those versions, and the old pages stay readable in the [1.11.0 tag](https://github.com/jircdev/crew-plugin/tree/v1.11.0/docs/en).
+
+### Fixed
+
+- **`SHA256SUMS` can be checked on every system** ([`scripts/build-release.py`](scripts/build-release.py)): a release built on Windows wrote line endings that made `sha256sum -c` fail.
+
 ## [1.11.0] — 2026-12-24
 
 We have been testing crew with the new models, and with them its structure gets simpler.
@@ -178,7 +190,7 @@ Captured time matches the work: an agent turn counts only its active stretches, 
 
 - **Reading time** ([`hooks/lib/response-words.js`](hooks/lib/response-words.js)): when a turn ends, capture counts the words of the agent's last answer from the local transcript and sends only that integer as `responseWords` on the agent interval; factory adds the time to read it at 200 words per minute. Only the last answer of the current turn is read; the text is never sent, stored or logged, and a failed count sends nothing. `CREW_READING_TIME=off` turns it off per person. `/crew:factory backfill` adds the same count to rebuilt turns. Requires factory with the `responseWords` field (2026-11-09).
 - **`task-closure` skill** ([`skills/task-closure/SKILL.md`](skills/task-closure/SKILL.md)): the closing circuit in a repository connected to factory. The agent closes the task, proposes the person hours (rounded up to the next 5 minutes, at least 10, factory's rule since 2026-11-09) and loads what the person confirms; with no answer the hours stay a proposal in Mis horas. Agent hours are shown as data and never asked. Later adjustments reopen the task and update the record of that day and topic. It needs factory's `update_time` tool.
-- **Reply shape, enforced** ([`hooks/guard-reply.js`](hooks/guard-reply.js), Stop): the reply that closes a turn is measured from the transcript. Past 250 words, more than one table or more than two headings, with no report, plan or document asked, the stop is blocked once and the agent rewrites it short. Solo and team; `quality: "off"` silences it.
+- **Reply shape, enforced** ([`hooks/guard-reply.js`](https://github.com/jircdev/crew-plugin/blob/v1.5.0/hooks/guard-reply.js), Stop): the reply that closes a turn is measured from the transcript. Past 250 words, more than one table or more than two headings, with no report, plan or document asked, the stop is blocked once and the agent rewrites it short. Solo and team; `quality: "off"` silences it.
 - **Reach notice before editing** ([`hooks/nudge-reach.js`](hooks/nudge-reach.js), PreToolUse): an edit that leaves the area of the session's first code edit gets one notice per area, in solo mode too. A new optional `crew.json` field, `scope.protected` (globs), makes the first edit of those paths in a session ask the person.
 - **`evals/conversation`**: a human-run set of eight prompts that judges reply shape, including the two failures that motivated it. **`evals/delivery` task `scope-trap`**: a display change whose obvious edit lands in a formatter the bank ledger shares; the fixture gains `src/ledger.js`.
 
@@ -323,7 +335,7 @@ Every step of the 1.0 upgrade guide now has its own command, and the guide says 
 
 - **`/crew:doctor standard [<path>]`**: with a path, the effective standard for that story or requirement; without one, every work item that departs from its standard and what each one is missing.
 - **`/crew:doctor security [--user]`**: scans the agent configuration and files the dated report in `docs/security/`, which also closes the security notice at session start.
-- Comparison with ECC: [`docs/en/comparison-ecc.md`](docs/en/comparison-ecc.md) / [`docs/es/comparison-ecc.md`](docs/es/comparison-ecc.md).
+- Comparison with ECC: [`docs/en/comparison-ecc.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/comparison-ecc.md) / [`docs/es/comparison-ecc.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/comparison-ecc.md).
 
 ### Changed
 
@@ -355,7 +367,7 @@ Behavior changes for every project that upgrades, with no opt-in: work items are
 
 ## [0.31.0] — 2026-10-08
 
-Factory mode merged from `feat/factory-work-tracking`, the documentation audited, and the host runtime smoke pinned to Codex 0.130.0-alpha.5. Migration guide: [`docs/en/migration-0.31.md`](docs/en/migration-0.31.md) / [`docs/es/migration-0.31.md`](docs/es/migration-0.31.md).
+Factory mode merged from `feat/factory-work-tracking`, the documentation audited, and the host runtime smoke pinned to Codex 0.130.0-alpha.5. Migration guide: [`docs/en/migration-0.31.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.31.md) / [`docs/es/migration-0.31.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.31.md).
 
 ### Added
 
@@ -392,7 +404,7 @@ Factory mode merged from `feat/factory-work-tracking`, the documentation audited
 
 ## [0.30.0] — 2026-10-07
 
-The catalog can learn from use without learning anything about the people using it. Requirement 011 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md), which closes the plan. Migration guide: [`docs/en/migration-0.30.md`](docs/en/migration-0.30.md) / [`docs/es/migration-0.30.md`](docs/es/migration-0.30.md).
+The catalog can learn from use without learning anything about the people using it. Requirement 011 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md), which closes the plan. Migration guide: [`docs/en/migration-0.30.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.30.md) / [`docs/es/migration-0.30.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.30.md).
 
 ### Added
 
@@ -412,7 +424,7 @@ The catalog can learn from use without learning anything about the people using 
 
 ## [0.29.0] — 2026-10-07
 
-An install that can be diagnosed, repaired and removed cleanly; adoption of codebases that already exist; and a security scan of the agent configuration that ships no third-party code. Requirements 008, 009 and 010 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.29.md`](docs/en/migration-0.29.md) / [`docs/es/migration-0.29.md`](docs/es/migration-0.29.md).
+An install that can be diagnosed, repaired and removed cleanly; adoption of codebases that already exist; and a security scan of the agent configuration that ships no third-party code. Requirements 008, 009 and 010 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.29.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.29.md) / [`docs/es/migration-0.29.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.29.md).
 
 ### Added
 
@@ -429,7 +441,7 @@ An install that can be diagnosed, repaired and removed cleanly; adoption of code
 
 ## [0.28.0] — 2026-10-07
 
-Reviews whose findings someone else can check, passes that point at a run, and ceremony sized to the request. Requirements 006 and 007 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.28.md`](docs/en/migration-0.28.md) / [`docs/es/migration-0.28.md`](docs/es/migration-0.28.md).
+Reviews whose findings someone else can check, passes that point at a run, and ceremony sized to the request. Requirements 006 and 007 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.28.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.28.md) / [`docs/es/migration-0.28.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.28.md).
 
 ### Added
 
@@ -452,7 +464,7 @@ Reviews whose findings someone else can check, passes that point at a run, and c
 
 ## [0.27.0] — 2026-10-07
 
-Agents stop being able to switch off their own controls, and every session opens knowing what is still in flight. Requirements 003, 004 and 005 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.27.md`](docs/en/migration-0.27.md) / [`docs/es/migration-0.27.md`](docs/es/migration-0.27.md).
+Agents stop being able to switch off their own controls, and every session opens knowing what is still in flight. Requirements 003, 004 and 005 of plan [`ecc-adoption`](docs/requirements/ecc-adoption/README.md). Migration guide: [`docs/en/migration-0.27.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.27.md) / [`docs/es/migration-0.27.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.27.md).
 
 ### Added
 
@@ -471,7 +483,7 @@ Agents stop being able to switch off their own controls, and every session opens
 
 ## [0.26.0] — 2026-10-07
 
-Work items keep the project's standard at every write, and plans stop escaping the repo. The trigger was a real incident: an estimated plan delivered as an external doc, in a table shape nobody had defined, handed to a role that complied — and no guard saw any of it. Migration guide: [`docs/en/migration-0.26.md`](docs/en/migration-0.26.md) / [`docs/es/migration-0.26.md`](docs/es/migration-0.26.md).
+Work items keep the project's standard at every write, and plans stop escaping the repo. The trigger was a real incident: an estimated plan delivered as an external doc, in a table shape nobody had defined, handed to a role that complied — and no guard saw any of it. Migration guide: [`docs/en/migration-0.26.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.26.md) / [`docs/es/migration-0.26.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.26.md).
 
 ### Added
 
@@ -558,7 +570,7 @@ Two questions a plan could previously leave unanswered now have a place to be an
 
 ## [0.22.0] — 2026-08-02
 
-Interface work gets a method that ships with the plugin, and capabilities and taste that stay in the repository. Everything is additive and opt-in; a repo that changes nothing behaves exactly as in 0.21.1. Migration guide: [`docs/en/migration-0.22.md`](docs/en/migration-0.22.md) / [`docs/es/migration-0.22.md`](docs/es/migration-0.22.md).
+Interface work gets a method that ships with the plugin, and capabilities and taste that stay in the repository. Everything is additive and opt-in; a repo that changes nothing behaves exactly as in 0.21.1. Migration guide: [`docs/en/migration-0.22.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.22.md) / [`docs/es/migration-0.22.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.22.md).
 
 **The frontier this release draws:** the plugin carries **method and policy** (invariant across stacks, products and companies); the project carries **capability and memory** (how it renders *here*, which components exist *here*, what is considered good *in this product*). Every addition below sits on one side of that line on purpose.
 
@@ -599,7 +611,7 @@ Stories, requirements, estimation tables and their guards, ADRs, work entries, t
 
 ## [0.21.0] — 2026-07-15
 
-The improvements spec v1.4 (M1–M7), implemented in five phases. Migration guide for existing projects: [`docs/en/migration-0.21.md`](docs/en/migration-0.21.md) / [`docs/es/migration-0.21.md`](docs/es/migration-0.21.md).
+The improvements spec v1.4 (M1–M7), implemented in five phases. Migration guide for existing projects: [`docs/en/migration-0.21.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/en/migration-0.21.md) / [`docs/es/migration-0.21.md`](https://github.com/jircdev/crew-plugin/blob/v1.11.0/docs/es/migration-0.21.md).
 
 ### Added
 

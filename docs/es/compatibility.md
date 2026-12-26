@@ -18,7 +18,8 @@ Node.js 22+ para el scaffold, los helpers y los hooks; Git para las comprobacion
 de commits; Bash para la puerta pre-commit y los envoltorios `.sh` (Git Bash en
 Windows). Instalar desde un ZIP publicado no necesita Python; generar los
 artefactos desde la fuente usa Python 3.10+. Versiones verificadas el 2026-10-08
-en Windows: Claude Code 2.1.227 y Codex CLI 0.130.0-alpha.5. La autenticación
+en Windows: Claude Code 2.1.227 y Codex CLI 0.130.0-alpha.5, con el smoke completo.
+El 2026-12-24 se volvieron a verificar los pasos de instalación en Codex CLI 0.172.0. La autenticación
 del modelo se configura en cada aplicación. Crew no la toca.
 
 ## Instalar en Claude
@@ -38,9 +39,8 @@ los guards valen solo donde corren los hooks. La carga alojada de archivos no fu
 
 ## Instalar en Codex
 
-Pasos verificados en Codex CLI 0.130.0-alpha.5 el 2026-10-08. Esa versión no
-tiene `codex plugin add`: la instalación es registrar el catálogo, instalar el
-plugin y activar los hooks.
+Pasos verificados en Codex CLI 0.172.0 el 2026-12-24: registrar el catálogo,
+instalar el plugin y confiar en los hooks.
 
 1. **Consigue el catálogo Codex.** Hay dos fuentes:
    - Desde la fuente, para la versión actual del repo: en un clon del plugin,
@@ -51,7 +51,6 @@ plugin y activar los hooks.
    - Desde una release publicada: descarga `crew-codex-<versión>.zip` de las
      [releases](https://github.com/jircdev/crew-plugin/releases) y extráelo
      completo en una carpeta estable, por ejemplo `C:/tools/crew-codex-<versión>`.
-     La última release publicada es la 0.25.0, anterior a la versión actual del repo.
 
    La carpeta tiene que conservar `.agents/plugins/marketplace.json` (el catálogo,
    llamado `factory-crew`) y `plugins/crew/` (el plugin).
@@ -62,43 +61,33 @@ plugin y activar los hooks.
    codex plugin marketplace list
    ```
 
-3. **Instala el plugin.** Codex carga un plugin instalado en
-   `CODEX_HOME/plugins/cache/<marketplace>/<plugin>/<versión>` y habilitado en
-   `config.toml`. `CODEX_HOME` es la carpeta de configuración de Codex. Pasos manuales verificados:
-   - copia `plugins/crew/` del catálogo a `CODEX_HOME/plugins/cache/factory-crew/crew/<versión>/`;
-   - agrega a `CODEX_HOME/config.toml`:
+3. **Instala el plugin:**
 
-     ```toml
-     [plugins."crew@factory-crew"]
-     enabled = true
-     ```
+   ```sh
+   codex plugin add crew@factory-crew
+   codex plugin list
+   ```
 
-   Es probable que el directorio de plugins de la app de Codex haga este paso
-   al instalar Crew. Eso no está verificado.
-4. **Activa los hooks.** Los guards de Crew son hooks, y Codex los corre solo si
-   se cumplen las dos condiciones:
-   - la feature `plugin_hooks` está activa (Codex todavía la marca como en desarrollo),
-     en `config.toml` o por corrida con `codex --enable plugin_hooks`:
+4. **Confía en los hooks.** Los guards de Crew son hooks, y Codex corre solo los
+   que están en confianza. Revísalos y confía en ellos con `/hooks`; Codex guarda
+   cada confianza en `config.toml` como `[hooks.state."<clave>"]` con un
+   `trusted_hash`. Instalar el plugin no da esa confianza, y cada cambio en la
+   definición de un hook pide revisarlo de nuevo.
 
-     ```toml
-     [features]
-     plugin_hooks = true
-     ```
+   Sin esa confianza, Codex carga las skills de Crew pero no corre **ninguno**
+   de sus guards. En ese estado el smoke vio pasar un `git commit --no-verify`.
 
-   - cada hook está en confianza. Revísalos y confía en ellos con `/hooks`; Codex
-     guarda cada confianza en `config.toml` como `[hooks.state."<clave>"]` con un
-     `trusted_hash`. Instalar el plugin no da esa confianza, y cada cambio en la
-     definición de un hook pide revisarlo de nuevo.
-
-   Si falta cualquiera de las dos, Codex carga las skills de Crew pero no corre
-   **ninguno** de sus guards. En ese estado el smoke vio pasar un `git commit --no-verify`.
+   Codex 0.130 pedía además la feature `plugin_hooks` (`codex --enable
+   plugin_hooks`). Codex 0.172 la quitó, y su feature general `hooks` viene
+   activa. Que los guards nieguen en 0.172 no está verificado: compruébalo con
+   [Verificar y actualizar](#verificar-y-actualizar).
 5. **Comprueba.** Abre una tarea nueva en el proyecto. En el selector de skills
    deben aparecer los alias (`crew:fe`, `crew:setup`, etc.) y los oficios design,
-   writing, planning y execution. Para confirmar que los guards corren, sigue
+   writing, planning, execution y task-closure. Para confirmar que los guards corren, sigue
    [Verificar y actualizar](#verificar-y-actualizar).
 
 El repositorio GitHub contiene el catálogo de Claude. Codex usa el catálogo
-generado, que tiene otro esquema. Como alternativa no verificada en 0.130,
+generado, que tiene otro esquema. Como alternativa sin verificar,
 `$plugin-creator` puede registrar el plugin fuente en un catálogo personal,
 preservando sus archivos.
 
@@ -127,7 +116,7 @@ de modelo y autenticación siguen perteneciendo a cada aplicación.
 En una tarea nueva, confirma que Crew aparece habilitado y que `crew:fe` lee
 frontend-architect. En un proyecto descartable, intenta editar una entrada ya
 existente de `docs/work/YYYY-MM/`: Claude Write y Codex apply_patch deben devolver
-el rechazo de inmutabilidad de Crew. Si falta el rechazo, revisa `plugin_hooks`,
+el rechazo de inmutabilidad de Crew. Si falta el rechazo, revisa
 la confianza en `/hooks`, Node en PATH y la herramienta usada. Una escritura por
 shell no prueba este control. Comprueba el resultado en disco: el texto de una
 skill no demuestra que el guard corrió.
@@ -138,11 +127,13 @@ Para actualizar Codex, prepara la versión nueva en otra carpeta y conserva la
 anterior hasta verificar el cambio. Registra la nueva carpeta con
 `codex plugin marketplace add`; si ya hay un origen `factory-crew` registrado,
 quítalo antes con `codex plugin marketplace remove factory-crew` (esto quita el
-origen registrado y deja tu proyecto intacto). Copia el plugin nuevo a su propia
-carpeta de versión en la caché, abre una tarea nueva y vuelve a confiar en los
-hooks que cambiaron. No edites archivos dentro de una versión ya instalada.
+origen registrado y deja tu proyecto intacto). Ejecuta de nuevo
+`codex plugin add crew@factory-crew`, abre una tarea nueva y vuelve a confiar en
+los hooks que cambiaron. No edites archivos dentro de una versión ya instalada.
 
 ## Cobertura y límites
+
+Lo que describe la columna de Codex se observó en la 0.130.0-alpha.5.
 
 | Control | Claude Code | Codex |
 |---|---|---|
@@ -196,8 +187,9 @@ El smoke opcional `python tests/runtime-smoke.py --output <carpeta-nueva>` usa
 las CLIs instaladas y un servidor de respuestas controladas en loopback. Si
 Claude no es un ejecutable directo, pasa `--claude /ruta/claude.exe`. Está
 **fijado a Codex 0.130.0-alpha.5** y rechaza otra versión, porque la instalación
-de plugins y la confianza en hooks cambiaron entre releases. Instala Crew con los
-pasos manuales de [Instalar en Codex](#instalar-en-codex) y escribe un
+de plugins y la confianza en hooks cambiaron entre releases. Instala Crew como
+lo pedía 0.130, copiando el plugin a `CODEX_HOME/plugins/cache/` y habilitándolo en
+`config.toml`, y escribe un
 `trusted_hash` por hook solo para el paquete que acaba de construir. Sobre los
 chequeos originales corren tres casos de host: la shell
 nativa de Codex ejecutando `git commit --no-verify` (negado; se registra el nombre
@@ -222,7 +214,7 @@ Contratos consultados el 2026-09-07:
 [hooks Codex](https://developers.openai.com/codex/hooks),
 [skills Claude](https://code.claude.com/docs/en/skills) y
 [carga ZIP Claude](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization).
-La instalación en Codex 0.130 se verificó contra la CLI el 2026-10-08.
+La instalación en Codex se verificó contra la CLI 0.172.0 el 2026-12-24.
 El antecedente `.plugin` y la prohibición de `bin/` están en la
 [migración 0.24](migration-0.24.md). El español es la fuente editorial; el inglés
 mantiene la misma estructura e información.

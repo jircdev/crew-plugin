@@ -22,9 +22,10 @@ crew-plugin/
 │   ├── fa.md
 │   ├── sys.md
 │   ├── ...                   # un archivo por alias
-├── skills/                   # 35 entradas de alias generadas + 4 oficios que cualquier rol carga
+├── skills/                   # 23 entradas de alias generadas + 5 oficios que cualquier rol carga
 │   ├── planning/SKILL.md     # planes y estimaciones como work items, en el estándar efectivo
-│   ├── execution/SKILL.md    # un procedimiento por tipo de cambio de código, escalado al riesgo y cerrado con evidencia
+│   ├── execution/SKILL.md    # un procedimiento por tipo de cambio de código, a pedido
+│   ├── task-closure/SKILL.md # cómo se cierra una tarea, con sus horas
 │   ├── writing/SKILL.md      # cómo comunica una pieza
 │   └── design/SKILL.md       # cómo formar, entregar, revisar y juzgar una interfaz
 ├── hooks/
@@ -37,23 +38,30 @@ crew-plugin/
 │   ├── guard-shape.js        # PreToolUse: forma del work item contra su estándar efectivo
 │   ├── guard-shell.js        # PreToolUse: evasión de hooks y comandos destructivos
 │   ├── guard-policy.js       # PreToolUse: relajaciones de crew.json y de los settings del host
+│   ├── guard-production.js   # PreToolUse: pregunta antes de una llamada que nombra producción
+│   ├── guard-archive.js      # PreToolUse: chequeo de cierre antes de archivar una sesión
 │   ├── nudge-offrepo-plan.js # PreToolUse: aviso de planes publicados fuera del repo
 │   ├── nudge-scope.js        # PostToolUse: aviso cuando el cambio supera su tamaño
 │   ├── nudge-declare.js      # PostToolUse: pide declarar la actividad factory del ítem editado
 │   ├── nudge-closure.js      # PostToolUse: tras un commit, pide preguntar si cierra la tarea
 │   ├── nudge-reach.js        # PreToolUse: aviso cuando una edición sale del área de la sesión; pregunta en scope.protected
+│   ├── capture-activity.js   # captura del tiempo de trabajo en modo factory
+│   ├── role-context.js       # SubagentStart: lo que comparten todos los roles
 │   ├── record-usage.js       # uso del catálogo, opcional por persona
 │   ├── precompact-reminder.js # PreCompact: hitos abiertos antes de compactar
 │   ├── codex-pre-tool.js     # adaptador de apply_patch para Codex
+│   ├── antigravity.js        # adaptador de eventos para Antigravity
 │   ├── check-work-log.js     # Stop: chequeo de cierre de sesión
 │   └── lib/                  # lectores compartidos; config.js es EL intérprete autorizado de crew.json (invariantes de evolución),
 │                             # stack.js lee `stack`, code-state.js toma la huella del código para los recibos, criteria.js revisa la cobertura AC<n>
 ├── integrations/codex/README.md  # adaptador de transporte para Codex
+├── integrations/antigravity/README.md  # cómo se instala crew en Antigravity, y sus límites
 ├── migrations.json           # qué versiones exigen acción (alimenta el aviso de arranque)
 ├── standards/
 │   ├── session-context.md    # baseline de sesión siempre activo (defaults sugeridos)
+│   ├── role-context.md       # lo que comparten todos los roles
 │   └── configuration-interview.md  # el set fijo de preguntas que sigue /crew:setup
-├── evals/                    # sets de corrida humana: design, planning, security, review, brownfield, routing
+├── evals/                    # sets de corrida humana: design, planning, security, review, brownfield, routing, conversation
 │   ├── delivery/             # set de punta a punta que corre scripts/eval-delivery.js: crew contra sin crew, tests de aceptación ocultos
 │   └── design/               # fixtures + rúbrica: puntúan conducta del agente, nunca gusto
 ├── templates/

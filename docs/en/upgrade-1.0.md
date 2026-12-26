@@ -1,25 +1,24 @@
 # Crew 1.0 setup
 
-This guide is for a project that already used crew and moves to 1.0. Version 1.0 brings together everything built between 0.26 and 0.31; none of those versions was published, so if you come from 0.25 or earlier, this is the only document you need. It takes about 15 minutes per project.
+This guide is for a project that already used crew and moves to 1.0. Version 1.0 brings together everything built between 0.26 and 0.31; none of those versions was published, so if you come from 0.25 or earlier, start here. It takes about 15 minutes per project.
 
 For a new project, start with [installation.md](installation.md). Each change is detailed in the [CHANGELOG](../../CHANGELOG.md).
 
 ## Prerequisites
 
 - Node.js 22 or later, Git, and Bash for the pre-commit gate (Git Bash on Windows).
-- Claude Code, or Codex 0.130 or later. Verified versions are Claude Code 2.1.227 and Codex 0.130.0-alpha.5.
+- Claude Code or Codex. The verified versions are in [compatibility.md § Requirements](compatibility.md#requirements).
 
 ## 1. Update the plugin
 
 - **Claude Code:** `/plugin update crew@factory-crew`, then open a new session.
-- **Codex:** follow [compatibility.md § Install in Codex](compatibility.md#install-in-codex). Codex 0.130 no longer has `codex plugin add`.
+- **Codex:** follow [compatibility.md § Install in Codex](compatibility.md#install-in-codex).
 
 ## 2. Codex only: turn the hooks on
 
 Without this step, Codex loads crew's skills but runs **none** of its guards and no time capture.
 
-1. In Codex's `config.toml`, add `[features]` with `plugin_hooks = true` (or start Codex with `--enable plugin_hooks`).
-2. Open `/hooks` and trust crew's hooks. Every change to a hook asks for trust again.
+Open `/hooks` and trust crew's hooks. Every change to a hook asks for trust again. Codex 0.130 also needed a feature turned on: see [compatibility.md § Install in Codex](compatibility.md#install-in-codex).
 
 ## 3. Diagnose the project
 
@@ -42,7 +41,7 @@ The interview asks only what is missing and writes only what you confirm. What i
 | Question | What it turns on |
 |---|---|
 | Does a `passing` row need a receipt of the run? | `testing.receipts`: closing requires the receipt `/crew:check` writes |
-| Does the project keep its tasks and time in factory? | The `factory` block, pointed to development (see step 8) |
+| Does the project keep its tasks and time in factory? | The `factory` block (see step 8) |
 | Do you want a record of what the guards decide? (team) | `audit`: one line per decision in `.crew/audit.log` |
 | Should catalog usage be forbidden? (team) | `"telemetry": false` |
 | Do you want your own use of roles and skills counted? (person) | `.crew/local.json`, ignored by git |
@@ -60,6 +59,8 @@ Your project's templates (`docs/stories/README.md`, `docs/requirements/README.md
 With a path (`/crew:doctor standard docs/requirements/<plan>/001-x.md`) it shows the standard applied to that file.
 
 Crew's templates add three things you can copy into yours if they help: the `## Must not` section in stories, and the optional `**Size:**` and `**Factory activity:**` fields.
+
+**Open items with an older estimation table.** Version 1.10.0 retired the earlier columns, so an item still open moves its table to the nine current ones before it closes ([metrics.md § Table](metrics.md#table)). Closed items keep theirs.
 
 ## 6. Register exceptions
 
@@ -84,24 +85,22 @@ It checks the project's instructions, settings, MCP servers, hooks and agents. I
 
 ## 8. Factory projects
 
-**Factory's production environment is not ready yet.** Until it is, every project uses the development environment (`https://dev.factory.balearesgroup.com`).
-
-1. **The project points to development.** `/crew:setup` proposes it when it asks about factory; the `crew.json` block ends up like this:
-   ```json
-   { "factory": { "projectId": "<project id in factory's development environment>", "environment": "dev" } }
+1. **Link the repository to its project:**
    ```
-   The id is the project's id in factory's development environment, which can differ from the production one.
+   /crew:factory link
+   ```
+   It writes the project id into `crew.json`; commit it so the rest of the team skips this step.
 2. **Each person connects their machine once:**
    ```
    /crew:factory login
    ```
-   Factory's development environment opens in the browser to approve the machine. Without this step nothing is recorded about that person.
+   Factory opens in the browser to approve the machine. Without this step nothing is recorded about that person.
 3. **Check which environment you are connected to:**
    ```
    /crew:factory status
    ```
 
-There is one token per machine. When production is ready, switching environments needs another `/crew:factory login`. Details are in [factory.md](factory.md).
+The default is factory's production environment. There is one token per machine, so switching environments needs another `/crew:factory login`. Details are in [factory.md](factory.md).
 
 ## Day-to-day changes
 

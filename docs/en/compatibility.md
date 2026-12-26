@@ -1,7 +1,7 @@
 # Claude Code and Codex
 
 Crew keeps one base: `agents/` contains the 17 roles, `commands/` their
-procedures, `skills/design`, `skills/writing`, `skills/planning` and `skills/execution` the crafts, and `standards/`
+procedures, `skills/design`, `skills/writing`, `skills/planning`, `skills/execution` and `skills/task-closure` the crafts, and `standards/`
 and `templates/` the conventions. `hooks/lib/config.js` interprets the same
 `crew.json` in both hosts. No parallel project configuration is needed.
 
@@ -18,7 +18,8 @@ Node.js 22+ for the scaffold, helpers and hooks; Git for commit checks; Bash for
 the pre-commit gate and the `.sh` wrappers (Git Bash on Windows). Installing a
 published ZIP does not need Python; building release artifacts from source uses
 Python 3.10+. Versions verified on 2026-10-08 on Windows: Claude Code 2.1.227
-and Codex CLI 0.130.0-alpha.5. Model authentication is configured in each
+and Codex CLI 0.130.0-alpha.5, with the full smoke. On 2026-12-24 the install
+steps were verified again on Codex CLI 0.172.0. Model authentication is configured in each
 application. Crew does not touch it.
 
 ## Install in Claude
@@ -38,9 +39,8 @@ run. Hosted archive upload was not tested.
 
 ## Install in Codex
 
-Steps verified on Codex CLI 0.130.0-alpha.5 on 2026-10-08. That version has no
-`codex plugin add`: installing means registering the catalog, installing the
-plugin and enabling the hooks.
+Steps verified on Codex CLI 0.172.0 on 2026-12-24: register the catalog, install
+the plugin and trust the hooks.
 
 1. **Get the Codex catalog.** There are two sources:
    - From source, for the repo's current version: in a clone of the plugin,
@@ -51,7 +51,6 @@ plugin and enabling the hooks.
    - From a published release: download `crew-codex-<version>.zip` from the
      [releases](https://github.com/jircdev/crew-plugin/releases) and extract the
      whole archive into a stable directory, for example `C:/tools/crew-codex-<version>`.
-     The latest published release is 0.25.0, older than the repo's current version.
 
    The directory must keep `.agents/plugins/marketplace.json` (the catalog,
    named `factory-crew`) and `plugins/crew/` (the plugin).
@@ -62,42 +61,32 @@ plugin and enabling the hooks.
    codex plugin marketplace list
    ```
 
-3. **Install the plugin.** Codex loads a plugin installed under
-   `CODEX_HOME/plugins/cache/<marketplace>/<plugin>/<version>` and enabled in
-   `config.toml`. `CODEX_HOME` is Codex's configuration directory. Verified manual steps:
-   - copy the catalog's `plugins/crew/` to `CODEX_HOME/plugins/cache/factory-crew/crew/<version>/`;
-   - add to `CODEX_HOME/config.toml`:
+3. **Install the plugin:**
 
-     ```toml
-     [plugins."crew@factory-crew"]
-     enabled = true
-     ```
+   ```sh
+   codex plugin add crew@factory-crew
+   codex plugin list
+   ```
 
-   The Codex app's plugin directory probably performs this step when it
-   installs Crew. That is not verified.
-4. **Enable the hooks.** Crew's guards are hooks, and Codex runs them only when
-   both conditions hold:
-   - the `plugin_hooks` feature is on (Codex still marks it as under development),
-     in `config.toml` or per run with `codex --enable plugin_hooks`:
+4. **Trust the hooks.** Crew's guards are hooks, and Codex runs only the ones
+   you trust. Review and trust them with `/hooks`; Codex stores each trust in
+   `config.toml` as `[hooks.state."<key>"]` with a `trusted_hash`. Installing the
+   plugin does not grant that trust, and every change to a hook definition asks
+   for review again.
 
-     ```toml
-     [features]
-     plugin_hooks = true
-     ```
-
-   - each hook is trusted. Review and trust them with `/hooks`; Codex stores
-     each trust in `config.toml` as `[hooks.state."<key>"]` with a
-     `trusted_hash`. Installing the plugin does not grant that trust, and every
-     change to a hook definition asks for review again.
-
-   With either missing, Codex loads Crew's skills but runs **none** of its
+   Without that trust, Codex loads Crew's skills but runs **none** of its
    guards. In that state the smoke observed a `git commit --no-verify` succeed.
+
+   Codex 0.130 also required the `plugin_hooks` feature (`codex --enable
+   plugin_hooks`). Codex 0.172 removed it, and its general `hooks` feature is on
+   by default. That the guards deny on 0.172 has not been verified: check it
+   with [Verify and update](#verify-and-update).
 5. **Check.** Open a new task in the project. The skill picker should list the
-   aliases (`crew:fe`, `crew:setup`, etc.) and the design, writing, planning and
-   execution crafts. To confirm the guards run, follow [Verify and update](#verify-and-update).
+   aliases (`crew:fe`, `crew:setup`, etc.) and the design, writing, planning,
+   execution and task-closure crafts. To confirm the guards run, follow [Verify and update](#verify-and-update).
 
 The GitHub repository holds the Claude catalog. Codex uses the generated
-catalog, which has a different schema. As an alternative not verified on 0.130,
+catalog, which has a different schema. As an unverified alternative,
 `$plugin-creator` can register the source plugin in a personal marketplace while
 preserving its files.
 
@@ -126,7 +115,7 @@ authentication preferences remain owned by each application.
 In a new task, confirm Crew is enabled and `crew:fe` reads frontend-architect.
 In a disposable project, try editing an existing `docs/work/YYYY-MM/` entry:
 Claude Write and Codex apply_patch must return Crew's immutability denial.
-If that denial is missing, check `plugin_hooks`, trust in `/hooks`, Node on
+If that denial is missing, check trust in `/hooks`, Node on
 PATH and the tool used. A shell write does not test this guard. Check the file
 on disk: skill text alone does not show that the guard ran.
 
@@ -136,11 +125,13 @@ To update Codex, prepare the new version in another directory and keep the
 previous one until the change is verified. Register the new directory with
 `codex plugin marketplace add`; if a `factory-crew` source is already
 registered, remove it first with `codex plugin marketplace remove factory-crew`
-(this removes the registered source and leaves your project untouched). Copy
-the new plugin to its own version directory in the cache, open a new task and
-trust changed hooks again. Do not edit files inside an installed version.
+(this removes the registered source and leaves your project untouched). Run
+`codex plugin add crew@factory-crew` again, open a new task and trust changed
+hooks again. Do not edit files inside an installed version.
 
 ## Coverage and limits
+
+What the Codex column describes was observed on 0.130.0-alpha.5.
 
 | Control | Claude Code | Codex |
 |---|---|---|
@@ -193,8 +184,9 @@ The optional `python tests/runtime-smoke.py --output <new-directory>` smoke uses
 installed CLIs and a loopback controlled-response server. If Claude is not a
 direct executable, pass `--claude /path/claude.exe`. It is **pinned to Codex
 0.130.0-alpha.5** and refuses another version, because plugin install and hook
-trust changed between releases. It installs Crew with the manual steps of
-[Install in Codex](#install-in-codex) and writes a per-hook `trusted_hash` only
+trust changed between releases. It installs Crew the way 0.130 required, by
+copying the plugin into `CODEX_HOME/plugins/cache/` and enabling it in
+`config.toml`, and writes a per-hook `trusted_hash` only
 for the package it just built. Three host cases
 run on top of the original checks: Codex's native shell running
 `git commit --no-verify` (denied; tool name recorded), a minimal stdio MCP
@@ -218,7 +210,7 @@ Contracts consulted on 2026-09-07:
 [Codex hooks](https://developers.openai.com/codex/hooks),
 [Claude skills](https://code.claude.com/docs/en/skills) and
 [Claude ZIP upload](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization).
-The Codex 0.130 install was verified against the CLI on 2026-10-08.
+The Codex install was verified against the 0.172.0 CLI on 2026-12-24.
 The `.plugin` precedent and `bin/` restriction are in
 [migration 0.24](migration-0.24.md). Spanish is the editorial source; English
 maintains the same structure and information.

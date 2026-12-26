@@ -8,7 +8,7 @@ En Claude Code cada comando se escribe `/crew:<nombre>`. En Codex se elige la sk
 
 | Comando | Qué hace | Más detalle |
 |---|---|---|
-| `/crew:<alias>` | Pone a trabajar un rol: `/crew:sys`, `/crew:ux`, etc. Son 17 roles; los 12 alias retirados responden con su sucesor. | [Invocar un rol](#invocar-un-rol), [roles.md](roles.md) |
+| `/crew:<alias>` | Pone a trabajar un rol: `/crew:sys`, `/crew:ux`, etc. Son 17 roles. | [Invocar un rol](#invocar-un-rol), [roles.md](roles.md) |
 | `/crew:setup` | Entrevista de configuración: pregunta qué puede hacer el proyecto y escribe en `crew.json` solo lo que confirmaste. | [Capacidades del proyecto](#capacidades-del-proyecto) |
 | `/crew:check [tipo]` | Corre los comandos de test que declara `crew.json`, deja un recibo por corrida y responde READY o NOT READY. | [configuration.md § Capacidades de testing](configuration.md#capacidades-de-testing) |
 | `/crew:doctor` | Revisa la instalación del proyecto sin cambiar nada. `repair` restaura archivos faltantes del scaffold y la puerta pre-commit (con un gestor de hooks como Lefthook o husky revisa su configuración e imprime el job a agregar; crew nunca la edita); `uninstall` quita lo que escribió crew. Ambos aceptan `--dry-run` y nunca tocan un archivo que editaste. | [installation.md](installation.md#modo-del-proyecto) |
@@ -119,7 +119,7 @@ Estos elementos son estructurales: los roles, los hooks y el circuito de entrega
 - Carpeta = naturaleza, estado = campo; los archivos nunca se mueven; el kind vive en el slug.
 - El ciclo de vida de story/requirement (`Draft → … → Closed`) y el campo `Status:` en el encabezado.
 - La puerta de Ready: criterios completos y sin ambigüedad, sin preguntas abiertas, y **al menos un Test scenario**.
-- La tabla de estimación, agregada en planning por quien ejecuta y completa al cierre. Esta la hace cumplir un hook: exige el encabezado exacto `## Estimation` y cada celda de hito llena salvo Notes (Milestone, Est. without AI, Est. agentic: AI, Est. agentic: person, Started, Finished, Actual hours, Actual AI hours; `—` vale como Actual AI hours) — renombrar la sección o dejar celdas vacías bloquea el cierre. Una tabla con las columnas de una versión anterior sigue cerrando hasta la 1.10.0.
+- La tabla de estimación, agregada en planning por quien ejecuta y completa al cierre. Esta la hace cumplir un hook: exige el encabezado exacto `## Estimation` y cada celda de hito llena salvo Notes (Milestone, Est. without AI, Est. agentic: AI, Est. agentic: person, Started, Finished, Actual hours, Actual AI hours; `—` vale como Actual AI hours) — renombrar la sección o dejar celdas vacías bloquea el cierre. Las columnas de versiones anteriores se retiraron en la 1.10.0: un ítem abierto pasa su tabla a estas antes de cerrar.
 - La inmutabilidad de los work items Closed y de las entradas de `work/`.
 - Fuente única de verdad: un tracker externo guarda solo estado + link; el archivo gana.
 

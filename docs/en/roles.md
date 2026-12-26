@@ -74,8 +74,9 @@ A craft that every role needs is a **skill**. A skill is loaded inside a role's 
 
 - **`planning`** — the work-item craft, loaded whenever work is planned or sized. Resolves the project's effective standard before writing, keeps plans as repo work items (a published doc is a view that links to them), and governs the two estimation levels. Owns the form, never the domain decisions inside the plan.
 - **`writing`** — the communication craft, loaded when a role authors a piece (brief, deck, one-pager, essay, technical doc, speech, script). Owns idea-force, narrative arc, audience segmentation, impact principles — never the domain content.
-- **`execution`** — the change craft, loaded before the first code edit of a feature, defect, refactor or migration. Classifies the work by one question (does observable behavior change?), scales the procedure to its risk (security triggers, money, persisted data and shared contracts make it elevated), and ends in evidence: which test proves which criterion and what ran. Test-first is the defect procedure and the default for features whose behavior is clear; no coverage percentage replaces naming the protected behaviors.
+- **`execution`** — the change craft, loaded only when the person asks for it (`/crew:execution`), for a feature, defect, refactor or migration. Classifies the work by one question (does observable behavior change?), scales the procedure to its risk (security triggers, money, persisted data and shared contracts make it elevated), and ends in evidence: which test proves which criterion and what ran. Test-first is the defect procedure and the default for features whose behavior is clear; no coverage percentage replaces naming the protected behaviors.
 - **`design`** — the interface craft, loaded by any work that changes what the user **sees, understands, chooses or does**: a screen, a state, an empty view, an error message, the wording of a form. Four modes — `shape`, `handoff`, `implementation-review`, `visual-review` — each with a named fallback for what the project has not declared. It carries method only: what is good *in your product* lives in your `docs/design/`, and what your project can *do* (where it runs, its component registry, how renders are captured) is declared in `crew.json`. See [configuration.md](configuration.md#design-capabilities).
+- **`task-closure`** — the closing craft, loaded before work is reported as finished. Checks what is still open, asks for the human test, records AI hours and person hours, and reopens a closed task when an adjustment comes later. In a repository connected to factory it also finds the activity the work belongs to. See [factory.md](factory.md).
 
 ## By delivery stage
 
@@ -93,7 +94,7 @@ Technical design (stage 3) is **not** a mandatory gate before every story — de
 
 ## Retired aliases
 
-The catalog was consolidated in 0.21 and each retired alias has a successor. The old slash commands are gone: use the successor in the table. Migrating an existing project: [migration-0.21.md](migration-0.21.md).
+The catalog was consolidated in 0.21 and each retired alias has a successor. The old slash commands are gone: use the successor in the table. If a project's `AGENTS.md` still lists the old ones, ask `/crew:crew` to refresh its alias table.
 
 | Old alias | Successor | Why |
 |-----------|-----------|-----|

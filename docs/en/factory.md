@@ -41,7 +41,7 @@ The agent asks before writing, because `crew.json` is shared by the whole team. 
 { "factory": { "projectId": "3f0c9a52-…" } }
 ```
 
-**Factory's production environment is not ready yet.** For now the team works against `dev`: set `CREW_FACTORY_ENV=dev` on your machine before the login, and the first person to link the repository adds `--set-environment` so `crew.json` gets `"environment": "dev"` along with the project id.
+**The default is factory's production environment,** so a repository that works there needs no `environment` in `crew.json`. To work against the development one, set `CREW_FACTORY_ENV=dev` on your machine before the login; add `--set-environment` only when the whole team should use it, so `crew.json` gets `"environment": "dev"` along with the project id.
 
 Project ids differ between factory's environments. When your machine points at another environment than the one in `crew.json` (see [Factory instance](#factory-instance)), `link` stops and says so; it writes the environment into `crew.json` only when you ask for it. A repository already linked to another project changes only on request, too.
 
@@ -88,7 +88,7 @@ In Codex, add the server to `~/.codex/config.toml` with `url = "https://api.fact
 
 | Environment | API | Web |
 |---|---|---|
-| `prod` (default; not ready yet) | `https://api.factory.balearesgroup.com/api/v1` | `https://factory.balearesgroup.com` |
+| `prod` (default) | `https://api.factory.balearesgroup.com/api/v1` | `https://factory.balearesgroup.com` |
 | `dev` | `https://api.dev.factory.balearesgroup.com/api/v1` | `https://dev.factory.balearesgroup.com` |
 
 The project picks the environment in `crew.json` (`"environment": "dev"`, or a `url` for any other host). Your machine can override it without touching the shared file: `CREW_FACTORY_ENV=dev`, or `CREW_FACTORY_URL` with a full API base. Machine variables win over `crew.json`.

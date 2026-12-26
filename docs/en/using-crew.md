@@ -8,7 +8,7 @@ In Claude Code each command is typed `/crew:<name>`. In Codex you pick the skill
 
 | Command | What it does | More detail |
 |---|---|---|
-| `/crew:<alias>` | Puts a role to work: `/crew:sys`, `/crew:ux`, etc. There are 17 roles; the 12 retired aliases answer with their successor. | [Invoking a role](#invoking-a-role), [roles.md](roles.md) |
+| `/crew:<alias>` | Puts a role to work: `/crew:sys`, `/crew:ux`, etc. There are 17 roles. | [Invoking a role](#invoking-a-role), [roles.md](roles.md) |
 | `/crew:setup` | Configuration interview: asks what the project can do and writes into `crew.json` only what you confirmed. | [Project capabilities](#project-capabilities) |
 | `/crew:check [kind]` | Runs the test commands `crew.json` declares, leaves one receipt per run and answers READY or NOT READY. | [configuration.md § Testing capabilities](configuration.md#testing-capabilities) |
 | `/crew:doctor` | Checks the project's install without changing anything. `repair` restores missing scaffold files and the pre-commit gate (under a hook manager such as Lefthook or husky it checks the manager's config and prints the job to add; crew never edits it); `uninstall` removes what crew wrote. Both accept `--dry-run` and never touch a file you edited. | [installation.md](installation.md#project-mode) |
@@ -119,7 +119,7 @@ These elements are load-bearing: roles, hooks, and the delivery circuit assume t
 - Folder = nature, state = field; files never move; kind lives in the slug.
 - The story/requirement lifecycle (`Draft → … → Closed`) and the `Status:` header field.
 - The Ready gate: criteria complete and unambiguous, no open questions, and **at least one Test scenario**.
-- The estimation table, added at planning by whoever executes and complete at closure. This one is hook-enforced: the exact `## Estimation` heading and every milestone cell filled except Notes (Milestone, Est. without AI, Est. agentic: AI, Est. agentic: person, Started, Finished, Actual hours, Actual AI hours; `—` is a valid Actual AI hours) — renaming the section or leaving cells empty blocks the close. A table on the columns of an earlier version still closes until 1.10.0.
+- The estimation table, added at planning by whoever executes and complete at closure. This one is hook-enforced: the exact `## Estimation` heading and every milestone cell filled except Notes (Milestone, Est. without AI, Est. agentic: AI, Est. agentic: person, Started, Finished, Actual hours, Actual AI hours; `—` is a valid Actual AI hours) — renaming the section or leaving cells empty blocks the close. The columns of earlier versions were retired in 1.10.0: an open item moves its table to these before it closes.
 - Immutability of Closed work items and `work/` entries.
 - Single source of truth: an external tracker holds only state + link; the file wins.
 

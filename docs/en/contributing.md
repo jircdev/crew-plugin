@@ -22,9 +22,10 @@ crew-plugin/
 │   ├── fa.md
 │   ├── sys.md
 │   ├── ...                   # one file per alias
-├── skills/                   # 35 generated alias entries + 4 crafts any role loads
+├── skills/                   # 23 generated alias entries + 5 crafts any role loads
 │   ├── planning/SKILL.md     # plans and estimates as work items, in the effective standard
-│   ├── execution/SKILL.md    # a procedure per kind of code change, scaled to risk, ending in evidence
+│   ├── execution/SKILL.md    # a procedure per kind of code change, on request
+│   ├── task-closure/SKILL.md # how a task closes, with its hours
 │   ├── writing/SKILL.md      # how a piece communicates
 │   └── design/SKILL.md       # how to shape, hand off, review and judge an interface
 ├── hooks/
@@ -37,21 +38,28 @@ crew-plugin/
 │   ├── guard-shape.js        # PreToolUse: work-item shape against its effective standard
 │   ├── guard-shell.js        # PreToolUse: hook bypass and destructive commands
 │   ├── guard-policy.js       # PreToolUse: relaxations of crew.json and host settings
+│   ├── guard-production.js   # PreToolUse: asks before a call that names production
+│   ├── guard-archive.js      # PreToolUse: closure check before a session is archived
 │   ├── nudge-offrepo-plan.js # PreToolUse: notice for plans published outside the repo
 │   ├── nudge-scope.js        # PostToolUse: notice when a change outgrows its size
 │   ├── nudge-declare.js      # PostToolUse: asks to declare the edited item's factory activity
 │   ├── nudge-closure.js      # PostToolUse: after a commit, asks whether it closes the task
 │   ├── nudge-reach.js        # PreToolUse: notice when an edit leaves the session's area; ask on scope.protected
+│   ├── capture-activity.js   # work-time capture in factory mode
+│   ├── role-context.js       # SubagentStart: what every role shares
 │   ├── record-usage.js       # catalog usage, opt-in per person
 │   ├── precompact-reminder.js # PreCompact: open milestones before compaction
 │   ├── codex-pre-tool.js     # apply_patch adapter for Codex
+│   ├── antigravity.js        # event adapter for Antigravity
 │   ├── check-work-log.js     # Stop: session closure check
 │   └── lib/                  # shared readers; config.js is THE authorized crew.json interpreter (evolution invariants),
 │                             # stack.js reads `stack`, code-state.js fingerprints the code for receipts, criteria.js checks AC<n> coverage
 ├── integrations/codex/README.md  # transport adapter for Codex
+├── integrations/antigravity/README.md  # how crew is installed in Antigravity, and its limits
 ├── migrations.json           # which versions require action (drives the startup notice)
 ├── standards/
 │   ├── session-context.md    # always-on session baseline (suggestive defaults)
+│   ├── role-context.md       # what all the roles share
 │   └── configuration-interview.md  # the fixed question set /crew:setup follows
 ├── evals/                    # human-run sets: design, planning, security, review, brownfield, routing, conversation
 │   ├── delivery/             # end-to-end set run by scripts/eval-delivery.js: crew against no crew, hidden acceptance tests

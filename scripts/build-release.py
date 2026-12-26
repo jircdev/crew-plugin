@@ -60,7 +60,7 @@ def build(destination):
     }, indent=2)+'\n', encoding='utf-8')
     archive(catalog_root, assets/f'crew-codex-{version}.zip')
     hashes = [f'{hashlib.sha256(file.read_bytes()).hexdigest()}  {file.name}' for file in sorted(assets.iterdir())]
-    (assets/'SHA256SUMS').write_text('\n'.join(hashes)+'\n', encoding='utf-8')
+    (assets/'SHA256SUMS').write_text('\n'.join(hashes)+'\n', encoding='utf-8', newline='\n')
     print(assets)
     return assets
 
